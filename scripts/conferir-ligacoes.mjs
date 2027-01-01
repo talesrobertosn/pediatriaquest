@@ -25,7 +25,7 @@ export function carregar(pasta=process.env.PED_PACOTES) {
     figuras:arquivos("public/figuras",/\.(?:jpe?g|png|webp|gif|svg|avif)$/i).map(a=>a.slice("public/".length))};
 }
 
-function conferirTexto(texto, erro, questao, figura) {
+export function conferirTexto(texto, erro, questao, figura) {
   const secoes=[];
   let aberto;
   for(const [i,linha] of texto.replace(/\r/g,"").split("\n").entries()){
@@ -35,7 +35,7 @@ function conferirTexto(texto, erro, questao, figura) {
     const resto=titulo ? linha.replace(radar,"") : linha;
     if(/\{radar\b|^\s*#{4,}|^\s*#{2,3}(?![# ])|`|~~|__|<\/?[a-z]+(?:\s[^>]*)?>|(?<!!)\[[^\]]+\]\([^)]+\)/i.test(resto)
       || (i>0 && /^# /.test(linha))) marcar("marcação não reconhecida");
-    const semMarcas=linha.replace(/\[\[[^\[\]]+\]\]|==[^=]+==/g,"");
+    const semMarcas=linha.replace(/\[\[[^\[\]]+\]\]|==(?:[^=]|=(?!=))+==/g,"");
     if(/\[\[|\]\]|==/.test(semMarcas) || (semMarcas.match(/\*\*/g)??[]).length%2)
       marcar("marcação em linha incompleta");
 

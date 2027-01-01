@@ -77,7 +77,7 @@
 .bbc-fileira__cabeca{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin-bottom:12px}
 .bbc-fileira__cabeca h2{font:700 clamp(21px,3.4vw,26px)/1.15 var(--fonte-titulo);margin:0}
 .bbc-fileira__cabeca small{font-size:14px;color:var(--ped-texto-2)}
-.bbc-fileira__tudo{margin-left:auto;border:0;background:none;padding:6px 4px;font:700 14.5px var(--fonte-texto);color:var(--ped-marca-forte)!important;text-decoration:underline transparent;text-underline-offset:3px}
+.bbc-fileira__tudo{margin-left:auto;min-height:44px;min-width:44px;border:0;background:none;padding:6px 4px;font:700 14.5px var(--fonte-texto);color:var(--ped-marca-forte)!important;text-decoration:underline transparent;text-underline-offset:3px}
 .bbc-fileira__tudo:hover{text-decoration-color:currentColor}
 .bbc-fileira__janela{position:relative}
 .bbc-fileira__trilho{display:grid;grid-auto-flow:column;grid-auto-columns:136px;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;padding:8px 2px 14px;margin:-8px -2px 0;scrollbar-width:none}
@@ -96,7 +96,7 @@
 @media(hover:none){.bbc-seta{display:none}}
 
 .bbc-filtros{display:flex;flex-wrap:wrap;gap:8px}
-.bbc-filtro{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:7px 15px;border-radius:99px;border:2px solid var(--ped-traco);background:var(--ped-cartao);font:650 14.5px var(--fonte-texto)!important;white-space:nowrap}
+.bbc-filtro{display:inline-flex;flex:none;align-items:center;gap:6px;min-height:44px;min-width:44px;padding:7px 15px;border-radius:99px;border:2px solid var(--ped-traco);background:var(--ped-cartao);font:650 14.5px var(--fonte-texto)!important;white-space:nowrap}
 .bbc-filtro:hover{border-color:var(--ped-marca-forte)}
 .bbc-filtro[aria-pressed=true]{background:var(--ped-texto);border-color:var(--ped-texto);color:var(--ped-fundo)!important}
 .bbc-filtro--lista{margin-left:auto;border-radius:14px;color:var(--ped-marca-forte)!important}
@@ -305,3 +305,6 @@
 .bb-entrada--espera{min-height:520px;align-items:center}
 .bb-entrada--espera .et-esqueleto{max-width:380px}
 @media(max-width:860px){.bb-entrada--espera{min-height:390px}}
+
+.bb .bbc-filtro:focus-visible,.bb .bbc-fileira__tudo:focus-visible{outline:3px solid var(--ped-marca-forte);outline-offset:-3px}
+.bb .bbc-filtro[aria-pressed=true]:focus-visible{outline-color:var(--ped-fundo)!important;outline-offset:-5px}

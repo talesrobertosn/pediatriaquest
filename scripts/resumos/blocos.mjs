@@ -15,3 +15,9 @@ export function vinculos(texto) {
   }
   return lista;
 }
+
+/** Separa as células de "| a | b |"; "\\|" é uma barra dentro da célula, não uma divisória. */
+export function celulasDaLinha(linha) {
+  const SUBSTITUTO = '\u0000'
+  return linha.slice(1, -1).replace(/\\\|/g, SUBSTITUTO).split('|').map((c) => c.trim().replace(/\u0000/g, '|'))
+}

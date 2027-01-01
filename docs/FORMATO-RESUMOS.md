@@ -121,3 +121,27 @@ variações só porque compartilham o assunto ou a origem.
 Próxima revisão editorial para o Claude após a base #543: verificar primeiro as simuladas sem seção
 nos assuntos mais frequentes e depois os pares com destinos distintos. Repetir a conferência após cada
 lote. Manter apenas ligações confirmadas na autoria.
+
+## Controle conjunto da leitura
+
+Execute `node --import tsx scripts/conferir-qualidade.mjs` na raiz. A opção `--json` acrescenta
+contagens por tema, distribuição dos pares e uma ficha por ID. O relatório não inclui trechos,
+alternativas, respostas ou endereços externos. O total geral conta cada ID uma vez. Um resumo
+com vários subtemas aparece em cada grupo associado. Quando não há subtema, a ficha do resumo
+usa seu título de catálogo. Os indicadores de extensão são informativos.
+
+- `tecnica` identifica falhas de estrutura, marcação, blocos, links internos, formato de URLs,
+  figuras locais, colunas das tabelas e análise fora do formato. Não faz pedidos a sites externos.
+- `editorial` reúne cobertura incompleta, ausência de etiquetas ou fontes e repetições integrais
+  após normalizar espaços. Uma ocorrência repetida não autoriza excluir ou substituir o conteúdo.
+  `repete` aponta para o primeiro ID do grupo. As pendências não são exclusivas entre si.
+- Uma análise ausente é contada a partir das letras disponíveis e da chave registrada, sem alterar
+  a correção. A conferência das discursivas usa os campos próprios desse formato.
+- As contagens por categoria são de IDs afetados. O total de pares sem seção comum é calculado
+  separadamente. A ausência de etiqueta não prova que uma referência esteja ausente.
+
+Para reproduzir o controle de tela com marcadores neutros, inicie o Vite e execute
+`node scripts/testar-controles-leitura.cjs` com Playwright e Chrome disponíveis.
+As variáveis `PORTA` e `CHROME` permitem indicar a porta local e o executável.
+O teste percorre os controles da Biblioteca, os temas independentes do leitor, o destaque
+com sinal de igualdade, a tabela, a abertura da fonte por teclado e o retorno de foco.

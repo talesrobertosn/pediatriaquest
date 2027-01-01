@@ -1,3 +1,5 @@
+import {celulasDaLinha} from "../../../scripts/resumos/blocos.mjs"
+export {celulasDaLinha}
 import type {indiceMencoes} from "./mencoes"
 import {createPortal} from 'react-dom'
 import { createContext,useContext,useEffect,useRef,useState,type ReactNode } from 'react'
@@ -14,7 +16,7 @@ import './TextoEditorial.css'
  * Fonte ([[Tratado SBP, cap. 5, p. 43]]): a citação do livro vira uma etiqueta própria, sempre igual, para o olho
  * aprender a reconhecê-la e a pular quando só quer a explicação.
  */
-const MARCAS = /(\[\[[^\[\]]+\]\]|\*\*\*[^*]+\*\*\*|\*\*(?:[^*]|\*[^*]+\*)+\*\*|==[^=]+==|\*[^*\s](?:[^*]*[^*\s])?\*)/g
+const MARCAS = /(\[\[[^\[\]]+\]\]|\*\*\*[^*]+\*\*\*|\*\*(?:[^*]|\*[^*]+\*)+\*\*|==(?:[^=]|=(?!=))+==|\*[^*\s](?:[^*]*[^*\s])?\*)/g
 
 /**
  * Classe do negrito no modo `realce` (cartão da questão): abertura de parágrafo
@@ -200,12 +202,6 @@ function agruparLinhas(linhas: string[]) {
     else grupos.push({ tipo, linhas: [linha] })
   }
   return grupos
-}
-
-/** Separa as células de "| a | b |"; "\\|" é uma barra dentro da célula, não uma divisória. */
-export function celulasDaLinha(linha: string): string[] {
-  const SUBSTITUTO = '\u0000'
-  return linha.slice(1, -1).replace(/\\\|/g, SUBSTITUTO).split('|').map((c) => c.trim().replace(/\u0000/g, '|'))
 }
 
 /**

@@ -423,6 +423,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   const espiarAtual=useRef(espiar);espiarAtual.current=espiar;
   useEffect(()=>{
     const chaveDica="ped:dica-vista:"+armazenamento;
+    if(corrigir){dicar("");return}
     if(total<2||fim||vista(chaveDica)) return;
     const dedo=window.matchMedia("(pointer: coarse)").matches;
     let fechar=0;
@@ -433,7 +434,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
       fechar=window.setTimeout(()=>dicar(""),3000);
     },900);
     return ()=>{window.clearTimeout(abre);window.clearTimeout(fechar)};
-  },[armazenamento]);
+  },[armazenamento,corrigir,fim]);
 
   useEffect(()=>{
     function teclado(e:KeyboardEvent) {
@@ -570,7 +571,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     {!avulsa&&pos>0&&<button className="ped-seta" data-lado="esquerda" aria-label="Questão anterior" title="Anterior (←)" onClick={()=>ir(pos-1)}><ChevronLeft/></button>}
     {!avulsa&&pos+1<total&&<button className="ped-seta" data-lado="direita" aria-label="Próxima questão" title="Próxima (→)" onClick={()=>ir(pos+1)}><ChevronRight/></button>}
     {completa&&aberta!=="Fim"&&<button className="ped-principal ped-concluir" onClick={concluir}>{simulado?<Flag/>:<Check/>}{simulado?"Entregar o simulado":"Concluir e ver resultado"}</button>}
-    {dica&&!aberta&&<button className="ped-dica" onClick={()=>dicar("")} aria-label="Dica. Toque para fechar">{dica==="dedo"?"Arraste a questão para o lado para trocar":<><kbd>←</kbd> <kbd>→</kbd> trocam de questão</>}</button>}
+    {dica&&!corrigir&&!aberta&&<button className="ped-dica" onClick={()=>dicar("")} aria-label="Dica. Toque para fechar">{dica==="dedo"?"Arraste a questão para o lado para trocar":<><kbd>←</kbd> <kbd>→</kbd> trocam de questão</>}</button>}
     {resumoFim&&<FimSessao total={total} acertos={acertos} simulado={simulado} nome={nome} melhorTema={resumoFim.forte} oportunidade={resumoFim.fraco&&resumoFim.fraco.erradas.length>=2?resumoFim.fraco.nome:null}
       folha={simulado?questoes.map(()=>"sem-nota" as const):resumoFim.linhas.map(l=>l.situacao)} segundos={resumoFim.segundos} concluir={concluir} ler={()=>exibir(null)}/>}
     {aberta==="Conta" && <PortaoConta motivo={motivo} fechar={retomar} destino={{escolha:{id:q.id,valor:item.valor?.trim()??""},
