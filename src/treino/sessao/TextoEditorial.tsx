@@ -1,3 +1,4 @@
+import {ImagemRecuperavel} from "../../componentes/ImagemRecuperavel"
 import {celulasDaLinha} from "../../../scripts/resumos/blocos.mjs"
 export {celulasDaLinha}
 import type {indiceMencoes} from "./mencoes"
@@ -260,7 +261,7 @@ export function TextoEditorial({ texto, realce = false, aoQuestao }: { texto: st
           if (grupo.tipo === 'nota') return <Quadro key={chave} linhas={grupo.linhas.map((l) => l.slice(2))} linha={linha} aoQuestao={aoQuestao} />
           if (grupo.tipo === 'figura') {
             const { legenda, endereco } = figuraDaLinha(grupo.linhas[0])!
-            return <figure key={chave} className="te-figura"><a href={endereco} target="_blank" rel="noreferrer" title="Abrir a figura em tamanho grande"><img src={endereco} alt={legenda} loading="lazy" data-dimensoes="reserva" width={800} height={600} decoding="async"/></a><figcaption>{linha(legenda)}</figcaption></figure>
+            return <figure key={chave} className="te-figura"><ImagemRecuperavel key={endereco}>{falhar=><a href={endereco} target="_blank" rel="noreferrer" title="Abrir a figura em tamanho grande"><img src={endereco} onError={falhar} alt={legenda} loading="lazy" data-dimensoes="reserva" width={800} height={600} decoding="async"/></a>}</ImagemRecuperavel><figcaption>{linha(legenda)}</figcaption></figure>
           }
           if (grupo.tipo === 'tabela') return <Tabela aoQuestao={aoQuestao} key={chave} linhas={grupo.linhas} />
           if (grupo.tipo === 'titulo') return <h4 key={chave} className="te-titulo">{linha(grupo.linhas[0].replace(/^#{2,3} /, ''))}</h4>

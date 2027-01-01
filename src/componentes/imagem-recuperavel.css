@@ -1,0 +1,6 @@
+.imagem-repetir{display:grid;justify-items:center;gap:.5rem;padding:1rem;background:var(--ped-cartao);color:var(--ped-texto);border-radius:10px}
+.imagem-repetir p{margin:0}
+.imagem-repetir button{min-height:44px;padding:0 1rem;border:1px solid currentColor;border-radius:12px;background:var(--ped-cartao);color:var(--ped-marca-forte);font:600 1rem var(--fonte-texto);cursor:pointer}
+.imagem-repetir button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.te-figura:has(.imagem-repetir){background:var(--ped-cartao)}
+.te-figura:has(.imagem-repetir) figcaption{color:var(--ped-texto-2)}
