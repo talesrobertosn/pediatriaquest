@@ -182,8 +182,8 @@ export function Cartao(props:Props) {
           }}/>
         <small>Armazenadas neste navegador. Não inclua dados pessoais.</small>
       </details>
-      <BotaoCartao key={q.id} assunto={q.subtema||q.tema||q.area||"Pediatria"} frente={q.enunciado??""}/>
-      {corrigir && <HistoricoDaQuestao key={q.id} q={q} dados={dados}/>}
+      <BotaoCartao key={"cartao-"+q.id} assunto={q.subtema||q.tema||q.area||"Pediatria"} frente={q.enunciado??""}/>
+      {corrigir && <HistoricoDaQuestao key={"historico-"+q.id} q={q} dados={dados}/>}
       {corrigir && <RelatarErro id={q.id}/>}
       {props.desfazer&&<button type="button" className="ped-discreto" onClick={props.desfazer.acao}><RotateCcw aria-hidden="true"/>Desfazer: {props.desfazer.nome}</button>}
     </footer>
