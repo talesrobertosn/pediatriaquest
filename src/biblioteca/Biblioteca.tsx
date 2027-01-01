@@ -12,7 +12,7 @@ import {BookOpen,ChevronRight,CircleHelp,LayoutGrid,List,NotebookPen,Search,Star
 import {useTurma} from "../componentes/Turma";
 import {lerDados} from "../treino/historico";
 import {
-  idDeLeitura,AREAS,corDaArea,AVISO_CLINICO,NOME_ESTADO,SELO_ANTIGO,novosPrimeiro,acaoDe,estadoDe,leituraDe,lerMarcas,normal,parouEm,pctDe,questoesDoResumo,separarQuestoes,semMovimento,linkResumo,urlResumo,usarEstante,usarGuardado,usarLigacoes,
+  idDeLeitura,areaDoCatalogo,areasNaEstante,gruposDaEstante,nomesDaArea,corDaArea,AVISO_CLINICO,NOME_ESTADO,SELO_ANTIGO,novosPrimeiro,acaoDe,estadoDe,leituraDe,lerMarcas,normal,parouEm,pctDe,questoesDoResumo,separarQuestoes,semMovimento,linkResumo,urlResumo,usarEstante,usarGuardado,usarLigacoes,
   type Estado,type Leitura,type FichaLivro as Livro,
 } from "./dados";
 import {usarIndiceLivros,usarLivro,usarTextos,fichaAberta} from "./arquivos";
@@ -20,7 +20,7 @@ import {previaDe} from "./porta";
 import {LIMITES} from "../treino/cota";
 import {usarAcesso} from "../treino/niveis";
 import {ExigeConta,PortaoConta} from "../componentes/ConviteConta";
-import {areasNaEstante,Capa,Catalogo} from "./Estante";
+import {Capa,Catalogo} from "./Estante";
 import {Guia,ConviteGuia,type PassoGuia} from "./Guia";
 import salaDia from "../arte/casa/biblioteca-dia.webp";
 import salaNoite from "../arte/casa/biblioteca-noite.webp";
@@ -87,7 +87,8 @@ function Salao({livros}:{livros:Livro[]}){
   const temas=usarAcesso("temas"),todas=usarLigacoes(),ligacoes=temas==="livre"?todas:null;
   const previas=usarAcesso("resumoInteiro")==="fechado",semConta=usarAcesso("painel")==="fechado",[portao,abrirPortao]=useState(false);
   const [busca,buscar]=usarSessao("busca","");
-  const [area,escolher]=usarSessao("area","");
+  const [areaGuardada,escolher]=usarSessao("area","");
+  const area=areaDoCatalogo(areaGuardada);
   const [grupo,filtrar]=usarSessao("grupo","Todos");
   const [ordem,ordenar]=usarSessao("ordem","area");
   const [vista,definirVista]=usarGuardado<"estante"|"lista">("vista","estante");
@@ -100,14 +101,14 @@ function Salao({livros}:{livros:Livro[]}){
   const pesquisaveis=useMemo(()=>livros.map(l=>({...l,texto:"",blocos:[],...textos?.get(l.id)})),[livros,textos]);
   const indexados=useMemo(()=>pesquisaveis.map(l=>{
     const grifos=lerMarcas(idDeLeitura(l));
-    return {l,grifos:grifos.filter(m=>!m.marcador).length,indice:normal(l.titulo+" "+l.area+" "+l.texto+" "+grifos.map(m=>m.nota).join(" "))};
+    return {l,grifos:grifos.filter(m=>!m.marcador).length,indice:normal(l.titulo+" "+nomesDaArea(l.area).join(" ")+" "+l.texto+" "+grifos.map(m=>m.nota).join(" "))};
   }),[pesquisaveis]);
   const palavras=normal(busca).split(/\s+/).filter(Boolean);
   const passa=(g:string,l:Livro,grifos:number)=>{
     const e=estadoDe(leitura(l));
     return g==="Todos"||(g==="Por ler"?e==="novo":g==="Lendo"?e==="andamento":g==="Lidos"?e==="concluido":g==="Favoritos"?est.favoritos.includes(l.id):grifos>0);
   };
-  const semGrupo=indexados.filter(x=>(!area||x.l.area===area)&&palavras.every(p=>x.indice.includes(p)));
+  const semGrupo=indexados.filter(x=>(!area||areaDoCatalogo(x.l.area)===area)&&palavras.every(p=>x.indice.includes(p)));
   const filtrados=useMemo(()=>{
     const lista:Livro[]=semGrupo.filter(x=>passa(grupo,x.l,x.grifos)).map(x=>x.l);
     if(palavras.length&&ordem==="area"){
@@ -140,7 +141,7 @@ function Salao({livros}:{livros:Livro[]}){
   const lidos=livros.filter(l=>estadoDe(leitura(l))==="concluido").length;
   const destaques=indexados.reduce((n,x)=>n+x.grifos,0);
   const minutos=livros.reduce((n,l)=>n+l.minutos,0);
-  const nAreas=new Set(livros.map(l=>l.area)).size;
+  const nAreas=areasNaEstante(livros).length;
   const irResultados=()=>document.getElementById("bb-resultados")?.scrollIntoView({behavior:semMovimento()?"auto":"smooth",block:"start"});
   const escolherArea=(a:string)=>{escolher(a);if(a)window.setTimeout(irResultados,60)};
   const soBusca=busca.trim()&&!filtrados.length?indexados.filter(x=>palavras.every(p=>x.indice.includes(p))).length:0;
@@ -256,11 +257,12 @@ function BuscaPrincipal({livros,leitura,valor,aoMudar,aoAbrir,aoArea,aoVerResult
     if(!nq)return [];
     const resumos=livros.filter(l=>normal(l.titulo).includes(nq)).slice(0,5);
     const partes=livros.flatMap(l=>l.secoes.filter(s=>normal(s.titulo).includes(nq)).map(s=>({tipo:"parte" as const,l,secao:s}))).slice(0,4);
-    const areas=areasNaEstante(livros).filter(a=>normal(a).includes(nq)||normal(AREAS[a]?.tema??a).includes(nq)).map(nome=>({tipo:"area" as const,nome,total:livros.filter(l=>l.area===nome).length})).filter(a=>a.total);
+    const areas=gruposDaEstante(livros).filter(a=>nomesDaArea(a.nome).some(n=>normal(n).includes(nq)))
+      .map(({nome,itens})=>({tipo:"area" as const,nome,total:itens.length}));
     const trechos:Opcao[]=[];
     let total=0;
     for(const l of livros){
-      let achou=normal(l.titulo).includes(nq);
+      let achou=normal(l.titulo).includes(nq)||nomesDaArea(l.area).some(n=>normal(n).includes(nq));
       for(const b of l.blocos){
         if(b.nivel||b.texto.startsWith("|"))continue;
         const limpo=b.texto.replace(/\*\*|==/g,"");
@@ -337,7 +339,7 @@ function BuscaPrincipal({livros,leitura,valor,aoMudar,aoAbrir,aoArea,aoVerResult
         const r=leitura(o.l),e=estadoDe(r);
         return opcao(o,<>
           <span className="bb-sug__titulo-item"><Realce texto={o.l.titulo} q={q}/></span>
-          <span className="bb-sug__sub">{o.l.area} · {o.l.minutos} min de leitura</span>
+          <span className="bb-sug__sub">{areaDoCatalogo(o.l.area)} · {o.l.minutos} min de leitura</span>
           <span className={"bb-sug__estado bb-sug__estado--"+e}>{e==="andamento"?pctDe(r)+"%":NOME_ESTADO[e]}</span>
         </>,"r-"+o.l.id);
       }))}
@@ -362,7 +364,7 @@ function BuscaPrincipal({livros,leitura,valor,aoMudar,aoAbrir,aoArea,aoVerResult
 function Lista({filtrados,agrupar,leitura,questoes,favoritos,grifos,aoAbrir}:{
   filtrados:Livro[];agrupar:boolean;leitura:(l:Livro)=>Leitura|undefined;questoes:(l:Livro)=>number;favoritos:string[];grifos:Map<string,number>;aoAbrir:(l:Livro)=>void;
 }){
-  const grupos=agrupar?areasNaEstante(filtrados).map(a=>({nome:a,itens:novosPrimeiro(filtrados.filter(l=>l.area===a))})).filter(g=>g.itens.length):[{nome:"",itens:filtrados}];
+  const grupos=agrupar?gruposDaEstante(filtrados):[{nome:"",itens:filtrados}];
   return <div className="bb-grupos">{grupos.map(g=><section key={g.nome||"todos"} className="bb-grupo" aria-label={g.nome||"Resumos"}>
     {g.nome&&<header className="bb-grupo__topo" style={{"--capa":corDaArea(g.nome)} as CSSProperties}>
       <span className="bb-grupo__marca" aria-hidden="true"/>
@@ -375,7 +377,7 @@ function Lista({filtrados,agrupar,leitura,questoes,favoritos,grifos,aoAbrir}:{
         <a className="bb-linha__capa" href={linkResumo(l.id)} tabIndex={-1} aria-hidden="true"><Capa livro={l} leitura={r} mini/></a>
         <div className="bb-linha__corpo">
           <h3 className="bb-linha__titulo"><a href={linkResumo(l.id)}>{l.titulo}</a>{favoritos.includes(l.id)&&<Star size={15} fill="currentColor" aria-label="Favorito"/>}</h3>
-          <p className="bb-linha__meta"><span className="bb-linha__area"><i style={{background:l.cor}}/> {l.area}</span><span>{l.minutos} min</span><span>{l.secoes.filter(s=>s.nivel===2).length} partes</span>{nq>0&&<span>Com questões de prova</span>}{ng>0&&<span>{ng} {ng===1?"grifo":"grifos"}</span>}{l.antigo&&<span className="bb-antigo">{SELO_ANTIGO}</span>}</p>
+          <p className="bb-linha__meta"><span className="bb-linha__area"><i style={{background:l.cor}}/> {areaDoCatalogo(l.area)}</span><span>{l.minutos} min</span><span>{l.secoes.filter(s=>s.nivel===2).length} partes</span>{nq>0&&<span>Com questões de prova</span>}{ng>0&&<span>{ng} {ng===1?"grifo":"grifos"}</span>}{l.antigo&&<span className="bb-antigo">{SELO_ANTIGO}</span>}</p>
           {parou&&<p className="bb-linha__parou">Parou em: {parou}</p>}
         </div>
         <div className="bb-linha__lado">
@@ -410,7 +412,7 @@ function Ficha({livro,leitura,questoes,grifos,favorito,aoFavoritar,aoFechar}:{li
       <button type="button" className="bb-inspecao__fechar" onClick={aoFechar} aria-label="Fechar a ficha"><X size={20}/></button>
       <div className="bb-insp__palco" aria-hidden="true"><span className="bb-insp__alca"/><Capa livro={livro} leitura={leitura} favorito={favorito}/></div>
       <div className="bb-insp__dados">
-        <p className="bb-insp__linha"><span className="bb-insp__area"><i/> {livro.area}</span><span>Volume {livro.volume} da área</span>{livro.antigo&&<span className="bb-antigo">{SELO_ANTIGO}</span>}</p>
+        <p className="bb-insp__linha"><span className="bb-insp__area"><i/> {areaDoCatalogo(livro.area)}</span><span>Volume {livro.volume} da área</span>{livro.antigo&&<span className="bb-antigo">{SELO_ANTIGO}</span>}</p>
         <h2 className="bb-insp__titulo">{livro.titulo}</h2>
         <dl className="bb-insp__atributos">
           <div><dt>Leitura</dt><dd>~{livro.minutos} min</dd></div>

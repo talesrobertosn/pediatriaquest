@@ -1,3 +1,4 @@
+import {areaDoCatalogo,nomesDaArea} from "../../biblioteca/modelo";
 import {carregarLivros,usarTextos} from "../../biblioteca/arquivos";
 import {normalizar,indexar,trecho,type Entrada} from "./conteudo";
 import {usarConteudo} from "./usarConteudo";
@@ -83,7 +84,7 @@ export function BuscaPortal({ paginas, aoIr, focar, aoDigitar }: { paginas: Pagi
   };
 
   const prontas = useMemo(() => [...paginas, ...calculadoras].map((p) => ({ p, nome: normalizar(p.rotulo), w: palavras(`${p.rotulo} ${p.texto} ${p.chaves ?? ""}`) })), [paginas]);
-  const livrosProntos = useMemo(() => livros.map((l) => ({ l, w: palavras(l.titulo + " " + l.area), partes: l.partes.map((t) => ({ t, w: palavras(t) })) })), [livros]);
+  const livrosProntos = useMemo(() => livros.map((l) => ({ l, w: palavras(l.titulo + " " + nomesDaArea(l.area).join(" ")), partes: l.partes.map((t) => ({ t, w: palavras(t) })) })), [livros]);
 
   const assuntos = useMemo(() => ligacoes ? [...new Map([...ligacoes.classe].filter(([id]) => id.startsWith("tep-")).map(([, c]) => c).filter((c) => c.subtema && !/^(Sem subtema|Prova de )/.test(c.subtema)).map((c) => [c.tema + "/" + c.subtema, c])).values()].map((c) => ({ ...c, w: palavras(c.subtema) })) : [], [ligacoes]);
 
@@ -132,7 +133,7 @@ export function BuscaPortal({ paginas, aoIr, focar, aoDigitar }: { paginas: Pagi
       saida.push({
         chave: "r" + l.id, grupo: "Resumos", icone: "resumos", destino: "/resumos/" + encodeURIComponent(l.id),
         titulo: <Realce texto={l.titulo} termos={termos} />,
-        texto: parte ? <>Parte: <Realce texto={parte.t} termos={termos} /> · {l.area}</> : l.area,
+        texto: parte ? <>Parte: <Realce texto={parte.t} termos={termos} /> · {areaDoCatalogo(l.area)}</> : areaDoCatalogo(l.area),
       });
     }
     for (const b of acharAssuntos(baralhos.map((x) => ({ ...x, w: palavras(x.subtema) })), termos, 2)) saida.push({
