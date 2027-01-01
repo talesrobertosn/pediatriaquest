@@ -1,3 +1,4 @@
+import {lerConsulta} from "../../rota";
 import {useEffect,useMemo,useState,type ReactNode} from "react";
 import {ArrowDown,ArrowUp,Download,ExternalLink,Pencil} from "lucide-react";
 import {acervo} from "../../treino/acervo";
@@ -26,7 +27,7 @@ const pct=(v:number)=>Math.round(100*v)+"%";
 
 export function Triagem({parte}:{parte:Parte}){
   const relatos=usarFonte("relatos"),avaliacoes=usarFonte("avaliacoes"),notas=usarFonte("notas"),desempenho=usarFonte("desempenho"),gravar=usarGravar("relatos");
-  const [fila,abrir]=useState<Fila>("relatos"),[minimo,exigir]=useState("5"),[questoes,receber]=useState<Map<string,Questao>>(new Map()),[lidas,ler]=usarLidas();
+  const [fila,abrir]=useState<Fila>(()=>lerConsulta().get("filtro")==="prioridade"?"notas":"relatos"),[minimo,exigir]=useState("5"),[questoes,receber]=useState<Map<string,Questao>>(new Map()),[lidas,ler]=usarLidas();
   useEffect(()=>{let vivo=true;acervo().then(l=>{if(vivo)receber(new Map(l.map(q=>[q.id,q])))}).catch(()=>{/* Sem o acervo, aparece o código da questão. */});return ()=>{vivo=false}},[]);
   const info=(id:string):Info=>{const q=questoes.get(id);return q?{titulo:[q.tema,q.prova.nome,"Questão "+q.numero].join(", "),trecho:(q.enunciado??"").replace(/\s+/g," ").trim()}:{titulo:id,trecho:""}};
   const f=useMemo(()=>desempenho.estado==="pronto"?filas(desempenho.dados,Number(minimo)):null,[desempenho,minimo]);

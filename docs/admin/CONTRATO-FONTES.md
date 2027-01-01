@@ -19,6 +19,12 @@ Para quem escreve as funções no Supabase. O painel lê tudo por `src/admin/dad
 | `42501` | Confere o acesso de novo e mostra "Acesso restrito" |
 | Outro erro, queda de rede ou formato errado | "Não foi possível carregar", sem trocar valor por zero |
 
+## Agora e as leituras parciais
+
+A fila Pede ação mostra grupos e ocorrências individuais por prioridade. A contagem filtrada usa o total de itens da fila disponível. Relatos abrem os pendentes e avaliações abrem Notas por faixa, com prioridade primeiro. A Linha do dia e a fila identificam as fontes que não responderam mesmo quando há outra consulta em curso. Sem a leitura de decisões, a fila não afirma que um aviso de pagamento continua aberto. A Linha do dia mantém o registro histórico do erro. Uma série vazia não interrompe a página.
+
+Uma atualização ou gravação confirmada prevalece sobre a leitura anterior. Mesmo quando uma resposta está desatualizada, o código de permissão negada continua exigindo nova verificação de acesso. Testar com identificadores sintéticos e sem chamar serviços reais.
+
 ## Leituras que já existem
 
 | Função | Argumentos | Telas |
