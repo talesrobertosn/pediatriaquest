@@ -5,9 +5,13 @@ import {rotaDoLink} from "../rota";
 // a do motor de treino, na gaveta da conta, sem respostas no endereço.
 type Vista={leitura:boolean;naProva:boolean};
 type Ponto={vista?:Vista;id:string;topo:number;esquerda:number;abertos:number[]};
+function valido(ponto?:Ponto):ponto is Ponto{
+  return !!ponto&&typeof ponto.id==="string"&&Number.isFinite(ponto.topo)&&Number.isFinite(ponto.esquerda)&&
+    Array.isArray(ponto.abertos)&&ponto.abertos.every(i=>Number.isSafeInteger(i)&&i>=0);
+}
 export function pontoDeVolta(id:string):Ponto|undefined{
   const ponto=typeof history!=="undefined"&&history.state?.pedPonto;
-  return ponto?.id===id?ponto:undefined;
+  return valido(ponto)&&ponto.id===id?ponto:undefined;
 }
 function capturar(id:string,raiz:Element,vista?:Vista,leitor?:HTMLElement){
   const ponto:Ponto={id,vista,topo:leitor?.scrollTop??window.scrollY,esquerda:leitor?.scrollLeft??0,
@@ -30,13 +34,13 @@ export function lerRecarga(sessao:string,id:string):Ponto|undefined{
     if(entrada?.type!=="reload")return;
     const salvo=JSON.parse(sessionStorage.getItem(chave)??"null");
     if(salvo?.sessao===sessao&&salvo.rota===location.hash&&salvo.ponto?.id===id&&
-      Number.isFinite(salvo.ponto.topo)&&Array.isArray(salvo.ponto.abertos))return salvo.ponto;
+      valido(salvo.ponto))return salvo.ponto;
   }catch{ /* Sem posição anterior. */ }
 }
 
 export function prepararRecarga(ponto?:Ponto){
   try{sessionStorage.removeItem(chave)}catch{ /* Armazenamento indisponível. */ }
-  if(ponto&&!history.state?.pedPonto)history.replaceState({...history.state,pedPonto:ponto},"");
+  if(ponto&&!valido(history.state?.pedPonto))history.replaceState({...history.state,pedPonto:ponto},"");
 }
 
 export function abrirComVolta(e:MouseEvent<HTMLElement>,id:string,leitor?:HTMLElement,vista?:Vista){
@@ -52,6 +56,9 @@ export function abrirComVolta(e:MouseEvent<HTMLElement>,id:string,leitor?:HTMLEl
 }
 
 export function restaurar(ponto:Ponto,raiz:HTMLElement,leitor=false){
+  // O carregamento pode terminar após uma nova navegação. O ponto pertence
+  // somente à entrada que o entregou, mesmo se o ID reaparecer em outra.
+  if(history.state?.pedPonto!==ponto)return;
   raiz.querySelectorAll("details").forEach((d,i)=>{d.open=ponto.abertos.includes(i)});
   (leitor?raiz:window).scrollTo({top:ponto.topo,left:ponto.esquerda,behavior:"instant"});
   const {pedPonto,...resto}=history.state;
