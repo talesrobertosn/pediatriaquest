@@ -13,6 +13,23 @@ const arquivos={"/leituras/indice.json":{livros:[livro],busca:"busca.json",previ
   ]},
   "/provas/indicadores.json":{provas:[],itens:[],temas:{}},"/provas/temas.json":{}};
 
+async function testarAlturaReduzida(p){
+  const campo=p.locator(".bb-busca input"),tela=p.viewportSize();
+  await campo.fill("Z");
+  await p.locator(".bb-sug").waitFor();
+  await campo.evaluate(e=>e.scrollIntoView({block:"center",behavior:"instant"}));
+  await p.setViewportSize({...tela,height:320});
+  await p.waitForFunction(()=>{
+    const e=document.querySelector(".bb-busca input"),r=e.getBoundingClientRect();
+    return e===document.activeElement&&document.elementFromPoint(r.x+10,r.y+10)===e;
+  },null,{timeout:2500});
+  await p.keyboard.press("Escape");
+  assert(await campo.evaluate(e=>e===document.activeElement&&e.value==="Z"&&e.getAttribute("aria-expanded")==="false"));
+  await p.setViewportSize(tela);
+  await p.keyboard.press("Escape");
+  assert(await campo.evaluate(e=>e===document.activeElement&&!e.value));
+}
+
 async function testarBusca(p){
   const campo=p.locator(".bb-busca input"),limpar=p.getByRole("button",{name:"Limpar a busca",exact:true});
   const fileiras=p.locator(".bbc-fileira"),total=await fileiras.count();
@@ -83,6 +100,7 @@ async function testarBusca(p){
       if(tela==="estante"){
         await p.locator(width<860?".bbc-filtro--lista:first-child":".bbc-filtro--lista:last-child").waitFor();
         await testarBusca(p);
+        await testarAlturaReduzida(p);
         await medir(".bbc-filtro");
         await medir(".bbc-fileira__tudo");
       }else{

@@ -292,6 +292,21 @@ function BuscaPrincipal({campo,ocultos,livros,leitura,valor,aoMudar,aoAbrir,aoAr
     if(total>resumos.length)lista.push({tipo:"todos",total});
     return lista;
   },[livros,nq,q,total]);
+  // O teclado pode reduzir só a área visível, sem redimensionar a página.
+  useEffect(()=>{
+    const tela=window.visualViewport;
+    const janela=tela??window;
+    const ajustar=()=>{
+      const el=campo.current;
+      if(!el||document.activeElement!==el||tela&&tela.scale!==1)return;
+      const r=el.getBoundingClientRect(),topo=tela?.offsetTop??0,altura=tela?.height??window.innerHeight;
+      if(r.top<topo||r.bottom>topo+altura){
+        window.scrollBy({top:r.top+r.height/2-topo-altura/2,behavior:"instant"});
+      }
+    };
+    janela.addEventListener("resize",ajustar);
+    return ()=>janela.removeEventListener("resize",ajustar);
+  },[campo]);
   const porTeclado=useRef(false);
   useEffect(()=>{if(!aberta)ativar(-1)},[aberta]);
   useEffect(()=>{ativar(-1)},[q]);
