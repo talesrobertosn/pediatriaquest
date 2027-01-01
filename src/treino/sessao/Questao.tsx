@@ -18,6 +18,7 @@ import { AVISO_PROVAVEL, chaveDeCorrecao, juntarNotas, autoavaliavel, certaDoIte
 import type { Questao, SessaoProps } from "../tipos";
 
 type Props = Pick<SessaoProps,"dados"|"anotar"> & {
+  acervo?:Questao[];
   posicao?:{numero:number;total:number};
   caixaNotas:RefObject<HTMLDetailsElement>;
   /** A ordem nova guardada na sessão, e se a pessoa pediu para ver a da prova. */
@@ -152,10 +153,10 @@ export function Cartao(props:Props) {
     {corrigir && !!q.baseadaEm?.length && <p>Baseada em: {q.baseadaEm.map((chave,i)=>{
       const [id,numero]=chave.split(":");
       const nome=id.replace(/^tep-(\d{4})$/,"TEP $1").replace(/^discursiva-(\d{4})$/,"TEP $1 discursiva");
-      return <span key={i}>{i>0 && ", "}<a href={"#/questao/"+chave}>{nome}, questão {numero}</a></span>;
+      return <span key={i}>{i>0 && ", "}<a data-original="" href={"#/questao/"+encodeURIComponent(chave)}>{nome}, questão {numero}</a></span>;
     })}</p>}
     {corrigir && <div className="ped-ancora-comentario" ref={blocoComentario}>
-      <Comentario q={q} comentario={comentado.comentario} estado={comentado.estado} tentar={comentado.tentar}
+      <Comentario acervo={props.acervo} q={q} comentario={comentado.comentario} estado={comentado.estado} tentar={comentado.tentar}
         avaliarItem={(i,total)=>{
           const nota=item.notasItens?.[i];
           if(nota) return <p>{({certa:"Acertei",parcial:"Parcial",errada:"Errei"})[nota]}</p>;

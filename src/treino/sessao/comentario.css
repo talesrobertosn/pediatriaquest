@@ -99,7 +99,7 @@
 .ped-apoio>header span{font:750 .72em/1.2 var(--fonte-texto);letter-spacing:.09em;text-transform:uppercase;color:var(--ped-marca-forte)}
 .ped-sessao .ped-cm .ped-apoio>header h3{margin-top:.2em;font-size:1.28em;line-height:1.3}
 .ped-apoio__referencias{border-top:1px solid var(--ped-traco);padding:.8em 1.3em;font-size:.9em;color:var(--ped-texto-2);overflow-wrap:anywhere}
-.ped-apoio__referencias summary{cursor:pointer;font-weight:650;color:var(--ped-texto);min-height:28px}
+.ped-apoio__referencias summary{cursor:pointer;font-weight:650;color:var(--ped-texto);min-height:44px}
 .ped-apoio__referencias ol{margin:.65em 0 .2em;padding-left:1.3em;display:grid;gap:.6em;line-height:1.5}
 
 /* Resumo do tema */
@@ -123,3 +123,4 @@
 .ped-modelo {border:1px solid var(--ped-traco);border-radius:12px;padding:4px 14px;margin:10px 0;overflow-wrap:anywhere}
 .ped-modelo summary {cursor:pointer;padding:12px 0;min-height:44px;color:var(--ped-marca-forte);font-weight:700}
 .ped-cm .et-esqueleto,.ped-resumo[aria-busy="true"]{min-height:10rem;display:grid;align-content:center}
+.ped-apoio__referencias a{display:flex;align-items:center;min-height:44px;color:var(--ped-marca-forte);text-decoration:underline;text-underline-offset:.15em}

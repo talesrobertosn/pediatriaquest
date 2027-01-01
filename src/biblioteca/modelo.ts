@@ -1,3 +1,4 @@
+import {medirLeitura} from "../../scripts/resumos/leitura.mjs";
 import {separar,type Bloco} from "./leitor/texto";
 /**
  * Dados da Biblioteca do Ped. O conteúdo vem de public/biblioteca-tep.json (texto em markdown, sem alteração).
@@ -56,8 +57,8 @@ export function montar(itens:Resumo[]):Livro[]{
   return itens.map(r=>{
     const blocos=separar(r.texto);
     const volume=(ordem.get(r.area)??0)+1;ordem.set(r.area,volume);
-    const palavras=r.texto.split(/\s+/).length;
-    return {...r,quantidadeBlocos:blocos.length,antigo:!Array.isArray(r.referencias),slug:slug(r.area),cor:corDaArea(r.area),volume,palavras,minutos:Math.ceil(palavras/200),blocos,
+    const {palavras,minutos}=medirLeitura(r.texto);
+    return {...r,quantidadeBlocos:blocos.length,antigo:!Array.isArray(r.referencias),slug:slug(r.area),cor:corDaArea(r.area),volume,palavras,minutos,blocos,
       secoes:blocos.filter(b=>b.nivel).map(b=>({id:b.id,titulo:b.texto.replace(/\*\*|==/g,""),nivel:b.nivel}))};
   });
 }

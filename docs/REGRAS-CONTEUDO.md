@@ -4,26 +4,35 @@ Fonte única das regras de comentário, Ped Questões Simulados e resumo. Vem do
 (`~/ortoquestoes/docs/REGRAS-CONTEUDO.md`, que continua sendo a referência quando faltar algo aqui) e das
 orientações do Tales de 22/12/2026. Orientação nova do Tales sobre conteúdo entra aqui, com a data.
 
-## 0. O fluxo (Tales, 22/12/2026)
+## 0. Ordem de trabalho por assunto (Tales, 01/01/2027)
 
-A ordem é sempre **do assunto que mais cai para o que menos cai** (contagem das questões do TEP por subtema, em
-`public/provas/temas.json`). Em cada assunto, nesta sequência:
+Esta ordem substitui as orientações anteriores de sequência e tamanho. Use a frequência de oficiais por
+subtema em `public/provas/temas.json`, da maior para a menor, incluindo as raras. O Claude cuida do
+conteúdo. O Codex atua exclusivamente na engenharia, inclusive nos testes.
 
-1. **Comentar as questões** do assunto, cada comentário uma miniaula, citando livro e capítulo.
-2. **Criar os Ped Questões Simulados** do assunto: questões autorais baseadas no que já caiu (gêmeas e
-   parecidas). Cada uma diz por que foi criada ("no TEP de tal ano caiu tal coisa") e cita o livro.
-3. **Colocar no site** (comentários e simulados).
-4. **Escrever o resumo** do assunto, na estrutura dos resumos do Orto, ligado às questões e aos simulados.
+1. Ler os capítulos e cruzar as fontes. Sempre que possível, comparar obras no corpo dos comentários e
+   resumos, preservando a edição, o capítulo e a página verificados. Distinguir o que a obra afirma da
+   interpretação didática. Uma fonte suficiente não exige uma segunda.
+2. Comentar todas as oficiais do assunto, preservando os gabaritos.
+3. Preparar as gêmeas no estilo, extensão e nível da banca. Registrar originais reais em `baseadaEm`.
+   Conferir provas e anos, a mudança de enfoque, a utilidade e a orientação de preparo. Não inferir
+   recorrência. Nos dois tipos, considerar 4.000 a 8.000 caracteres por comentário, incluindo as
+   alternativas. A faixa é indicativa. Não há meta de 22 mil.
+4. Produzir ou completar o resumo integral, incluindo também o que ainda não caiu. A média desejada
+   de 70 a 80 minutos é flexível conforme o assunto. Não alongar nem encurtar para atingir uma faixa.
+5. Voltar aos comentários, citar a seção exata, ligar originais e simuladas na seção e conferir o
+   caminho nos dois sentidos, inclusive a volta ao treino.
 
-Só depois disso passa-se ao assunto seguinte.
+A [conferência técnica](FORMATO-RESUMOS.md#conferência-do-ciclo-por-assunto) mede metadados.
+A leitura das fontes, o mérito das citações e a sequência real de autoria exigem revisão editorial.
 
-## 0.1. Orientações de 23/12/2026 (prevalecem sobre o resto)
+## 0.1. Orientações de 23/12/2026 (complementam a seção 0)
 
 - Todo comentário é miniaula, também nos Ped Questões Simulados, no nível dos OrtoQuestões Simulados. Comentário de
   três parágrafos não vale e é refeito.
 - Livro com moderação: em geral uma etiqueta por parágrafo, sem narrar o livro a cada frase. Sempre que possível,
   mais de um livro, comparados quando divergem.
-- O resumo ensina o tema a partir das questões. Resumo curto não vale: 25 a 45 mil caracteres.
+- O resumo ensina o tema a partir das questões. A duração segue a seção 0.
 - Todas as provas que temos ficam no site, comentadas.
 - Comentário, simulado e resumo são escritos só pelo Claude, nunca pelo Codex.
 - Leitura do resumo: coluna larga, letra de 19 a 20 px, entrelinha normal, texto justificado, em rolagem.
@@ -53,8 +62,7 @@ Campos (origem em `../conteudo-ped/claude/comentarios/tep-<ano>.json`, chave `<a
 | `geradoEm`, `conferido` | Data (AAAA-MM-DD) e `false` até a pediatra revisar. |
 | `pendencias`, `paginasLidas` | Internos, nunca publicados: o que faltou de fonte e as folhas lidas. |
 
-- **Tamanho pela importância**, sem meta de caracteres: fato seco 0,8 a 2 mil; conceito com pegadinha 2 a 3 mil;
-  mecanismo 3 a 5 mil; conduta, caso clínico ou questão-chave 4 a 8 mil.
+- Para extensão e referências de oficiais e simuladas, siga a seção 0.
 - **Nada copiado**: nenhum parágrafo repetido entre questões; nunca copiar o comentário da SBP.
 - **"> Na prova:"** só quando houver uma frase de memória que valha.
 - **Ponte para o resumo** quando ele existir: "isso está no resumo de X, seção Y".
@@ -117,7 +125,7 @@ dos resumos do Orto (`~/oq-pub/conteudo/biblioteca/<id>.md`), que o Ped segue:
   (como a prova perguntou, com prova e ano) e `armadilha` (o que as alternativas erradas fazem). Questão de prova
   é ligada como relacionada; Ped Simulado, como treino. Todas as questões do assunto ficam ligadas na seção certa.
 - **Figura** só quando necessária (seção 5).
-- Tamanho: 45 mil caracteres ou mais, sem seção-enchimento.
+- A extensão acompanha o assunto, conforme a seção 0.
 - Resumo existente não perde ligação de questão ao ser revisto.
 
 Publicação em `scripts/resumos/` (um `<id>.json` por resumo em `../conteudo-ped/claude/resumos/`).
