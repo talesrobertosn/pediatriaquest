@@ -44,7 +44,8 @@ type Retorno={
 };
 // Só a última saída para o leitor, em memória nesta aba. A busca pode conter uma nota.
 let retorno:Retorno|undefined;
-let pendencias:{mesmaConta:ReturnType<typeof vigiarConta>;notas:Map<string,string>}|undefined;
+type Rascunho={base:string;nota:string};
+let pendencias:{mesmaConta:ReturnType<typeof vigiarConta>;notas:Map<string,Rascunho>}|undefined;
 function lerRetorno(){
   if(retorno?.mesmaConta()&&history.state?.pedCaderno===retorno.entrada)return retorno;
 }
@@ -60,7 +61,7 @@ export function Caderno({livros}:{livros:Livro[]}){
   const [ordem,ordenar]=useState<Ordem>(volta?.ordem??"resumo");
   const [chaveEmRevisao,selecionar]=useState<string|null>(null);
   const [desfazer,guardar]=useState<{id:string;marca:Marca;indice:number}|null>(null);
-  const [rascunhos,definirRascunhos]=useState(()=>pendencias?.mesmaConta()?pendencias.notas:new Map<string,string>());
+  const [rascunhos,definirRascunhos]=useState(()=>pendencias?.mesmaConta()?pendencias.notas:new Map<string,Rascunho>());
   useLayoutEffect(()=>{
     pendencias=undefined;
     if(!rascunhos.size)return;
@@ -136,6 +137,17 @@ export function Caderno({livros}:{livros:Livro[]}){
   }),[livros]);
   const link=(l:Livro,b?:string)=>l.versao||!livros.some(x=>x.id===l.id&&x.aprofundamento)?urlResumo(l.id,b):urlLongo(l.id,b);
   const todos=useMemo(()=>montarCaderno(versoes,lerMarcas),[livros,versao]); // eslint-disable-line react-hooks/exhaustive-deps
+  const notaVisivel=(i:Item)=>rascunhos.get(chaveNota(i))?.nota??i.marca.nota;
+  // Outra aba pode ter gravado exatamente o rascunho local. Não grave por cima.
+  useLayoutEffect(()=>{
+    if(!rascunhos.size)return;
+    const iguais=todos.filter(i=>rascunhos.get(chaveNota(i))?.nota===i.marca.nota);
+    if(!iguais.length)return;
+    const restantes=new Map(rascunhos);
+    for(const i of iguais)restantes.delete(chaveNota(i));
+    definirRascunhos(restantes);
+    if(!restantes.size)avisar("");
+  },[todos,rascunhos]);
   const presentes=rascunhos.size?new Set(todos.map(chaveNota)):null;
   const semMarca=[...rascunhos].filter(([chave])=>!presentes?.has(chave));
   const descartar=(chave:string)=>{
@@ -146,14 +158,14 @@ export function Caderno({livros}:{livros:Livro[]}){
       return novos;
     });
     if(rascunhos.size===1)avisar("");
-    (buscaRef.current??bibliotecaRef.current)?.focus();
+    (campos.current.get(chave)??buscaRef.current??bibliotecaRef.current)?.focus();
   };
   const q=normal(busca);
   const itens=useMemo(()=>{
-    const l=todos.filter(i=>(!area||areaDoCatalogo(i.livro.area)===area)&&(!cor||i.marca.cor===cor)&&(so!=="notas"||i.marca.nota.trim())&&(so!=="favoritos"||i.marca.favorita)
-      &&(!q||normal(i.texto+" "+i.marca.nota+" "+i.livro.titulo).includes(q)));
+    const l=todos.filter(i=>(!area||areaDoCatalogo(i.livro.area)===area)&&(!cor||i.marca.cor===cor)&&(so!=="notas"||i.marca.nota.trim()||rascunhos.has(chaveNota(i)))&&(so!=="favoritos"||i.marca.favorita)
+      &&(!q||normal(i.texto+" "+i.marca.nota+" "+i.livro.titulo).includes(q)||normal(rascunhos.get(chaveNota(i))?.nota??"").includes(q)));
     return ordem==="recentes"?[...l].sort((a,b)=>(b.marca.criadaEm??0)-(a.marca.criadaEm??0)):l;
-  },[todos,area,cor,so,q,ordem]);
+  },[todos,area,cor,so,q,ordem,rascunhos]);
   useEffect(()=>{
     const chaves=new Set(versoes.map(l=>chaveMarcas(idDeLeitura(l))));
     const mudou=(e:StorageEvent)=>{if(e.storageArea===localStorage&&(!e.key||chaves.has(e.key)))atualizar(v=>v+1)};
@@ -166,9 +178,22 @@ export function Caderno({livros}:{livros:Livro[]}){
     if(ok)atualizar(v=>v+1);
     return ok;
   };
-  const mudar=(i:Item,m:Partial<Marca>|null)=>{
+  const mudar=(i:Item,m:Partial<Marca>|null,substituir=false)=>{
+    const chave=chaveNota(i);
+    const base=rascunhos.get(chave)?.base??i.marca.nota;
+    // Só vale substituir a versão que a pessoa acabou de conferir.
+    if(substituir&&!window.confirm("Substituir a nota salva pelo seu rascunho?"))return;
     const id=idDeLeitura(i.livro),lista=lerMarcas(id);
     const indice=lista.findIndex(x=>x.id===i.marca.id);
+    if(m?.nota!==undefined){
+      const nota=m.nota;
+      const atual=lista[indice]?.nota;
+      if(atual!==(substituir?i.marca.nota:base)&&atual!==nota){
+        definirRascunhos(anteriores=>new Map(anteriores).set(chave,{base,nota}));
+        if(atual!==i.marca.nota)atualizar(v=>v+1);
+        return;
+      }
+    }
     if(indice<0){atualizar(v=>v+1);return}
     const marca=lista[indice];
     if(m===null)lista.splice(indice,1);
@@ -184,7 +209,7 @@ export function Caderno({livros}:{livros:Livro[]}){
         const k=chaveNota(i);
         if(ok&&!atuais.has(k))return atuais;
         const novos=new Map(atuais);
-        if(!ok&&m?.nota!==undefined)novos.set(k,m.nota);
+        if(!ok&&m?.nota!==undefined)novos.set(k,{base,nota:m.nota});
         else novos.delete(k);
         return novos;
       });
@@ -202,7 +227,23 @@ export function Caderno({livros}:{livros:Livro[]}){
     guardar(null);
   };
   const botaoDesfazer=desfazer&&<button ref={desfazerRef} className="bb-botao-linha" type="button" onClick={restaurar}>Desfazer a remoção</button>;
-  const notaVisivel=(i:Item)=>rascunhos.get(chaveNota(i))??i.marca.nota;
+  const avisoDaNota=(i:Item)=>{
+    const chave=chaveNota(i),rascunho=rascunhos.get(chave);
+    if(!rascunho)return null;
+    if(rascunho.base!==i.marca.nota&&rascunho.nota!==i.marca.nota)return <div className="bb-nota-conflito">
+      <p role="status">A nota mudou em outra aba. Seu rascunho continua no campo acima.</p>
+      <p><strong>Nota salva</strong></p>
+      <p style={{whiteSpace:"pre-wrap"}}>{i.marca.nota||"Nota vazia"}</p>
+      <div className="bb-nota-item__acoes">
+        <button type="button" onClick={()=>descartar(chave)}>Manter nota salva</button>
+        <button type="button" onClick={()=>mudar(i,{nota:rascunho.nota},true)}>Salvar meu rascunho</button>
+      </div>
+    </div>;
+    return <p className="bb-nota-item__acoes" role="status">
+      Nota não salva. Copie o texto antes de sair.
+      <button type="button" onClick={()=>mudar(i,{nota:rascunho.nota})}>Tentar salvar novamente</button>
+    </p>;
+  };
   const baixar=()=>{
     // Se a gravação falhar, a cópia deve levar o texto ainda visível.
     const visiveis=itens.map(i=>({...i,marca:{...i.marca,nota:notaVisivel(i)}}));
@@ -256,7 +297,7 @@ export function Caderno({livros}:{livros:Livro[]}){
         <Retrato cena="leitura" src={gigiCaderno} alt="" width={150} height={150} style={{float:"right",width:"clamp(96px,14vw,150px)",height:"auto"}} decoding="async" loading="lazy"/>
         <p className="bb-placa__selo">Biblioteca do TEP</p>
         <h1>Meu caderno de estudo</h1>
-        <p className="bb-caderno__apoio">{todos.length?`${todos.length} ${todos.length===1?"destaque":"destaques"} em ${new Set(todos.map(i=>i.livro.id)).size} ${new Set(todos.map(i=>i.livro.id)).size===1?"resumo":"resumos"}, ${todos.filter(i=>i.marca.nota.trim()).length} com nota. Tudo guardado neste navegador.`:"Seus grifos e notas de todos os resumos aparecem aqui, guardados neste navegador."}</p>
+        <p className="bb-caderno__apoio">{todos.length?`${todos.length} ${todos.length===1?"destaque":"destaques"} em ${new Set(todos.map(i=>i.livro.id)).size} ${new Set(todos.map(i=>i.livro.id)).size===1?"resumo":"resumos"}, ${todos.filter(i=>notaVisivel(i).trim()).length} com nota. ${rascunhos.size?"Há alterações não salvas.":"Tudo guardado neste navegador."}`:"Seus grifos e notas de todos os resumos aparecem aqui, guardados neste navegador."}</p>
       </div>
       {todos.length>0&&<div className="bb-caderno__acoes">
         <button type="button" className="bb-botao-ler" disabled={!itens.length} onClick={()=>revisar(0)}><NotebookPen size={17}/> Revisar em sequência</button>
@@ -274,7 +315,7 @@ export function Caderno({livros}:{livros:Livro[]}){
     </section>}
 
     {falha&&<p className="bb-porta" role="alert">{falha}</p>}
-    {semMarca.map(([chave,nota])=><div key={chave} className="bb-nota-item bb-nota-sem-marca">
+    {semMarca.map(([chave,{nota}])=><div key={chave} className="bb-nota-item bb-nota-sem-marca">
       <p role="status">Este destaque não está mais no caderno. {nota?"Copie a nota antes de sair.":"A nota pendente está vazia."}</p>
       {nota&&<textarea readOnly rows={2} aria-label="Nota não salva" value={nota}/>}
       <p className="bb-nota-item__acoes"><button type="button" onClick={()=>descartar(chave)}>Descartar nota</button></p>
@@ -304,10 +345,7 @@ export function Caderno({livros}:{livros:Livro[]}){
         <blockquote><span>{i.texto}</span></blockquote>
         <textarea ref={el=>{if(el)campos.current.set(chaveNota(i),el);else campos.current.delete(chaveNota(i))}}
           rows={i.marca.nota?2:1} aria-label="Nota" placeholder="Escrever uma nota" value={notaVisivel(i)} onChange={e=>mudar(i,{nota:e.target.value})}/>
-        {rascunhos.has(chaveNota(i))&&<p className="bb-nota-item__acoes" role="status">
-          Nota não salva. Copie o texto antes de sair.
-          <button type="button" onClick={()=>mudar(i,{nota:rascunhos.get(chaveNota(i))})}>Tentar salvar novamente</button>
-        </p>}
+        {avisoDaNota(i)}
         <p className="bb-nota-item__acoes">
           <button type="button" aria-pressed={!!i.marca.favorita} onClick={()=>mudar(i,{favorita:!i.marca.favorita})}><Star size={15} fill={i.marca.favorita?"currentColor":"none"}/> {i.marca.favorita?"Favorito":"Favoritar"}</button>
           <a onClick={e=>prepararVolta(e,i)} href={link(i.livro,i.marca.ancora.trechos[0].bloco)}>Abrir no resumo <ChevronRight size={14}/></a>
