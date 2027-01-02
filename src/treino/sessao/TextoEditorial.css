@@ -137,6 +137,8 @@ button.te-curta { display:none }
     background:var(--lr-veu,var(--ped-marca-veu)); color:var(--lr-tinta,var(--ped-marca-forte));
     font:650 13px/1.4 var(--fonte-texto); text-align:left; cursor:pointer;
   }
+  /* Em linhas consecutivas, o arredondamento do toque pode atingir a fonte vizinha. */
+  button.te-curta:has(~ button.te-curta), button.te-curta ~ button.te-curta { min-height:46px }
   .te-curta:focus-visible { outline:3px solid var(--lr-tinta,var(--ped-marca-forte)); outline-offset:1px }
   .te-curta::after { content:attr(data-fonte); overflow-wrap:anywhere }
   .te-curta svg { flex:none }
