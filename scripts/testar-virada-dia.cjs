@@ -182,6 +182,30 @@ async function testarRetratos(contexto,p,url,js,evento){
   console.log(evento,quantidade,"dias conferidos");
 }
 
+async function testarSequencia(p,js){
+  const chave="ped:revisao:dias-meta";
+  const dias=Array.from({length:800},(_,i)=>new Date(meia-(i+2)*dia).toISOString().slice(0,10));
+  const esperados=[...dias.slice(0,799).reverse(),"2027-01-31"];
+  const medir=async()=>{
+    await estado(p);
+    return p.evaluate(chave=>({
+      datas:JSON.parse(localStorage[chave]),
+      sequencia:document.querySelector("#rv-topo [title] dd strong").textContent.match(/\d+/)[0]
+    }),chave);
+  };
+  const perfis=[dias,[...dias.slice(0,799).reverse(),dias[0],"2027-02-29","x"]];
+  for(const dados of perfis){
+    await p.reload();
+    await p.evaluate(({chave,dados})=>localStorage[chave]=JSON.stringify(dados),{chave,dados});
+    await p.evaluate(js);
+    assert.deepEqual(await medir(),{datas:esperados,sequencia:"800"});
+  }
+  await p.reload();
+  await p.evaluate(js);
+  assert.deepEqual(await medir(),{datas:esperados,sequencia:"800"});
+  console.log("sequência de 800 dias conferida");
+}
+
 async function testarDatas(p,js,evento){
   const chave="ped:revisao:retratos";
   const registro=(dia,pendentes=4,vencidas=1)=>({dia,pendentes,vencidas});
@@ -253,7 +277,7 @@ async function testarDatas(p,js,evento){
   const b=await chromium.launch({executablePath:"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"});
   try{
     const perfis=["relogio","invertida","duplicada","cotaOrdem"];
-    for(const evento of [...perfis,"cotaGrafico","cotaAbas","abas","limite","dias","semEspaco","marca","abandono","cota","timer","visibilitychange","focus","pageshow","manual"]){
+    for(const evento of ["sequencia",...perfis,"cotaGrafico","cotaAbas","abas","limite","dias","semEspaco","marca","abandono","cota","timer","visibilitychange","focus","pageshow","manual"]){
       const contexto=await b.newContext({timezoneId:evento==="timer"?"America/Sao_Paulo":"Asia/Tokyo",serviceWorkers:"block"});
       const p=await contexto.newPage();
       const erros=[];
@@ -263,8 +287,9 @@ async function testarDatas(p,js,evento){
       await p.clock.install({time:new Date(meia-60000)});
       await p.clock.pauseAt(new Date(meia-10000));
       await p.goto(url);
-      if(perfis.includes(evento)){
-        await testarDatas(p,js,evento);
+      if(evento==="sequencia"||perfis.includes(evento)){
+        if(evento==="sequencia") await testarSequencia(p,js);
+        else await testarDatas(p,js,evento);
         assert.deepEqual(erros,[]);
         await contexto.close();
         continue;

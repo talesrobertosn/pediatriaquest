@@ -13,7 +13,7 @@ import {useResumos} from "../cronograma/apoio";
 import {edicoesTep} from "../desempenho/frequencia";
 import type {Estado} from "../desempenho/metricas";
 import {chaveDados,chaveSessao,gravar,lembrarAntes,ler,mudarLembrarAntes,rodadas} from "../historico";
-import {duracao,lerPlano,limites,salvarRitmoRevisao,type Plano} from "../ritmo";
+import {dataValida,duracao,lerPlano,limites,salvarRitmoRevisao,type Plano} from "../ritmo";
 import {Janela} from "../sessao/Leitura";
 import {corDaArea} from "../temas/areas";
 import {usarLivros} from "../../biblioteca/dados";
@@ -34,7 +34,7 @@ const POR_PAGINA=20, DIAS=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"], CHAVE_AR
 const daConta=(nome:string)=>chaveDados.replace("ped:estudo:v1","ped:revisao:"+nome);
 function lerMetas(chave:string){
   const v=ler<unknown>(chave,[]);
-  return Array.isArray(v)?v.filter((x):x is string=>typeof x==="string"):[];
+  return Array.isArray(v)?[...new Set(v.filter(dataValida))].sort().slice(-800):[];
 }
 const dataDe=(ms:number)=>new Date(ms).toLocaleDateString("pt-BR",{weekday:"short",day:"2-digit",month:"2-digit",timeZone:FUSO_DIA}).replace(".","");
 const quantas=(n:number)=>milhar(n)+(n===1?" questão":" questões");
@@ -151,8 +151,9 @@ export function Revisao({questoes,dados,iniciar,registro,itens,agora,aoMudarRitm
   useEffect(()=>{
     // A aba pode ter ficado aberta enquanto outra completava a fila anterior.
     const salvas=lerMetas(chaveMetas);
-    if(zerou && !salvas.includes(hoje)){
-      const novas=[...salvas,hoje].slice(-800);
+    // Uma data anterior à janela completa não deve expulsar uma mais recente.
+    if(zerou && !salvas.includes(hoje) && (salvas.length<800 || salvas[0]<hoje)){
+      const novas=[...salvas,hoje].sort().slice(-800);
       if(gravar(chaveMetas,novas)){
         guardarMetas(novas);avisarMeta(false);
       }else{
