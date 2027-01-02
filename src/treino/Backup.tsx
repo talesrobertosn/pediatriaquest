@@ -236,9 +236,9 @@ function Arquivo({dados,mapa,salvar,aberto=false}:PropsBackup){
             <div><strong>No arquivo</strong><p>{notas.arquivo[id]||"Nota vazia"}</p></div>
           </div>
           <label>Qual texto guardar? <select value={escolha} style={{maxWidth:"100%"}} onChange={e=>escolher({...escolhas,[id]:e.target.value as EscolhaNota})}>
-            <option value="ambas">Os dois textos</option>
-            <option value="local">Só o deste navegador</option>
-            <option value="arquivo">Só o do arquivo</option>
+            <option value="ambas">Ambos</option>
+            <option value="local">Só local</option>
+            <option value="arquivo">Só arquivo</option>
           </select></label>
         </details>;
       })}

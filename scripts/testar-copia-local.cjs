@@ -90,6 +90,48 @@ async function importar(p,texto,valido=true){
   await inicial.getByRole("alert").waitFor()
   assert(!baixou)
   await origem.close()
+  for(const width of [320,390,1440])for(const tema of ["claro","escuro"]){
+    const ctx=await chrome.newContext({serviceWorkers:"block",reducedMotion:"reduce",viewport:{width,height:844}})
+    const p=await abrir(ctx,{"ped:estudo:v1":{...dados("x"),notas:{x:"Z"}},"ped:ritmo:v1":{teto:15}})
+    await p.evaluate(t=>{
+      document.documentElement.dataset.tema=t
+      document.querySelector("#app").className="cad-backup"
+      document.body.className="cad"
+      document.body.style.maxWidth="720px"
+      document.body.style.margin="auto"
+    },tema)
+    for(const path of ["src/estilo.css","src/treino/minha-pagina.css"])await p.addStyleTag({path})
+    const campo=p.locator("input[type=file]"),caixa=p.locator("input[type=checkbox]")
+    const mesmo={name:"x.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify({...arquivo,ritmo:{teto:15,retomadaEm:"2027-01-31"}}))}
+    for(const fonte of [16,32]){
+      await p.evaluate(f=>document.body.style.fontSize=document.documentElement.style.fontSize=f+"px",fonte)
+      await campo.setInputFiles(mesmo)
+      await caixa.focus()
+      await p.keyboard.press("Space")
+      assert.ok(await caixa.isChecked())
+      await p.locator(".copia-local section details summary").first().click()
+      const medidas=await p.evaluate(()=>{
+        const caixa=document.querySelector(".copia-local input[type=checkbox]")
+        caixa.scrollIntoView({block:"center",behavior:"instant"})
+        const r=caixa.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2
+        const pontos=Array.from({length:44},(_,i)=>document.elementFromPoint(x,y+i-21.5)?.closest("label")===caixa.closest("label")).filter(Boolean).length
+        const seletor=document.querySelector(".copia-local select")
+        const horizontal=Array.from({length:44},(_,i)=>document.elementFromPoint(x+i-21.5,y)?.closest("label")===caixa.closest("label")).filter(Boolean).length
+        const ctx=document.createElement("canvas").getContext("2d")
+        ctx.font=getComputedStyle(seletor).font
+        const cabem=[...seletor.options].every(o=>ctx.measureText(o.text).width+16<=seletor.clientWidth)
+        return [pontos,horizontal,seletor.offsetHeight,document.documentElement.scrollWidth-innerWidth,cabem]
+      })
+      console.log(width,tema,fonte,medidas)
+      assert.deepEqual(medidas.slice(0,2),[44,44])
+      assert.ok(medidas[2]>=44)
+      assert.equal(medidas[3],0)
+      assert.ok(medidas[4])
+      await p.getByRole("button",{name:"Cancelar"}).click()
+      await p.waitForFunction(()=>document.activeElement===document.querySelector("input[type=file]")&&!document.activeElement.value)
+    }
+    await ctx.close()
+  }
   const texto=JSON.stringify(arquivo)
   const ctx=await chrome.newContext({serviceWorkers:"block"})
   const p=await abrir(ctx,b)
