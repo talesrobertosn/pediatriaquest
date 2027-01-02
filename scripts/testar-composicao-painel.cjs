@@ -17,11 +17,13 @@ async function montar(){
     stdin:{resolveDir:process.cwd(),loader:"tsx",contents:`
       import {createRoot} from "react-dom/client"
       import {useState} from "react"
-      import {Paleta} from "./src/admin/ui/sobreposicoes"
+      import {Gaveta,Paleta} from "./src/admin/ui/sobreposicoes"
       function Teste(){
         const [aberta,abrir]=useState(false)
         return <><button id="abrir" onClick={()=>abrir(true)}>X</button>
-          {aberta&&<Paleta fechar={()=>abrir(false)}/>}</>
+          <button id="gaveta" onClick={()=>abrir("gaveta")}>Y</button>
+          {aberta==="gaveta"?<Gaveta titulo="X" fechar={()=>abrir(false)}>Y</Gaveta>:
+            aberta&&<Paleta fechar={()=>abrir(false)}/>}</>
       }
       createRoot(document.getElementById("raiz")).render(<Teste/>)`},
     jsx:"automatic",bundle:true,write:false,define:{"process.env.NODE_ENV":'"production"'},
@@ -94,6 +96,30 @@ async function conferir(b,codigo,width){
   await tecla("Escape",false)
   assert.equal(await campo.count(),0)
   assert.equal(await cliques(),1)
+  for(const id of ["abrir","gaveta"]){
+    const origem=p.locator("#"+id)
+    const dialogo=p.locator("dialog[open]")
+    for(const fechar of ["Escape","botão","fundo"]){
+      await origem.click()
+      await dialogo.waitFor()
+      if(fechar==="Escape")await tecla("Escape",false)
+      else if(fechar==="botão")await dialogo.locator("button").click()
+      else await p.mouse.click(2,2)
+      await dialogo.waitFor({state:"detached"})
+      assert.ok(await origem.evaluate(a=>a===document.activeElement),id+" "+fechar)
+    }
+    // Reabrir sem aguardar o evento close da instância anterior.
+    await origem.click()
+    await dialogo.locator("button").evaluate((botao,id)=>{
+      botao.click()
+      queueMicrotask(()=>document.getElementById(id).click())
+    },id)
+    await p.waitForTimeout(200)
+    assert.equal(await dialogo.count(),1)
+    assert.ok(await dialogo.evaluate(el=>el.contains(document.activeElement)))
+    await tecla("Escape",false)
+    assert.ok(await origem.evaluate(a=>a===document.activeElement))
+  }
   console.log(width,"OK")
   assert.equal(pedidos,0)
   await p.close()

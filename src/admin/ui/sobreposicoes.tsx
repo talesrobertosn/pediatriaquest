@@ -1,4 +1,4 @@
-import {useEffect,useMemo,useRef,useState,type KeyboardEvent,type ReactNode} from "react";
+import {useEffect,useLayoutEffect,useMemo,useRef,useState,type KeyboardEvent,type ReactNode} from "react";
 import {ArrowRight,Search,UserRound,X} from "lucide-react";
 import {tabularDialogo} from "../../componentes/usarFocoModal";
 import {compondoBusca} from "../../componentes/composicaoBusca";
@@ -7,16 +7,22 @@ import {areas,buscarPartes,enderecoDe,linkDaPessoa} from "../rotas";
 import {usarMesa} from "../dados/usarFonte";
 import {SeloAcesso,usarAcessos} from "./acesso";
 
-/** A ficha que abre pela direita, por cima da lista. Esc, o fundo e o botão fecham. */
-export function Gaveta({titulo,fechar,children}:{titulo:string;fechar:()=>void;children:ReactNode}){
+// Feche antes da remoção do elemento para o navegador devolver o foco à origem.
+function usarDialogo(){
   const caixa=useRef<HTMLDialogElement>(null);
-  const sair=useRef(fechar);
-  sair.current=fechar;
-  useEffect(()=>{
+  useLayoutEffect(()=>{
     const el=caixa.current!;
     if(!el.open)el.showModal();
     return ()=>el.close();
   },[]);
+  return caixa;
+}
+
+/** A ficha que abre pela direita, por cima da lista. Esc, o fundo e o botão fecham. */
+export function Gaveta({titulo,fechar,children}:{titulo:string;fechar:()=>void;children:ReactNode}){
+  const caixa=usarDialogo();
+  const sair=useRef(fechar);
+  sair.current=fechar;
   return <dialog ref={caixa} className="pn-gaveta" aria-label={titulo} onKeyDown={tabularDialogo}
     onCancel={e=>{e.preventDefault();sair.current()}} onClick={e=>{if(e.target===e.currentTarget)sair.current()}}>
     <div><header><b>{titulo}</b><button type="button" className="pn-icone" onClick={()=>sair.current()} aria-label="Fechar"><X size={20}/></button></header>{children}</div>
@@ -25,15 +31,13 @@ export function Gaveta({titulo,fechar,children}:{titulo:string;fechar:()=>void;c
 
 type Achado={chave:string;nome:string;nota:string;href:string;pessoa?:boolean};
 export function Paleta({fechar}:{fechar:()=>void}){
-  const caixa=useRef<HTMLDialogElement>(null),lista=useRef<HTMLUListElement>(null);
+  const caixa=usarDialogo(),lista=useRef<HTMLUListElement>(null);
   const [busca,buscar]=useState(""),[ativo,escolher]=useState(0),[pessoas,definir]=useState<Pessoa[]>([]);
   const mesa=usarMesa(),{acesso}=usarAcessos();
   useEffect(()=>{
     let vivo=true;
-    const el=caixa.current!;
-    if(!el.open)el.showModal();
     void mesa.ler("pessoas").then(r=>{if(vivo&&r.estado==="pronto")definir(r.dados)});
-    return ()=>{vivo=false;el.close()};
+    return ()=>{vivo=false};
   },[]);
   const achados=useMemo<Achado[]>(()=>[
     ...buscarPartes(busca).map(p=>({chave:p.id,nome:p.nome,nota:areas.find(a=>a.id===p.area)!.nome,href:enderecoDe(p.id)})),
