@@ -1,4 +1,4 @@
-import {linkPublico} from "../rota";
+import {linkPublico,rotaDoLink} from "../rota";
 import {Retrato} from "../componentes/Retrato";
 import {usarFocoModal} from "../componentes/usarFocoModal";
 import gigiCaderno from "../arte/turma/caderno-gigi.webp";
@@ -89,8 +89,11 @@ export function Caderno({livros}:{livros:Livro[]}){
       const link=e.target instanceof Element?e.target.closest<HTMLAnchorElement>("a[href]"):null;
       if(!link||link.hasAttribute("download")||(link.target&&link.target!=="_self"))return;
       const destino=new URL(link.href);
-      if(destino.origin!==location.origin||destino.pathname!==location.pathname||
-        destino.search!==location.search||destino.hash===location.hash||!destino.hash)return;
+      // O roteador também transforma caminhos públicos, como /resumos/, em navegação interna.
+      const interna=!link.hasAttribute("target")&&rotaDoLink(link.getAttribute("href"));
+      const fragmento=destino.origin===location.origin&&destino.pathname===location.pathname&&
+        destino.search===location.search&&destino.hash&&destino.hash!==location.hash;
+      if(!interna&&!fragmento)return;
       if(!confirmarSaida()){
         e.preventDefault();
         e.stopPropagation();
