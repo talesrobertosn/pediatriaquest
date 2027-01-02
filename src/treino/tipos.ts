@@ -35,7 +35,7 @@ export type PainelProps = {questoes:Questao[]; dados:Dados; iniciar:Iniciar};
 export type DesempenhoProps = PainelProps & {aba:string; favoritar:(id:string)=>void};
 export type SessaoProps = {
   questoes:Questao[]; dados:Dados; modo:Modo; chave:string;
-  registrar:(tentativas:Tentativa[])=>void; favoritar:(id:string)=>void; anotar:(id:string,texto:string)=>void;
+  registrar:(tentativas:Tentativa[],exigirGravacao?:boolean)=>boolean|void; favoritar:(id:string)=>void; anotar:(id:string,texto:string)=>void;
   sair:()=>void; reiniciar:(ids:string[])=>void;
   /** O acervo inteiro, para refazer erros de outros dias e treinar um tema ao fim da sessão. */
   acervo:Questao[]; iniciar:Iniciar; revisao?:RevisaoDaSessao; titulo:string;

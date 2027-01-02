@@ -192,15 +192,15 @@ export function Treinar({rota}:{rota:string[]}) {
   if(!questoes.length) return <EsperaDaRota rota={rota}/>;
   // Com o limite ligado, criar a conta não abre o cronograma: a página modelo prometeria o que não vem.
   if(visitante && Object.hasOwn(MODELOS,pagina) && !(LIMITES&&pagina==="cronograma")) return <PaginaModelo pagina={pagina as keyof typeof MODELOS} questoes={questoes}/>;
-  function salvar(acao:(d:Dados)=>Dados,persistirCopia?:(dados:Dados)=>boolean){
+  function salvar(acao:(d:Dados)=>Dados,persistir?:(dados:Dados)=>boolean){
     // Sem conta, nada do estudo é gravado: responder, favoritar e anotar pedem para entrar.
     if(soLer){abrirPortao(true);return false}
     if(!vigente())return false;
     const antes=falhaLocal?dados:lerDados();
     const novo=acao(antes);
-    const ok=persistirCopia?persistirCopia(novo):gravar(chaveDados,novo);
-    // A prévia de uma cópia que não coube nunca vira o histórico da tela.
-    if(persistirCopia&&!ok)return false;
+    const ok=persistir?persistir(novo):gravar(chaveDados,novo);
+    // Uma cópia ou entrega que não coube não pode virar o histórico da tela.
+    if(persistir&&!ok)return false;
     avisar(!ok);
     atualizar(novo);
     if(ok)window.dispatchEvent(new CustomEvent("ped:alteracao",{detail:{antes,dados:novo}}));
@@ -219,7 +219,7 @@ export function Treinar({rota}:{rota:string[]}) {
     if(selecao.some(faltaTexto)) return <EsperaDaRota rota={rota}/>;
     const tela=<>{aviso}
     <Sessao questoes={selecao} dados={dados} chave={atual.chave} modo={atual.modo}
-      registrar={novas=>salvar(d=>acrescentar(d,novas))} favoritar={favoritar}
+      registrar={(novas,exigirGravacao)=>salvar(d=>acrescentar(d,novas),exigirGravacao?novo=>gravar(chaveDados,novo):undefined)} favoritar={favoritar}
       anotar={(item,texto)=>salvar(d=>({...d,notas:{...d.notas,[item]:texto}}))}
       sair={()=>{location.hash=pagina==="questao"&&soLer?"#/":atual.chave.startsWith("prova-")?"#/provas":"#/treinar"}} reiniciar={ids=>iniciar(ids,atual.modo)}
       acervo={questoes} iniciar={iniciar} minutos={atual.minutos} revisao={atual.revisao} titulo={atual.titulo}/>

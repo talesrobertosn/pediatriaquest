@@ -188,12 +188,32 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     salvar(salvo);exibir(null);revisar(false);
     return true;
   }
-  function gravar(novo:Estado) {
+  function gravar(novo:Estado,entrega?:{registrar:()=>boolean|void;retomar:Estado}) {
     if(estado!==atual.current||conferirOutraAba())return false;
     const mudou=atual.current!==novo||baseDaPausa.current!==null;
     const base=novo.pausada?(baseDaPausa.current??JSON.stringify(ler<Estado|null>(armazenamento,null))):null;
     try {
-      localStorage.setItem(armazenamento,JSON.stringify(novo));
+      const anterior=entrega?localStorage.getItem(armazenamento):null;
+      const valor=JSON.stringify(novo);
+      localStorage.setItem(armazenamento,valor);
+      // A entrega ainda está na fila exclusiva. Se só o histórico não couber,
+      // devolva a sessão à posição anterior antes de liberar a próxima aba.
+      if(entrega&&entrega.registrar()===false){
+        definirFalhaEntrega(true);
+        if(localStorage.getItem(armazenamento)!==valor)return false;
+        if(anterior!==null&&anterior!==JSON.stringify(estado)){
+          localStorage.setItem(armazenamento,anterior);
+          return false;
+        }
+        // Guarde o tempo já lido, sem marcar o lote como entregue.
+        const aberto=entrega.retomar;
+        localStorage.setItem(armazenamento,JSON.stringify(aberto));
+        oculto.current.ms=0;
+        if(oculto.current.desde)oculto.current.desde=aberto.inicio;
+        atual.current=aberto;
+        salvar(aberto);
+        return false;
+      }
       baseDaPausa.current=null;
       falhou(false);
     }catch{
@@ -246,7 +266,11 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     esquecerEscolha();
     gravar(estado);
     function receber(e:StorageEvent){
-      if(e.key===armazenamento)conferirOutraAba();
+      if(e.key!==armazenamento)return;
+      // Não adotar um fim provisório antes da confirmação do histórico.
+      if(simulado&&e.newValue&&ler<Estado|null>(armazenamento,null)?.fim){
+        void entregarUmaVez(armazenamento,()=>{if(montada.current)conferirOutraAba()})?.catch(()=>falhou(true));
+      }else conferirOutraAba();
     }
     window.addEventListener("storage",receber);
     return ()=>{montada.current=false;window.removeEventListener("storage",receber)};
@@ -380,14 +404,18 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     const novo=marcarTempo(data,false);
     const pendentes = questoes.filter(v=>novo.itens[v.id]?.valor?.trim() && !novo.itens[v.id].enviada && (!permitidas||permitidas.has(v.id)));
     const lote=pendentes.filter(v=>!autoavaliavel(v)).map(v=>confirmar(v,novo.itens[v.id],modo,data));
+    const entrega=simulado&&lote.length?{
+      registrar:()=>registrar(lote,true),
+      retomar:{...novo,itens:{...novo.itens}}
+    }:undefined;
     for (const v of pendentes) novo.itens[v.id]={...novo.itens[v.id],enviada:true};
     // O que passou da cota grátis fica em branco no resultado. O texto que a pessoa escreveu na discursiva fica.
     if(permitidas) for(const id of porEntregar) if(!permitidas.has(id)&&questoes.find(v=>v.id===id)?.prova.tipo!=="discursiva") novo.itens[id]={...novo.itens[id],valor:""};
-    if(!gravar({...novo,fim:true,pausada:false}))return;
+    if(!gravar({...novo,fim:true,pausada:false},entrega))return;
     encerrada.current=true;
     definirFalhaEntrega(false);
     if (!simulado) for (const v of pendentes) lembrarPosicao(v,validarOrdem(v,estado.ordens?.[v.id]),data);
-    if (lote.length) registrar(lote);
+    if (!simulado&&lote.length) registrar(lote);
     exibir(null); verResultado();
   }
   function avancar() {
