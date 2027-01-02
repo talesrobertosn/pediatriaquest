@@ -183,6 +183,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   const atual=useRef(estado);
   const montada=useRef(false);
   const baseDaPausa=useRef<string|null>(null);
+  const botaoSalvarPausa=useRef<HTMLButtonElement>(null);
   const botaoRetomar=useRef<HTMLButtonElement>(null);
   const esperandoHistorico=useRef(false);
   function conferirOutraAba(){
@@ -213,7 +214,19 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     return true;
   }
   function gravar(novo:Estado,entrega?:{registrar:()=>boolean|void;retomar:Estado;recibo:NonNullable<Estado["recibo"]>}) {
-    if(estado!==atual.current||conferirOutraAba())return false;
+    if(estado!==atual.current)return false;
+    if(conferirOutraAba()){
+      // A pausa vale nesta aba desde o clique, mesmo que o recibo ainda
+      // aguarde a fila. Só a recuperação exclusiva pode substituir o recibo.
+      if(!vigente()||!esperandoHistorico.current||!interrompida.current||
+         (!novo.pausada&&!estado.pausada)||novo.fim)return false;
+      baseDaPausa.current??=JSON.stringify(estado);
+      atual.current=novo;
+      salvar(novo);
+      falhou(true);
+      recuperar();
+      return true;
+    }
     const mudou=atual.current!==novo||baseDaPausa.current!==null;
     const base=novo.pausada?(baseDaPausa.current??JSON.stringify(ler<Estado|null>(armazenamento,null))):null;
     try {
@@ -298,9 +311,6 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   useEffect(()=>{
     montada.current=true;
     esquecerEscolha();
-    function recuperar(){
-      void entregarUmaVez(armazenamento,recuperarEntrega).catch(()=>{if(montada.current&&vigente())definirFalhaEntrega(true)});
-    }
     if(interrompida.current)recuperar();
     else gravar(estado);
     function retornar(e:PageTransitionEvent){
@@ -329,11 +339,29 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   },[armazenamento]);
   // A aba que escreveu o recibo pode ainda estar salvando. Releia na mesma
   // fila exclusiva da entrega, antes de permitir alterações ou nova tentativa.
+  function recuperar(){
+    void entregarUmaVez(armazenamento,recuperarEntrega).catch(()=>{
+      if(montada.current&&vigente()&&interrompida.current)definirFalhaEntrega(true);
+    });
+  }
   function recuperarEntrega(){
     if(!montada.current||!vigente()||!interrompida.current)return;
     const salvo=abrir(armazenamento,questoes,modo,minutos);
-    if(JSON.stringify(salvo)===interrompida.current&&entregaIncompleta(salvo)){
+    const copia=JSON.stringify(salvo);
+    // Outra aba pode ter recuperado exatamente o estado anterior à pausa.
+    // Se já avançou ou entregou, prevalece o que ela salvou.
+    const local=atual.current;
+    // As duas abas pausaram juntas, mas esta já retomou. Só substitua a
+    // pausa se todo o restante da sessão continuar exatamente igual.
+    const retomou=baseDaPausa.current!==null&&salvo.pausada&&!local.pausada&&
+      pausaMaisRecente(salvo,local)&&
+      JSON.stringify({...local,pausada:true,inicio:salvo.inicio,pausaEm:salvo.pausaEm})===copia;
+    if((copia===interrompida.current&&entregaIncompleta(salvo))||copia===baseDaPausa.current||retomou){
       localStorage.setItem(armazenamento,JSON.stringify(atual.current));
+      esperandoHistorico.current=false;
+      if(botaoSalvarPausa.current===document.activeElement)botaoRetomar.current?.focus();
+      baseDaPausa.current=null;
+      falhou(false);
     }else if(!conferirOutraAba()&&JSON.stringify(salvo)!==JSON.stringify(atual.current)){
       adotarSessao(salvo);
     }
@@ -739,7 +767,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
       {aberta==="Pausa" && <>
         {erro&&<p className="ped-pausa-local" role="alert">A pausa só vale nesta aba. Se você sair sem salvar, o relógio pode continuar correndo.</p>}
         <div className="ped-linha">
-          {erro&&<button onClick={()=>{
+          {erro&&<button ref={botaoSalvarPausa} onClick={()=>{
             gravar(estado);
             if(!baseDaPausa.current)botaoRetomar.current?.focus();
           }}>Tentar salvar a pausa</button>}
