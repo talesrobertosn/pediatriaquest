@@ -1,4 +1,5 @@
-import {useEffect,useMemo,useState} from "react";
+import {usarRelogio} from "./usarRelogio";
+import {useMemo} from "react";
 import type {DesempenhoProps} from "./tipos";
 import {registros} from "./historico";
 import {analisar,type Estado} from "./desempenho/metricas";
@@ -21,11 +22,7 @@ export function Desempenho(props:DesempenhoProps) {
 function Secoes(props:DesempenhoProps) {
   const {questoes,dados,aba,iniciar}=props;
   const soComeco=usarAcesso("temas")!=="livre";
-  const [agora,atualizar]=useState(Date.now);
-  useEffect(()=>{
-    const timer=window.setInterval(()=>atualizar(Date.now()),60000);
-    return ()=>window.clearInterval(timer);
-  },[]);
+  const [agora,atualizar]=usarRelogio();
   const registro=useMemo(()=>registros(dados),[dados]);
   const {itens}=useMemo(()=>analisar(questoes,dados.historico,registro,agora),[questoes,dados.historico,registro,agora]);
   const devidas=useMemo(()=>new Set(itens.filter(i=>i.devida).map(i=>i.q.id)),[itens]);

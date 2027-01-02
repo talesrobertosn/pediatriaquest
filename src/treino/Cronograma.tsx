@@ -1,5 +1,6 @@
+import {usarRelogio} from "./usarRelogio";
 import {useEffect,useMemo,useState} from "react";
-import {chaveDoDia,msAteAmanha} from "../util/dia";
+import {chaveDoDia} from "../util/dia";
 import {gavetaDoModelo} from "./modelo/gaveta";
 import {gravar,progresso,rodadas} from "./historico";
 import {chaveRitmo,lerPlano,normalizar,planoMontado,type Plano} from "./ritmo";
@@ -24,14 +25,7 @@ export function Cronograma({dados,questoes,iniciar}:PainelProps){
   const [editando,editar]=useState(()=>!planoMontado());
   const [criado,criar]=useState(planoMontado);
   const [erro,avisar]=useState(false);
-  const [agora,atualizar]=useState(Date.now);
-  useEffect(()=>{
-    const recarregar=()=>atualizar(Date.now());
-    const timer=setInterval(recarregar,60000);
-    const virada=setTimeout(recarregar,msAteAmanha()+100);
-    window.addEventListener("focus",recarregar);
-    return ()=>{clearInterval(timer);clearTimeout(virada);window.removeEventListener("focus",recarregar)};
-  },[]);
+  const [agora]=usarRelogio();
   const hoje=chaveDoDia(agora);
   const feitos=useMemo(()=>historicoDosDias(questoes,dados,agora),[questoes,dados,agora]);
   const inicio=estado.inicio && estado.inicio<=hoje?estado.inicio:[...feitos.keys()].sort()[0]??hoje;
@@ -56,7 +50,21 @@ export function Cronograma({dados,questoes,iniciar}:PainelProps){
     if(!marca.meta) parte.meta=p.metaHoje;
     if(mini.estado==="concluido" && marca.mini!=="concluido") parte.mini="concluido";
     else if(mini.estado==="iniciado" && !marca.mini) parte.mini="iniciado";
-    if(Object.keys(parte).length) guardar({...estado,marcas:{...estado.marcas,[hoje]:{...marca,...parte}}});
+    if(!Object.keys(parte).length) return;
+    // Outra aba pode ter ajustado ou abandonado o plano enquanto esta dormia.
+    // Recalcular antes de salvar a meta impede que uma cópia antiga apague as marcas novas.
+    const local=lerEstado(),ritmo=lerPlano();
+    if(!planoMontado()){
+      if(erro) return;
+      definirEstado(local);definir(ritmo);criar(false);editar(true);
+      return;
+    }
+    if(local.atualizadoEm!==estado.atualizadoEm || JSON.stringify(ritmo)!==JSON.stringify(plano)){
+      if(erro) return;
+      definirEstado(local);definir(ritmo);
+      return;
+    }
+    guardar({...estado,marcas:{...estado.marcas,[hoje]:{...marca,...parte}}});
   },[criado,editando,hoje,p,mini.estado]); // eslint-disable-line react-hooks/exhaustive-deps
 
   /** A meta de novas por dia que o plano pede agora: vira a referência do teto de recuperação. */
