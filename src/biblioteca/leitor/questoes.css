@@ -55,3 +55,7 @@
 .lr .lr-pagina button.te-questao{position:relative}
 .lr .lr-pagina .te-tabela button.te-questao{min-width:44px;min-height:44px}
 .lr .lr-pagina button.te-questao::after{content:"";position:absolute;inset:50% 0 auto;transform:translateY(-50%);min-height:44px}
+
+/* Se as referências quebrarem em duas linhas, os alvos de toque não podem se sobrepor. */
+.lr .lr-pagina button.te-questao:has(~ button.te-questao),
+.lr .lr-pagina button.te-questao ~ button.te-questao{margin-block:8px}
