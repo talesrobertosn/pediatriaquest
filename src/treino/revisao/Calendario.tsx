@@ -21,15 +21,24 @@ export function Calendario({mapa,eventos,plano,folgas,agora,dia,minutos,curta,ao
   dia?:{chave:string};minutos:(n:number)=>number;curta:number;aoRevisar:(ids:string[],titulo:string)=>void}){
   const hoje=chaveDoDia(agora);
   const [visao,mudarVisao]=useState<"semana"|"mes">("semana");
-  const [escolhido,escolher]=useState(hoje);
-  const [inicio,irPara]=useState(()=>segunda(hoje));
+  const [fixado,fixar]=useState<string|null>(null);
   const detalhe=useRef<HTMLElement>(null);
-  useEffect(()=>{if(dia){escolher(dia.chave);irPara(segunda(dia.chave))}},[dia]);
+  useEffect(()=>{if(dia) fixar(dia.chave)},[dia]);
   const feitos=useMemo(()=>porDia(eventos),[eventos]);
-  // O mês mostrado é o do meio da semana aberta, para a troca de visão não pular de lugar.
-  const [mes,irAoMes]=useState(hoje.slice(0,7));
-  useEffect(()=>irAoMes(somarDias(inicio,3).slice(0,7)),[inicio]);
   const minimo=somarDias(hoje,-182), ultimo=[...plano.values()].reduce((m,d)=>d.ids.length&&d.chave>m?d.chave:m,hoje);
+  // A seleção determina as duas grades, inclusive quando a semana cruza o mês.
+  // Sem uma escolha manual, o calendário acompanha a virada do dia.
+  const escolhido=fixado===null?hoje:fixado<minimo?minimo:fixado;
+  const inicio=segunda(escolhido),mes=escolhido.slice(0,7);
+  const selecionado=useRef<HTMLButtonElement>(null);
+  const exibido=useRef<typeof dia>(undefined);
+  useEffect(()=>{
+    if(!dia || dia===exibido.current || escolhido!==dia.chave || !selecionado.current) return;
+    // O atalho do histórico deve levar o teclado para o dia da nova grade.
+    exibido.current=dia;
+    selecionado.current.focus({preventScroll:true});
+    selecionado.current.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
+  },[dia,escolhido]);
   const montar=(k:string)=>{
     const passado=k<hoje, feito=feitos.get(k), previstas=plano.get(k)?.ids??[], ids=passado?feito?.ids??[]:previstas;
     return {k,passado,feito,ids,previsto:plano.get(k),folga:folgas.includes(diaDaSemana(k)),areas:contar(ids.map(id=>mapa.get(id)?.tema??"Outros temas"))};
@@ -40,13 +49,18 @@ export function Calendario({mapa,eventos,plano,folgas,agora,dia,minutos,curta,ao
   const totalFeitas=celulas.reduce((s,c)=>s+(c.feito?.feitas??0),0), previstas=celulas.reduce((s,c)=>s+(c.passado?0:c.ids.length),0);
   const legenda=[...new Set(celulas.flatMap(c=>c.areas.map(a=>a[0])))];
   function andar(n:number){
-    if(visao==="semana"){const novo=somarDias(inicio,7*n);irPara(novo);escolher(novo<=hoje&&hoje<somarDias(novo,7)?hoje:novo);return}
-    const novo=somarMes(mes,n);irAoMes(novo);escolher(hoje.startsWith(novo)?hoje:novo+"-01");
+    if(visao==="semana"){
+      const novo=somarDias(inicio,7*n);
+      fixar(segunda(hoje)===novo?null:novo);
+    }else{
+      const novo=somarMes(mes,n);
+      fixar(hoje.startsWith(novo)?null:novo+"-01");
+    }
   }
   const antes=visao==="semana"?somarDias(inicio,-1)>=minimo:mes>minimo.slice(0,7), depois=visao==="semana"?somarDias(inicio,7)<=ultimo:mes<ultimo.slice(0,7);
   const c=montar(escolhido), n=c.ids.length, ehHoje=escolhido===hoje;
   function abrir(k:string){
-    escolher(k);
+    fixar(k===hoje?null:k);
     // No celular o detalhe fica embaixo da grade: só rola quando ele está fora da vista.
     if(matchMedia("(max-width: 52rem)").matches) requestAnimationFrame(()=>{const r=detalhe.current?.getBoundingClientRect();if(r&&(r.top>innerHeight-180||r.top<0)) detalhe.current?.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
   }
@@ -56,9 +70,9 @@ export function Calendario({mapa,eventos,plano,folgas,agora,dia,minutos,curta,ao
       <div><h3 aria-live="polite">{visao==="semana"?"Semana de "+inicio.slice(8)+"/"+inicio.slice(5,7):nomeDoMes(mes)}</h3>
         <p>{totalFeitas||previstas?[totalFeitas?totalFeitas+(totalFeitas===1?" feita":" feitas"):"",previstas?previstas+(previstas===1?" prevista":" previstas"):""].filter(Boolean).join(" · "):"Nada "+(visao==="semana"?"nesta semana":"neste mês")}</p></div>
       <div className="rv-cal__nav">
-        <Segmentos nome="Visão do calendário" valor={visao} aoMudar={v=>{mudarVisao(v);if(v==="semana") irPara(segunda(escolhido));else irAoMes(escolhido.slice(0,7))}} opcoes={[["semana","Semana"],["mes","Mês"]]}/>
+        <Segmentos nome="Visão do calendário" valor={visao} aoMudar={v=>mudarVisao(v)} opcoes={[["semana","Semana"],["mes","Mês"]]}/>
         <span><button type="button" className="cd-leve" disabled={!antes} aria-label={visao==="semana"?"Semana anterior":"Mês anterior"} onClick={()=>andar(-1)}><ChevronLeft size={18}/></button>
-          <button type="button" className="cd-leve" onClick={()=>{escolher(hoje);irPara(segunda(hoje));irAoMes(hoje.slice(0,7))}}>Hoje</button>
+          <button type="button" className="cd-leve" onClick={()=>fixar(null)}>Hoje</button>
           <button type="button" className="cd-leve" disabled={!depois} aria-label={visao==="semana"?"Próxima semana":"Próximo mês"} onClick={()=>andar(1)}><ChevronRight size={18}/></button></span>
       </div>
     </header>
@@ -68,7 +82,7 @@ export function Calendario({mapa,eventos,plano,folgas,agora,dia,minutos,curta,ao
         <ol className="rv-cal__grade" data-visao={visao}>
           {Array.from({length:recuo},(_,i)=><li key={"v"+i} aria-hidden="true"/>)}
           {celulas.map(d=>{const q=d.ids.length, fora=d.k<minimo;
-            return <li key={d.k}><button type="button" disabled={fora} data-tempo={d.k===hoje?"hoje":d.passado?"passado":"futuro"} aria-pressed={d.k===escolhido} aria-current={d.k===hoje?"date":undefined} onClick={()=>abrir(d.k)}
+            return <li key={d.k}><button type="button" ref={d.k===escolhido?selecionado:null} disabled={fora} data-tempo={d.k===hoje?"hoje":d.passado?"passado":"futuro"} aria-pressed={d.k===escolhido} aria-current={d.k===hoje?"date":undefined} onClick={()=>abrir(d.k)}
               aria-label={nomeDoDia(d.k)+", "+(q?revisoes(q)+(d.passado?(q===1?" feita":" feitas"):(q===1?" prevista":" previstas")):d.folga&&!d.passado?"folga":"nada")+d.areas.slice(0,3).map(([a,x])=>", "+a+" "+x).join("")}>
               <span className="rv-cal__dia" aria-hidden="true">{SEMANA[(diaDaSemana(d.k)+6)%7]}</span>
               <span className="rv-cal__num">{+d.k.slice(8)}{d.passado&&q>0&&<Check size={12} aria-hidden="true"/>}</span>
