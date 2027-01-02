@@ -1,3 +1,4 @@
+import {compondoBusca} from "../composicaoBusca";
 import {areaDoCatalogo,nomesDaArea} from "../../biblioteca/modelo";
 import {carregarLivros,usarTextos} from "../../biblioteca/arquivos";
 import {normalizar,indexar,trecho,type Entrada} from "./conteudo";
@@ -177,11 +178,12 @@ export function BuscaPortal({ paginas, aoIr, focar, aoDigitar }: { paginas: Pagi
 
   const ir = (r: Resultado) => { aoIr?.(); location.hash = href(r.destino); };
   const teclas = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (compondoBusca(e)) return;
     if (e.key === "Escape" && q) { e.preventDefault(); e.stopPropagation(); definirQ(""); return; }
     if (!resultados.length) return;
     if (e.key === "ArrowDown") { e.preventDefault(); definirAtivo((a) => Math.min(resultados.length - 1, a + 1)); }
     else if (e.key === "ArrowUp") { e.preventDefault(); definirAtivo((a) => Math.max(0, a - 1)); }
-    else if (e.key === "Enter" && !e.nativeEvent.isComposing) { e.preventDefault(); const r = resultados[ativo]; if (r) ir(r); }
+    else if (e.key === "Enter") { e.preventDefault(); const r = resultados[ativo]; if (r) ir(r); }
   };
   const buscando = !!q.trim();
   const vazio = buscando && !resultados.length && estado !== "carregando";
