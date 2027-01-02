@@ -20,7 +20,8 @@ import {usarLivros} from "../../biblioteca/dados";
 import {resumoDaQuestao} from "../../biblioteca/resumoDaQuestao";
 import {montarRanking,recortar} from "../temas/ranking";
 import type {PainelProps,Questao} from "../tipos";
-import {Analise,type Retrato} from "./Analise";
+import {Analise} from "./Analise";
+import {usarRetratos} from "./usarRetratos";
 import {Calendario} from "./Calendario";
 import {atende,DIA_CONTA,eventosDe,FILTRO,motivo,ORDENS,ordenar,porDia,resgatadas,resgate,SEGUNDOS_PADRAO,segundosPorRevisao,sequencia,SITUACOES,TODOS_SIMULADOS,vencida,type Filtro,type Ordem,type Registros,type Situacao} from "./painel";
 import "./revisao.css";
@@ -172,13 +173,7 @@ export function Revisao({questoes,dados,iniciar,registro,itens,agora,aoMudarRitm
     return ()=>window.removeEventListener("storage",sincronizar);
   },[chaveMetas,hoje]);
   const seq=useMemo(()=>sequencia(porDia(eventosGerais),metas,ritmo.folgas,agora),[eventosGerais,metas,ritmo,hoje]); // eslint-disable-line react-hooks/exhaustive-deps
-  const [retratos,retratar]=useState<Retrato[]>([]);
-  useEffect(()=>{
-    const v=ler<unknown>(daConta("retratos"),[]), antes=(Array.isArray(v)?v:[]).filter((o):o is Retrato=>typeof o?.dia==="string"&&Number.isFinite(o.vencidas)&&Number.isFinite(o.pendentes)&&o.dia!==hoje);
-    if(!pendentesGerais.length&&!antes.length) return;
-    const novos=[...antes,{dia:hoje,vencidas:vencidasGerais,pendentes:pendentesGerais.length}].slice(-180);
-    gravar(daConta("retratos"),novos);retratar(novos);
-  },[hoje,vencidasGerais,pendentesGerais.length]);
+  const {retratos,erro:erroRetratos}=usarRetratos(daConta("retratos"),hoje,vencidasGerais,pendentesGerais.length);
 
   const emAndamento=useMemo(()=>rodadas().map(r=>({r,s:ler<{pos?:number;fim?:unknown}|null>(chaveSessao(r.chave),null)})).find(({r,s})=>r.revisao&&s&&!s.fim),[]);
   const prova=ritmo.dataProva>hoje?ritmo.dataProva:"";
@@ -285,6 +280,7 @@ export function Revisao({questoes,dados,iniciar,registro,itens,agora,aoMudarRitm
       <Calendario {...{mapa,eventos,plano,agora,dia,minutos,curta}} folgas={ritmo.folgas} aoRevisar={ver}/></section>
 
     <section className="rv-secao rv-alvo" id="rv-aprendizado">
+      {erroRetratos&&<p className="rv-folha rv-aviso" role="alert">Não foi possível salvar o histórico da fila de hoje neste navegador.</p>}
       <Analise {...{registros:registrosDoFiltro,eventos,historico,mapa,plano,retratos,agora}} teto={ritmo.limite} aoDia={chave=>{mostrarDia({chave});irA("rv-calendario")}}/></section>
 
     <section className="rv-secao rv-alvo" id="rv-fila">
