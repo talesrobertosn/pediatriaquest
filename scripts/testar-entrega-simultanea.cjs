@@ -30,6 +30,7 @@ const orig=Storage.prototype.setItem
 Storage.prototype.setItem=function(k,v){if(window.bloquear&&k===chaveDados)throw new DOMException("Z","QuotaExceededError");return orig.call(this,k,v)}
 ${parte.replace(/const lote=pendentes[^;]+;/,'const lote=[{id:"z:1",data,segundos:novo.itens[q.id]?.tempo/1000}];')}
  window.api={estado,armazenamento,concluir}
+ if(estado.fim)window.viuFim=true
  return <div className="ped-sessao">
  ${trecho('    {!pausada&&(falhaEntrega||erro)', '    <div className={lateral')}
  <div style={{height:1700}}/>
@@ -40,13 +41,15 @@ const js=esbuild.buildSync({stdin:{contents:app,resolveDir:raiz,loader:'tsx'},lo
 ;(async()=>{
 const b=await chromium.launch({executablePath:process.env.CHROME||"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"})
 try{
-for(const etapa of ["controle","sessao","historico","isolada"])for(const semAviso of [false,true])for(const manual of [false,true]){
+for(const etapa of ["controle","sessao","historico","isolada","semFila"])for(const semAviso of [false,true])for(const manual of [false,true]){
+ if(etapa==="semFila"&&semAviso)continue
  if(etapa==="isolada"&&(semAviso||manual))continue
  const falha=etapa!=="controle"
  const c=await b.newContext({serviceWorkers:"block"})
  await c.route("**/*",r=>r.fulfill({contentType:"text/html",body:"<body></body>"}))
  const abrir=async()=>{
  const p=await c.newPage();await p.goto("http://localhost:5199/")
+ if(etapa==="semFila"&&(!manual||c.pages().length>1))await p.evaluate(()=>Object.defineProperty(navigator,"locks",{value:undefined}))
  if(semAviso)await p.evaluate(()=>window.addEventListener("storage",e=>e.stopImmediatePropagation(),true))
  await p.addScriptTag({content:js});await p.waitForFunction(()=>!!window.tick||window.api?.estado.fim,null,{timeout:2500})
  return p}
@@ -69,6 +72,23 @@ for(const etapa of ["controle","sessao","historico","isolada"])for(const semAvis
    continue
  }
  const q=await abrir()
+ if(etapa==="semFila"){
+   await p.evaluate(m=>{
+     window.bloquear=true
+     window.t(m?50:60)
+     if(m)api.concluir();else window.tick()
+   },manual)
+   await p.locator('[role=alert] button').waitFor({timeout:3000})
+   await q.waitForTimeout(150)
+   assert.deepEqual(await q.evaluate(()=>[!!window.viuFim,ler().length]),[false,0])
+   await p.evaluate(()=>window.bloquear=false)
+   await p.keyboard.press("Enter")
+   await q.waitForFunction(()=>api.estado.fim,null,{timeout:3000})
+   assert.equal(await q.evaluate(()=>ler().length),1)
+   console.log("Observação sem Web Locks aprovada",{manual})
+   await c.close()
+   continue
+ }
  await p.evaluate(etapa=>{
  window.bloquear=etapa==="historico"
  const save=Storage.prototype.setItem

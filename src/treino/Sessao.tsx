@@ -26,7 +26,7 @@ import {chaveDoDia} from "../util/dia";
 import {anteciparFigura} from "./sessao/anteciparFigura";
 import {entregaMaisRecente,entregarUmaVez,pausaMaisRecente,mudouDurantePausaLocal,podeSalvarAoOcultar,tempoSalvoMaisRecente} from "./sessao/entrega";
 import {marcarRetomada} from "./retomada";
-import {chaveSessao,ler,registros,vigiarConta} from "./historico";
+import {chaveDados as chaveDoHistorico,chaveSessao,ler,lerDados as lerHistorico,registros,vigiarConta} from "./historico";
 import "./sessao.css";
 
 type Modal = "Mapa" | "Encerrar sessão" | "Atalhos" | "Preferências" | "Pausa" | "Conta" | "Fim";
@@ -170,9 +170,16 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   const montada=useRef(false);
   const baseDaPausa=useRef<string|null>(null);
   const botaoRetomar=useRef<HTMLButtonElement>(null);
+  const esperandoHistorico=useRef(false);
   function conferirOutraAba(){
     if(!vigente())return true;
     const salvo=abrir(armazenamento,questoes,modo,minutos);
+    // Sem Web Locks o aviso de fim pode chegar antes de o histórico ser aceito.
+    // Bloqueie alterações nessa janela e releia ao receber a gravação do histórico.
+    const recibo=salvo.recibo;
+    esperandoHistorico.current=!!(salvo.fim&&!atual.current.fim&&recibo&&
+      !lerHistorico().historico.some(t=>t.id===recibo.id&&t.data===recibo.data));
+    if(esperandoHistorico.current)return true;
     if(!entregaMaisRecente(atual.current,salvo)&&!pausaMaisRecente(atual.current,salvo)&&
        !tempoSalvoMaisRecente(atual.current,salvo)&&!mudouDurantePausaLocal(atual.current,baseDaPausa.current,salvo))return false;
     baseDaPausa.current=null;
@@ -188,13 +195,13 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     salvar(salvo);exibir(null);revisar(false);
     return true;
   }
-  function gravar(novo:Estado,entrega?:{registrar:()=>boolean|void;retomar:Estado}) {
+  function gravar(novo:Estado,entrega?:{registrar:()=>boolean|void;retomar:Estado;recibo:NonNullable<Estado["recibo"]>}) {
     if(estado!==atual.current||conferirOutraAba())return false;
     const mudou=atual.current!==novo||baseDaPausa.current!==null;
     const base=novo.pausada?(baseDaPausa.current??JSON.stringify(ler<Estado|null>(armazenamento,null))):null;
     try {
       const anterior=entrega?localStorage.getItem(armazenamento):null;
-      const valor=JSON.stringify(novo);
+      const valor=JSON.stringify(entrega?{...novo,recibo:entrega.recibo}:novo);
       localStorage.setItem(armazenamento,valor);
       // A entrega ainda está na fila exclusiva. Se só o histórico não couber,
       // devolva a sessão à posição anterior antes de liberar a próxima aba.
@@ -213,6 +220,14 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
         atual.current=aberto;
         salvar(aberto);
         return false;
+      }
+      if(entrega){
+        // O histórico já foi salvo. Se a limpeza falhar, o recibo ainda permite
+        // às demais abas verificar o registro, sem repetir a entrega.
+        try{
+          if(localStorage.getItem(armazenamento)===valor)
+            localStorage.setItem(armazenamento,JSON.stringify(novo));
+        }catch{ /* O recibo continua válido. */ }
       }
       baseDaPausa.current=null;
       falhou(false);
@@ -266,6 +281,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     esquecerEscolha();
     gravar(estado);
     function receber(e:StorageEvent){
+      if(esperandoHistorico.current&&e.key===chaveDoHistorico){conferirOutraAba();return}
       if(e.key!==armazenamento)return;
       // Não adotar um fim provisório antes da confirmação do histórico.
       if(simulado&&e.newValue&&ler<Estado|null>(armazenamento,null)?.fim){
@@ -406,6 +422,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     const lote=pendentes.filter(v=>!autoavaliavel(v)).map(v=>confirmar(v,novo.itens[v.id],modo,data));
     const entrega=simulado&&lote.length?{
       registrar:()=>registrar(lote,true),
+      recibo:{id:lote[0].id,data:lote[0].data},
       retomar:{...novo,itens:{...novo.itens}}
     }:undefined;
     for (const v of pendentes) novo.itens[v.id]={...novo.itens[v.id],enviada:true};
