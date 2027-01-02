@@ -130,6 +130,17 @@ async function testarHistorico(p,c,outra){
   await p.evaluate(()=>window.falhar=false)
   await campo.fill("D"+id+"B")
   assert.equal(await salva(),"E"+id)
+  // Desfazer recupera a edição local sem gravá-la sobre a versão externa.
+  await p.getByRole("button",{name:"Remover o destaque"}).nth(1).click()
+  const desfazer=p.getByRole("button",{name:"Desfazer a remoção"})
+  await p.evaluate(()=>window.falhar=true)
+  await desfazer.click()
+  await p.evaluate(()=>window.falhar=false)
+  await desfazer.click()
+  await conflito.waitFor()
+  assert.equal(await campo.inputValue(),"D"+id+"B")
+  assert.equal(await salva(),"E"+id)
+  assert.equal(await campo.evaluate(el=>el===document.activeElement),true)
   if(id==="1"){
    if(process.env.CAPTURAS)await conflito.locator("..").screenshot({path:path.join(process.env.CAPTURAS,
     "conflito-"+p.viewportSize().width+"-"+await p.evaluate(()=>document.documentElement.dataset.tema)+".png")})
