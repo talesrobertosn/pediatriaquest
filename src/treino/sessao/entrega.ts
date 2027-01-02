@@ -21,3 +21,10 @@ export function pausaMaisRecente(atual:Estado,salvo:Estado){
   // Compatibilidade com sessões sem marcador. Não deixar uma cópia antiga desfazer uma pausa.
   return salvo.pausada!==atual.pausada&&salvo.inicio>atual.inicio&&salvo.decorrido>=atual.decorrido;
 }
+
+// Uma pausa recusada só existe nesta tela. Se a cópia persistida mudou,
+// tentar de novo não pode devolver o relógio e a posição ao estado antigo.
+export function mudouDurantePausaLocal(atual:Estado,base:string|null,salvo:Estado){
+  return base!==null&&atual.pausada&&!atual.fim&&atual.assinatura===salvo.assinatura&&
+    atual.criada===salvo.criada&&JSON.stringify(salvo)!==base;
+}

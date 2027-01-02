@@ -1,5 +1,5 @@
 import {expect,test} from "vitest";
-import {entregaMaisRecente,pausaMaisRecente} from "./entrega";
+import {entregaMaisRecente,pausaMaisRecente,mudouDurantePausaLocal} from "./entrega";
 import type {Estado} from "./motor";
 
 const base:Estado={assinatura:"simulado:A|B",itens:{A:{valor:"A"}},pos:0,limite:0,decorrido:0,inicio:1,pausada:false,fim:false};
@@ -40,4 +40,15 @@ test("reconhece a pausa legada sem substituir um relógio mais recente",()=>{
   expect(pausaMaisRecente(relogio,antiga)).toBe(true);
   expect(pausaMaisRecente(antiga,relogio)).toBe(false);
   expect(pausaMaisRecente(antiga,{...volta,pausaEm:undefined})).toBe(true);
+});
+
+test("a pausa recusada respeita o avanço da outra aba mesmo sem novo marcador de pausa",()=>{
+  const baseSalva=JSON.stringify(relogio);
+  const avancou={...relogio,pos:1,decorrido:25000,inicio:25001};
+  expect(mudouDurantePausaLocal(pausa,baseSalva,avancou)).toBe(true);
+  expect(mudouDurantePausaLocal(pausa,baseSalva,{...avancou,pausada:true})).toBe(true);
+  expect(mudouDurantePausaLocal(pausa,baseSalva,{...relogio})).toBe(false);
+  expect(mudouDurantePausaLocal(pausa,null,avancou)).toBe(false);
+  expect(mudouDurantePausaLocal(pausa,baseSalva,{...avancou,criada:2})).toBe(false);
+  expect(mudouDurantePausaLocal(pausa,baseSalva,{...avancou,assinatura:"simulado:Z"})).toBe(false);
 });
