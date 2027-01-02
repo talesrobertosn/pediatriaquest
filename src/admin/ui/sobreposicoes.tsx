@@ -1,6 +1,7 @@
 import {useEffect,useMemo,useRef,useState,type KeyboardEvent,type ReactNode} from "react";
 import {ArrowRight,Search,UserRound,X} from "lucide-react";
 import {tabularDialogo} from "../../componentes/usarFocoModal";
+import {compondoBusca} from "../../componentes/composicaoBusca";
 import {selecionarPessoas,type Pessoa} from "../pessoas";
 import {areas,buscarPartes,enderecoDe,linkDaPessoa} from "../rotas";
 import {usarMesa} from "../dados/usarFonte";
@@ -40,7 +41,8 @@ export function Paleta({fechar}:{fechar:()=>void}){
       .map(p=>({chave:p.id,nome:p.nome||"Nome não informado",nota:p.email||"Sem e-mail",href:linkDaPessoa(p.id),pessoa:true}))
   ],[busca,pessoas]);
   const atual=Math.min(ativo,achados.length-1);
-  function tecla(e:KeyboardEvent){
+  function tecla(e:KeyboardEvent<HTMLInputElement>){
+    if(compondoBusca(e))return;
     const passo=e.key==="ArrowDown"?1:e.key==="ArrowUp"?-1:0;
     if(passo&&achados.length){
       e.preventDefault();
