@@ -40,8 +40,101 @@ async function testarRascunho(p,outra,publicar){
   [["M1","Y1"],["M2","X2"],["M3","N3"]])
 }
 
+async function testarHistorico(p,c,outra){
+ const campo=p.locator(".bb-nota-item textarea").nth(1)
+ await p.locator(".bb-nota-item__acoes a").nth(1).click()
+ await p.locator(".lr-rolagem").waitFor()
+ await p.goBack()
+ await campo.fill("X1")
+ const cd=await c.newCDPSession(p)
+ const historico=()=>cd.send("Page.getNavigationHistory")
+ const {entries,currentIndex}=await historico()
+ const url=p.url()
+ let aceitar=false,avisos=0
+ p.on("dialog",async d=>{
+  avisos++
+  if(aceitar)await d.accept()
+  else await d.dismiss()
+ })
+ await p.evaluate(()=>{
+  const gravar=Storage.prototype.setItem
+  Storage.prototype.setItem=function(k,v){
+   if(k==="ped:leitor:v1:z"&&window.falhar)throw new DOMException("X","QuotaExceededError")
+   return gravar.call(this,k,v)
+  }
+ })
+ for(const delta of [-1,1]){
+  const nota=delta<0?"X2":"X4"
+  const ir=()=>cd.send("Page.navigateToHistoryEntry",{entryId:entries[currentIndex+delta].id})
+  const voltar=async()=>{
+   await p.locator(".lr-rolagem").waitFor()
+   await cd.send("Page.navigateToHistoryEntry",{entryId:entries[currentIndex].id})
+   await campo.waitFor()
+  }
+  aceitar=false
+  await p.evaluate(()=>window.falhar=true)
+  await campo.fill(nota)
+  await campo.click()
+  const antes=avisos
+  // O Chrome pode não permitir outro cancelamento sem interação entre os dois.
+  await ir()
+  await p.waitForTimeout(150)
+  assert.equal(avisos,antes+1)
+  assert.equal(p.url(),url)
+  await ir()
+  await p.waitForTimeout(150)
+  if(p.url()!==url)await voltar()
+  else assert.equal(avisos,antes+2)
+  assert.equal(await campo.inputValue(),nota)
+  await campo.click()
+  const y=await p.evaluate(()=>scrollY)
+  await ir()
+  await p.waitForTimeout(150)
+  assert.equal(p.url(),url)
+  assert.equal(await campo.evaluate(el=>el===document.activeElement),true)
+  assert.equal(await p.evaluate(()=>scrollY),y)
+  await p.evaluate(()=>window.falhar=false)
+  await p.locator(".bb-nota-item [role=status] button").click()
+  const salvos=avisos
+  await ir()
+  await voltar()
+  assert.equal(avisos,salvos)
+  assert.equal(await campo.inputValue(),nota)
+  aceitar=true
+  await p.evaluate(()=>window.falhar=true)
+  await campo.fill("X3")
+  await campo.click()
+  await ir()
+  await voltar()
+  assert.equal(avisos,salvos+1)
+  assert.equal(await campo.inputValue(),nota)
+  assert.deepEqual((await historico()).entries.map(e=>e.id),entries.map(e=>e.id))
+ }
+ // Sem cancelamento nativo, a outra aba remove a marca enquanto a pessoa está fora.
+ await p.evaluate(()=>Object.defineProperty(window,"navigation",{value:undefined}))
+ await campo.fill("X5")
+ await p.goBack()
+ await p.locator(".lr-rolagem").waitFor()
+ await outra.goto(origem+"/#/resumos/caderno")
+ await outra.locator(".bb-nota-item button[aria-label]").nth(1).click()
+ await p.goForward()
+ const avulsa=p.locator(".bb-nota-sem-marca")
+ assert.equal(await avulsa.locator("textarea[readonly]").inputValue(),"X5")
+ assert.equal(await p.locator(".bb-notas li").count(),2)
+ if(process.env.CAPTURAS)await avulsa.screenshot({path:path.join(process.env.CAPTURAS,
+   "pendente-"+p.viewportSize().width+"-"+await p.evaluate(()=>document.documentElement.dataset.tema)+".png")})
+ aceitar=false
+ await avulsa.locator("button").click()
+ assert.equal(await avulsa.count(),1)
+ aceitar=true
+ await avulsa.locator("button").click()
+ assert.equal(await avulsa.count(),0)
+ assert.deepEqual(await p.evaluate(()=>JSON.parse(localStorage["ped:leitor:v1:z"]).map(m=>m.id)),["M1","M3"])
+ assert.equal(await p.evaluate(()=>window.dispatchEvent(new Event("beforeunload",{cancelable:true}))),true)
+}
+
 // Passe como argumento outra compilação com nomes diferentes para simular publicação.
-async function testar(b,width,tema,versao){
+async function testar(b,width,tema,versao,historico=false){
  let raiz=pasta,documentos=0,ausentes=0
  const c=await b.newContext({viewport:{width,height:844},hasTouch:true,serviceWorkers:"block",reducedMotion:"reduce"})
  try{
@@ -70,6 +163,14 @@ async function testar(b,width,tema,versao){
   },{marca,tema})
   const url=origem+"/#/resumos/caderno"
   if(versao)await c.addInitScript(()=>{window.requestIdleCallback=()=>1})
+  if(historico){
+   await p.goto(origem+"/#/resumos/z?bloco=b10")
+   await p.locator(".lr-rolagem").waitFor()
+   await p.evaluate(()=>location.hash="/resumos/caderno")
+   await testarHistorico(p,c,outra)
+   console.log(width,tema,"histórico OK")
+   return
+  }
   await p.goto(url)
   await p.locator(".bb-nota-item").last().waitFor()
   await outra.goto(url)
@@ -257,6 +358,7 @@ async function testar(b,width,tema,versao){
  const b=await chromium.launch({executablePath:"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"})
  try{for(const width of [390,1440])for(const tema of ["claro","escuro"]){
   await testar(b,width,tema)
+  await testar(b,width,tema,undefined,true)
   await testar(b,width,tema,pasta)
   if(process.argv[2])await testar(b,width,tema,path.resolve(process.argv[2]))
  }}
