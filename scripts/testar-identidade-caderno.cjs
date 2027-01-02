@@ -115,11 +115,41 @@ async function testarHistorico(p,c,outra){
  await outra.goto(origem+"/#/resumos/caderno")
  const externo=outra.locator(".bb-nota-item textarea").nth(1)
  const salva=()=>p.evaluate(()=>JSON.parse(localStorage["ped:leitor:v1:z"])[1].nota)
+ const janela=p.viewportSize()
+ const reduzir=async alvo=>{
+  await alvo.evaluate(el=>el.scrollIntoView({block:"center"}))
+  await p.setViewportSize({...janela,height:420})
+  await p.waitForFunction(el=>{
+   const r=el.getBoundingClientRect(),x=r.x+r.width/2
+   return document.activeElement===el&&[r.top+3,r.bottom-3].every(y=>el.contains(document.elementFromPoint(x,y)))
+  },await alvo.elementHandle())
+  const topo=await p.evaluate(()=>scrollY)
+  await p.setViewportSize({...janela,height:419})
+  await p.evaluate(()=>new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok))))
+  assert.equal(await p.evaluate(()=>scrollY),topo)
+  await p.setViewportSize(janela)
+ }
  const conflito=p.locator(".bb-nota-conflito")
  const substituir=conflito.getByRole("button",{name:"Salvar meu rascunho"})
  for(const [ir,voltar,id] of [["goBack","goForward","1"],["goForward","goBack","2"]]){
   await p.evaluate(()=>window.falhar=true)
   await campo.fill("D"+id)
+  if(id==="1"){
+   const abrir=p.locator(".bb-caderno__acoes .bb-botao-ler")
+   await p.setViewportSize({width:320,height:844})
+   await abrir.evaluate(el=>el.scrollIntoView({block:"center"}))
+   await abrir.click()
+   await p.keyboard.press("ArrowRight")
+   assert.equal(await p.locator(".bb-revisao__nota").textContent(),"D1")
+   await p.setViewportSize({width:320,height:420})
+   await p.keyboard.press("Escape")
+   assert.equal(await abrir.evaluate(el=>{
+    const r=el.getBoundingClientRect()
+    return el===document.activeElement&&el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))
+   }),true)
+   assert.equal(await campo.inputValue(),"D1")
+   await p.setViewportSize(janela)
+  }
   await p[ir]()
   await p.locator(".lr-rolagem").waitFor()
   await externo.fill("E"+id)
@@ -130,11 +160,20 @@ async function testarHistorico(p,c,outra){
   await p.evaluate(()=>window.falhar=false)
   await campo.fill("D"+id+"B")
   assert.equal(await salva(),"E"+id)
+  await reduzir(campo)
   // Desfazer recupera a edição local sem gravá-la sobre a versão externa.
   await p.getByRole("button",{name:"Remover o destaque"}).nth(1).click()
   const desfazer=p.getByRole("button",{name:"Desfazer a remoção"})
+  await reduzir(desfazer)
+  await desfazer.evaluate(el=>el.scrollIntoView({block:"center"}))
+  await p.setViewportSize({...janela,height:420})
   await p.evaluate(()=>window.falhar=true)
   await desfazer.click()
+  assert.equal(await desfazer.evaluate(el=>{
+   const r=el.getBoundingClientRect()
+   return el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))
+  }),true)
+  await p.setViewportSize(janela)
   await p.evaluate(()=>window.falhar=false)
   await desfazer.click()
   await conflito.waitFor()
