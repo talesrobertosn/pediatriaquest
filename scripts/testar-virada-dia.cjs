@@ -182,11 +182,102 @@ async function testarRetratos(contexto,p,url,js,evento){
   console.log(evento,quantidade,"dias conferidos");
 }
 
+async function testarSequencia(p,js){
+  const chave="ped:revisao:dias-meta";
+  const dias=Array.from({length:800},(_,i)=>new Date(meia-(i+2)*dia).toISOString().slice(0,10));
+  const esperados=[...dias.slice(0,799).reverse(),"2027-01-31"];
+  const medir=async()=>{
+    await estado(p);
+    return p.evaluate(chave=>({
+      datas:JSON.parse(localStorage[chave]),
+      sequencia:document.querySelector("#rv-topo [title] dd strong").textContent.match(/\d+/)[0]
+    }),chave);
+  };
+  const perfis=[dias,[...dias.slice(0,799).reverse(),dias[0],"2027-02-29","x"]];
+  for(const dados of perfis){
+    await p.reload();
+    await p.evaluate(({chave,dados})=>localStorage[chave]=JSON.stringify(dados),{chave,dados});
+    await p.evaluate(js);
+    assert.deepEqual(await medir(),{datas:esperados,sequencia:"800"});
+  }
+  await p.reload();
+  await p.evaluate(js);
+  assert.deepEqual(await medir(),{datas:esperados,sequencia:"800"});
+  console.log("sequência de 800 dias conferida");
+}
+
+async function testarDatas(p,js,evento){
+  const chave="ped:revisao:retratos";
+  const registro=(dia,pendentes=4,vencidas=1)=>({dia,pendentes,vencidas});
+  const anteriores=Array.from({length:180},(_,i)=>registro(new Date(meia-(i+2)*dia).toISOString().slice(0,10)));
+  const dados=evento==="relogio"?[registro("2027-01-26"),registro("2027-01-30")]:
+    evento==="invertida"||evento==="cotaOrdem"?anteriores:[
+      registro("2027-01-30"),registro("2027-01-22"),registro("2027-01-30",7),
+      registro("2027-01-22",-1),registro("2027-02-29"),registro("2027-01-23",2.5),
+      registro("2027-01-24",1,2),registro("2027-01-25",null),registro("2027-01-31",3,0)
+    ];
+  await p.evaluate(({chave,dados,evento})=>{
+    localStorage[chave]=JSON.stringify(dados);
+    if(evento==="cotaOrdem"){
+      const gravar=Storage.prototype.setItem;
+      window.recuperar=()=>Storage.prototype.setItem=gravar;
+      Storage.prototype.setItem=function(k,v){
+        if(k===chave) throw new DOMException("Cota","QuotaExceededError");
+        gravar.call(this,k,v);
+      };
+    }
+  },{chave,dados,evento});
+  await p.evaluate(js);
+  await estado(p);
+  const alvo=p.locator('[aria-label^="Retratos da fila"]');
+  if(evento==="relogio"){
+    await alvo.press("ArrowLeft");
+    await p.clock.setSystemTime(meia-3*dia+60000);
+    await p.evaluate(()=>window.dispatchEvent(new Event("focus")));
+    await estado(p);
+  }
+  const medir=()=>p.evaluate(chave=>{
+    const grafico=document.querySelector('[aria-label^="Retratos da fila"]').closest("figure");
+    const dias=Array.from(grafico.querySelectorAll("tbody th"),t=>t.textContent.split("/").reverse().join("-"));
+    return {dias,pontos:grafico.querySelectorAll('g[data-serie="0"] circle').length,
+      selecao:grafico.querySelector("figcaption b").textContent,
+      salvos:JSON.parse(localStorage[chave]),aviso:!!document.querySelector("#rv-aprendizado [role=alert]")};
+  },chave);
+  if(evento==="cotaOrdem"){
+    const recusado=await medir();
+    assert.ok(recusado.aviso);
+    assert.deepEqual(recusado.salvos,dados);
+    assert.deepEqual(recusado.dias,anteriores.map(o=>o.dia).reverse());
+    await p.evaluate(()=>{window.recuperar();window.dispatchEvent(new Event("focus"))});
+    await estado(p);
+  }
+  const tela=await medir();
+  const esperados=evento==="relogio"?["2027-01-26","2027-01-29","2027-01-30","2027-01-31"]:
+    evento==="duplicada"?["2027-01-22","2027-01-30","2027-01-31"]:
+    [...anteriores.slice(0,179).map(o=>o.dia).reverse(),"2027-01-31"];
+  assert.deepEqual(tela.dias,esperados);
+  assert.equal(tela.pontos,esperados.length);
+  assert.deepEqual(tela.salvos.map(o=>o.dia),esperados);
+  assert.equal(tela.aviso,false);
+  if(evento==="duplicada") assert.deepEqual(tela.salvos.map(o=>o.pendentes),[4,7,3]);
+  if(evento==="relogio") assert.equal(tela.selecao,"30/01/2027");
+  await alvo.press("End");
+  await estado(p);
+  const fim=await medir();
+  assert.equal(fim.selecao,"31/01/2027");
+  await p.reload();
+  await p.evaluate(js);
+  await estado(p);
+  assert.deepEqual(await medir(),fim);
+  console.log(evento,esperados.length,"datas conferidas");
+}
+
 (async()=>{
   const js=await pacote();
   const b=await chromium.launch({executablePath:"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"});
   try{
-    for(const evento of ["cotaGrafico","cotaAbas","abas","limite","dias","semEspaco","marca","abandono","cota","timer","visibilitychange","focus","pageshow","manual"]){
+    const perfis=["relogio","invertida","duplicada","cotaOrdem"];
+    for(const evento of ["sequencia",...perfis,"cotaGrafico","cotaAbas","abas","limite","dias","semEspaco","marca","abandono","cota","timer","visibilitychange","focus","pageshow","manual"]){
       const contexto=await b.newContext({timezoneId:evento==="timer"?"America/Sao_Paulo":"Asia/Tokyo",serviceWorkers:"block"});
       const p=await contexto.newPage();
       const erros=[];
@@ -196,6 +287,13 @@ async function testarRetratos(contexto,p,url,js,evento){
       await p.clock.install({time:new Date(meia-60000)});
       await p.clock.pauseAt(new Date(meia-10000));
       await p.goto(url);
+      if(evento==="sequencia"||perfis.includes(evento)){
+        if(evento==="sequencia") await testarSequencia(p,js);
+        else await testarDatas(p,js,evento);
+        assert.deepEqual(erros,[]);
+        await contexto.close();
+        continue;
+      }
       if(["cotaGrafico","cotaAbas","abas","limite"].includes(evento)){
         await testarRetratos(contexto,p,url,js,evento);
         assert.deepEqual(erros,[]);
