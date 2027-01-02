@@ -44,7 +44,7 @@ export function Caderno({livros}:{livros:Livro[]}){
   const [cor,colorir]=useState("");
   const [so,filtrar]=useState<""|"notas"|"favoritos">("");
   const [ordem,ordenar]=useState<"resumo"|"recentes">("resumo");
-  const [revisao,revisar]=useState(-1);
+  const [chaveEmRevisao,selecionar]=useState<string|null>(null);
   const [desfazer,guardar]=useState<{id:string;marca:Marca;indice:number}|null>(null);
   const [rascunhos,definirRascunhos]=useState(new Map<string,string>());
   const chaveNota=(i:Item)=>JSON.stringify([idDeLeitura(i.livro),i.marca.id]);
@@ -119,9 +119,10 @@ export function Caderno({livros}:{livros:Livro[]}){
     guardar(null);
   };
   const botaoDesfazer=desfazer&&<button ref={desfazerRef} className="bb-botao-linha" type="button" onClick={restaurar}>Desfazer a remoção</button>;
+  const notaVisivel=(i:Item)=>rascunhos.get(chaveNota(i))??i.marca.nota;
   const baixar=()=>{
     // Se a gravação falhar, a cópia deve levar o texto ainda visível.
-    const visiveis=itens.map(i=>({...i,marca:{...i.marca,nota:rascunhos.get(chaveNota(i))??i.marca.nota}}));
+    const visiveis=itens.map(i=>({...i,marca:{...i.marca,nota:notaVisivel(i)}}));
     const url=URL.createObjectURL(new Blob([exportarCaderno(visiveis)],{type:"text/markdown;charset=utf-8"}));
     const a=document.createElement("a");
     a.href=url;a.download="caderno-ped-questoes.md";a.click();
@@ -129,11 +130,21 @@ export function Caderno({livros}:{livros:Livro[]}){
   };
   const andamento=livros.map(l=>({l,r:leituraDe(l,est.leituras,est.lidos)})).filter(x=>estadoDe(x.r)==="andamento").sort((a,b)=>b.r!.em-a.r!.em).slice(0,6);
   const areas=areasNaEstante(todos.map(i=>i.livro));
-  const atual=revisao>=0?itens[Math.min(revisao,itens.length-1)]:undefined;
+  // Outra aba pode mudar a ordem ou retirar o destaque do filtro.
+  const revisao=chaveEmRevisao===null?-1:itens.findIndex(i=>chaveNota(i)===chaveEmRevisao);
+  const atual=itens[revisao];
+  const revisar=(indice:number)=>selecionar(itens[indice]?chaveNota(itens[indice]):null);
   const modal=usarFocoModal(!!atual);
+  const bibliotecaRef=useRef<HTMLAnchorElement>(null);
+  useLayoutEffect(()=>{
+    if(chaveEmRevisao===null||revisao>=0)return;
+    selecionar(null);
+    // Sem resultados, o botão que abriu a revisão fica desabilitado ou desaparece.
+    if(!itens.length)(buscaRef.current??bibliotecaRef.current)?.focus();
+  },[chaveEmRevisao,revisao,itens.length]);
 
   return <section className="bb-caderno">
-    <p className="bb-caderno__trilha"><a href={linkPublico("resumos")}><ChevronLeft size={16}/> Biblioteca</a></p>
+    <p className="bb-caderno__trilha"><a ref={bibliotecaRef} href={linkPublico("resumos")}><ChevronLeft size={16}/> Biblioteca</a></p>
     <header className="bb-caderno__topo">
       <div style={{flex:"1 1 0",minWidth:0}}>
         <Retrato cena="leitura" src={gigiCaderno} alt="" width={150} height={150} style={{float:"right",width:"clamp(96px,14vw,150px)",height:"auto"}} decoding="async" loading="lazy"/>
@@ -181,7 +192,7 @@ export function Caderno({livros}:{livros:Livro[]}){
         <p className="bb-nota-item__onde"><a href={link(i.livro,i.marca.ancora.trechos[0].bloco)}>{i.livro.titulo}</a><span>{i.secao}</span></p>
         <blockquote><span>{i.texto}</span></blockquote>
         <textarea ref={el=>{if(el)campos.current.set(chaveNota(i),el);else campos.current.delete(chaveNota(i))}}
-          rows={i.marca.nota?2:1} aria-label="Nota" placeholder="Escrever uma nota" value={rascunhos.get(chaveNota(i))??i.marca.nota} onChange={e=>mudar(i,{nota:e.target.value})}/>
+          rows={i.marca.nota?2:1} aria-label="Nota" placeholder="Escrever uma nota" value={notaVisivel(i)} onChange={e=>mudar(i,{nota:e.target.value})}/>
         {rascunhos.has(chaveNota(i))&&<p className="bb-nota-item__acoes" role="status">
           Nota não salva. Copie o texto antes de sair.
           <button type="button" onClick={()=>mudar(i,{nota:rascunhos.get(chaveNota(i))})}>Tentar salvar novamente</button>
@@ -197,9 +208,10 @@ export function Caderno({livros}:{livros:Livro[]}){
     {atual&&<div className="bb-fundo bb-fundo--meio" onClick={e=>{if(e.target===e.currentTarget)revisar(-1)}}>
       <div className="bb-revisao" ref={modal} tabIndex={-1} role="dialog" aria-modal="true" aria-label="Revisar em sequência" data-cor={atual.marca.cor}
         onKeyDown={e=>{if(e.key==="Escape")revisar(-1);else if(e.key==="ArrowRight")revisar(Math.min(itens.length-1,revisao+1));else if(e.key==="ArrowLeft")revisar(Math.max(0,revisao-1))}}>
-        <p className="bb-revisao__conta">{Math.min(revisao,itens.length-1)+1} de {itens.length} · {atual.livro.titulo} · {atual.secao}</p>
+        <p className="bb-revisao__conta">{revisao+1} de {itens.length} · {atual.livro.titulo} · {atual.secao}</p>
         <blockquote><span>{atual.texto}</span></blockquote>
-        {atual.marca.nota.trim()&&<p className="bb-revisao__nota">{atual.marca.nota}</p>}
+        {notaVisivel(atual).trim()&&<p className="bb-revisao__nota">{notaVisivel(atual)}</p>}
+        {rascunhos.has(chaveNota(atual))&&<p role="status">Nota não salva neste navegador.</p>}
         <div className="bb-revisao__acoes">
           <button type="button" className="bb-botao-linha" disabled={revisao<=0} onClick={()=>revisar(revisao-1)}><ChevronLeft size={16}/> Anterior</button>
           <a className="bb-botao-texto" href={link(atual.livro,atual.marca.ancora.trechos[0].bloco)}>Abrir no resumo</a>
