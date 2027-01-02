@@ -24,7 +24,7 @@ import {usarDeslizar} from "./sessao/usarDeslizar";
 import {usarNome} from "./nome";
 import {chaveDoDia} from "../util/dia";
 import {anteciparFigura} from "./sessao/anteciparFigura";
-import {entregaMaisRecente,entregarUmaVez,pausaMaisRecente} from "./sessao/entrega";
+import {entregaMaisRecente,entregarUmaVez,pausaMaisRecente,mudouDurantePausaLocal} from "./sessao/entrega";
 import {marcarRetomada} from "./retomada";
 import {chaveSessao,ler,registros,vigiarConta} from "./historico";
 import "./sessao.css";
@@ -165,10 +165,15 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   const [vigente]=useState(()=>vigiarConta());
   const atual=useRef(estado);
   const montada=useRef(false);
+  const baseDaPausa=useRef<string|null>(null);
+  const botaoRetomar=useRef<HTMLButtonElement>(null);
   function conferirOutraAba(){
     if(!vigente())return true;
     const salvo=abrir(armazenamento,questoes,modo,minutos);
-    if(!entregaMaisRecente(atual.current,salvo)&&!pausaMaisRecente(atual.current,salvo))return false;
+    if(!entregaMaisRecente(atual.current,salvo)&&!pausaMaisRecente(atual.current,salvo)&&
+       !mudouDurantePausaLocal(atual.current,baseDaPausa.current,salvo))return false;
+    baseDaPausa.current=null;
+    falhou(false);
     // O intervalo oculto anterior já foi contabilizado pelo aparelho que gravou.
     const instante=Date.now();
     oculto.current={desde:document.visibilityState==="hidden"?instante:0,
@@ -181,12 +186,13 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   }
   function gravar(novo:Estado) {
     if(estado!==atual.current||conferirOutraAba())return false;
-    const mudou=atual.current!==novo;
+    const mudou=atual.current!==novo||baseDaPausa.current!==null;
+    const base=novo.pausada?(baseDaPausa.current??JSON.stringify(ler<Estado|null>(armazenamento,null))):null;
     atual.current=novo;
     salvar(novo);
-    try { localStorage.setItem(armazenamento,JSON.stringify(novo)); falhou(false);
+    try { localStorage.setItem(armazenamento,JSON.stringify(novo)); baseDaPausa.current=null; falhou(false);
       if(mudou&&!soLer&&!avulsa)marcarRetomada(chave,novo,titulo||questoes[0].prova.nome); }
-    catch { falhou(true); }
+    catch { baseDaPausa.current=base; falhou(true); }
     return true;
   }
   /** Fecha a conta do tempo até `data`. Aba escondida não conta como tempo na questão. */
@@ -550,7 +556,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
       <strong role="status">{pomo.aviso}</strong>
     </div>}
     {cota.janela}
-    {erro && <p role="alert">Não foi possível salvar esta sessão neste navegador.</p>}
+    {erro && !pausada && <p role="alert">Não foi possível salvar esta sessão neste navegador.</p>}
     <div className={lateral ? "ped-paineis" : undefined}>
       <div className="ped-texto" style={{"--ped-fonte":fonte/100} as CSSProperties}>
         <div className="ped-palco" ref={palco}>
@@ -591,7 +597,16 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
       // A sessão montada mora no espaço do visitante: depois de entrar, ela abre de novo na conta, nesta questão.
       ...(avulsa||chave.startsWith("prova-")?{}:{rota:"/treinar",rodada:{ids:questoes.map(v=>v.id),modo,titulo,minutos}})}}/>}
     {aberta && aberta!=="Conta" && aberta!=="Fim" && <Janela titulo={aberta} fechar={retomar}>
-      {aberta==="Pausa" && <button className="ped-principal" onClick={pausar}><Play/>Retomar sessão</button>}
+      {aberta==="Pausa" && <>
+        {erro&&<p className="ped-pausa-local" role="alert">A pausa só vale nesta aba. Se você sair sem salvar, o relógio pode continuar correndo.</p>}
+        <div className="ped-linha">
+          {erro&&<button onClick={()=>{
+            gravar(estado);
+            if(!baseDaPausa.current)botaoRetomar.current?.focus();
+          }}>Tentar salvar a pausa</button>}
+          <button ref={botaoRetomar} className="ped-principal" onClick={pausar}><Play/>Retomar sessão</button>
+        </div>
+      </>}
       {aberta==="Mapa" && <>
         <p>{feitas} de {total} respondidas · {marcadas.length} marcadas para rever</p>
         <div className="ped-linha">
