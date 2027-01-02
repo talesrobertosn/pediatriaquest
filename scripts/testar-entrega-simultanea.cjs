@@ -11,8 +11,14 @@ const salvar=treinar.slice(treinar.indexOf('  function salvar('),treinar.indexOf
 const app=`import{createRoot}from"react-dom/client";
 const usarNome=()=>"",usarCota=()=>null,fechado=()=>false,acessoCompleto=()=>true
 let agoraFake=100000, escondida=false
-Date.now=()=>agoraFake
-Object.defineProperty(document,"visibilityState",{get:()=>escondida?"hidden":"visible"})
+if(location.pathname==="/s"){
+ Date.now=()=>100000+Number(localStorage.now||0)*1000
+ window.docZ=crypto.randomUUID()
+ window.onpageshow=e=>window.restaurou=e.persisted
+}else{
+ Date.now=()=>agoraFake
+ Object.defineProperty(document,"visibilityState",{get:()=>escondida?"hidden":"visible"})
+}
 window.t=(v,h)=>{agoraFake=100000+v*1000;if(h!==undefined){escondida=h;document.dispatchEvent(new Event("visibilitychange"))}}
 window.setInterval=(fn,ms)=>{if(ms===500)window.tick=fn;return 1}
 import {selecionarEstudo,chaveSessoes} from "./historico"
@@ -29,10 +35,15 @@ window.fimLista=()=>progresso({chave:chaveZ}).fim
 window.ler=()=>lerDados().historico
 window.preparar=()=>gravar(chaveDados,acrescentar(lerDados(),[{id:"z:0",data:1,segundos:7}]))
 const orig=Storage.prototype.setItem
-Storage.prototype.setItem=function(k,v){if(window.bloquear&&k===chaveDados)throw new DOMException("Z","QuotaExceededError");return orig.call(this,k,v)}
+Storage.prototype.setItem=function(k,v){
+ // Congele o estado no recibo. Recuse também a reversão ou a limpeza.
+ if(window.bloquear&&k===chaveDados||window.cortou&&k===api.armazenamento)throw new DOMException("Z","QuotaExceededError")
+ if(window.armado&&k===api.armazenamento&&JSON.parse(v).recibo)window.cortou=true
+ return orig.call(this,k,v)
+}
 ${parte.replace(/const lote=pendentes[^;]+;/,'const lote=[{id:"z:1",data,segundos:novo.itens[q.id]?.tempo/1000}];')}
  const voltarPara=null,veioDoResumo=false
- window.api={estado,armazenamento,concluir}
+ window.api={estado,armazenamento,concluir,ir}
  if(estado.fim)window.viuFim=true
  return <div className="ped-sessao">
  ${s.split("\n").find(x=>x.includes('aria-label={voltarPara?')).replace('<ArrowLeft/>','')}
@@ -44,6 +55,66 @@ const root=createRoot(document.body)
 function montar(){root.render(<Caderno sair={()=>root.render(<button id="volta" onClick={montar}>Z</button>)} questoes={[{id:"z:1",prova:{}},{id:"z:2",prova:{}}]} dados={{historico:[]}} modo="simulado" chave={chaveZ} registrar={contar} titulo="Z" minutos={1} soLer={false}/>)};montar()`
 const js=esbuild.buildSync({stdin:{contents:app,resolveDir:raiz,loader:'tsx'},loader:{'.webp':'empty','.png':'empty','.css':'empty'},bundle:true,write:false,jsx:'automatic',define:{"import.meta.env":"{}",'process.env.NODE_ENV':'"production"'}}).outputFiles[0].text
 ;(async()=>{
+const http=require("node:http")
+for(const cache of [true,false]){
+ const server=http.createServer((req,res)=>{
+  if(req.url==="/z.js"){res.setHeader("Content-Type","text/javascript");res.end(js);return}
+  res.setHeader("Content-Type","text/html");res.end('<!doctype html><body>'+(req.url==='/s'?'<script src="/z.js"></script>':'X')+'</body>')
+ })
+ await new Promise(ok=>server.listen(0,"127.0.0.1",ok))
+ const base="http://127.0.0.1:"+server.address().port
+ const b=await chromium.launch({ignoreDefaultArgs:cache?["--disable-back-forward-cache"]:[],executablePath:process.env.CHROME||"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"})
+ try{
+ for(const etapa of ["antes","depois","terceira","prazo"])for(const dir of ["goBack","goForward"]){
+ const antes=etapa!=="depois"
+ const c=await b.newContext({serviceWorkers:"block",viewport:{width:390,height:844}})
+ const p=await c.newPage(),q=await c.newPage()
+ c.setDefaultTimeout(3000)
+ const medir=()=>p.evaluate(()=>{
+   const {pos,fim,decorrido,itens}=api.estado
+   return [pos,fim,decorrido,itens["z:1"]?.tempo,itens["z:2"]?.tempo,ler().map(t=>t.segundos)]
+ })
+ await p.goto(base+"/x");await p.goto(base+"/s")
+ await p.waitForFunction(()=>!!window.api)
+ const id=await p.evaluate(()=>docZ)
+
+ await p.evaluate(()=>{preparar();localStorage.now=5})
+ if(dir==="goBack")await p.goto(base+"/x")
+ else await p.goBack({waitUntil:"commit",timeout:1600}).catch(e=>{if(e.name!=="TimeoutError")throw e})
+ await p.waitForFunction(()=>location.pathname==="/x")
+ await q.goto(base+"/s");await q.waitForFunction(()=>!!window.api)
+
+ await q.evaluate(()=>{localStorage.now=10;api.ir(1)})
+ await q.waitForFunction(()=>api.estado.pos===1)
+ await q.evaluate(antes=>{localStorage.now=50;window.armado=true;window.bloquear=antes;api.concluir()},antes)
+ await q.waitForFunction(()=>window.cortou)
+ await q.close()
+ if(etapa==="terceira"){
+   const r=await c.newPage()
+   await r.goto(base+"/s")
+   await r.waitForFunction(()=>window.api&&!JSON.parse(localStorage[api.armazenamento]).fim)
+   await r.close()
+ }
+ if(etapa==="prazo")await p.evaluate(()=>localStorage.now=80)
+ await p[dir]({waitUntil:"commit",timeout:1600}).catch(e=>{if(e.name!=="TimeoutError")throw e})
+ await p.waitForFunction(()=>location.pathname==="/s"&&!!window.api);await p.waitForTimeout(350)
+
+ assert.deepEqual(await p.evaluate(i=>[docZ===i,restaurou],id),[cache,cache])
+ const entregue=[1,true,etapa==="prazo"?60000:50000,10000,40000,[7,40]]
+ const repetir=antes&&etapa!=="prazo"
+ assert.deepEqual(await medir(),repetir?[1,false,50000,10000,40000,[7]]:entregue)
+ if(etapa==="terceira")await p.evaluate(()=>api.concluir())
+ else if(repetir)await p.locator('[role=alert] button').press('Enter')
+ await p.waitForFunction(()=>api.estado.fim)
+ assert.deepEqual(await medir(),entregue)
+ await p.reload()
+ await p.waitForFunction(()=>!!window.api)
+ assert.deepEqual(await medir(),entregue)
+ console.log("Retorno aprovado",{cache,etapa,dir})
+ await c.close()
+ }
+ }finally{await b.close();server.close()}
+}
 const b=await chromium.launch({executablePath:process.env.CHROME||"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"})
 try{
 for(const etapa of ["antes","depois","recusa","semLocks","prazo"]){
