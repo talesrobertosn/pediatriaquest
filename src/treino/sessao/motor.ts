@@ -34,6 +34,7 @@ export type Estado = {
   ordens?:Record<string,string>;
   pos:number;
   fim:boolean;
+  recibo?:Pick<Tentativa,"id"|"data">;
   itens: Record<string,Item>;
   limite:number;
   decorrido:number;
