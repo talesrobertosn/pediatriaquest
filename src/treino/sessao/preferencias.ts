@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { atualizar, correndo, estadoInicial, iniciar, pausar, reiniciar, trocarRitmo, validar, type EstadoPomodoro, type FasePomodoro } from './pomodoro'
 
 const CHAVE_PREFERENCIAS = 'ped:sessao:preferencias:v2'
@@ -8,7 +8,7 @@ function lerJson(chave: string): unknown {
   try { return JSON.parse(localStorage.getItem(chave) ?? 'null') } catch { return null }
 }
 function gravarJson(chave: string, valor: unknown) {
-  try { localStorage.setItem(chave, JSON.stringify(valor)) } catch { /* sem armazenamento: vale só nesta visita */ }
+  try { localStorage.setItem(chave, JSON.stringify(valor)); return true } catch { return false }
 }
 
 /** Título e explicação de cada opção, na ordem em que aparecem em Preferências (do Orto, src/paginas/Sessao.tsx). */
@@ -80,37 +80,60 @@ export function usarPomodoro(ligado: boolean, som: boolean) {
   const [agora, definirAgora] = useState(() => Date.now())
   const [aviso, definirAviso] = useState<string | null>(null)
 
-  const mudar = useCallback((fazer: (e: EstadoPomodoro, agora: number) => EstadoPomodoro) => {
-    definirEstado((atual) => {
-      const novo = fazer(atual, Date.now())
-      gravarJson(CHAVE_POMODORO, novo)
-      return novo
-    })
-    definirAgora(Date.now())
+  const atual = useRef(estado)
+  const salvo = useRef(estado)
+  // Uma aba suspensa pode acordar depois que outra pausou ou mudou de ritmo.
+  // Se a gravação falhou, preservar o relógio em memória até haver uma mudança externa real.
+  const mudar = useCallback((fazer?: (e: EstadoPomodoro, agora: number) => EstadoPomodoro) => {
+    const instante = Date.now()
+    const local = validar(lerJson(CHAVE_POMODORO)) ?? estadoInicial()
+    if (JSON.stringify(local) !== JSON.stringify(salvo.current)) {
+      salvo.current = atual.current = local
+      definirAviso(null)
+    }
+    const base = atual.current
+    const { estado: fase, terminou } = atualizar(base, instante)
+    const novo = fazer ? fazer(fase, instante) : fase
+    if (novo !== base && gravarJson(CHAVE_POMODORO, novo)) salvo.current = novo
+    atual.current = novo
+    definirEstado(novo)
+    definirAgora(instante)
+    return terminou
   }, [])
 
-  // Esconder o Pomodoro também o pausa: escondido, ninguém veria o fim da fase nem ouviria o aviso.
   useEffect(() => {
-    if (!ligado && correndo(estado)) mudar(pausar)
-  }, [ligado, estado, mudar])
-
-  useEffect(() => {
-    if (!ligado || !correndo(estado)) return
-    const passo = () => {
-      const instante = Date.now()
-      definirAgora(instante)
-      const { estado: novo, terminou } = atualizar(estado, instante)
+    // Ao esconder o relógio, pausar a fase que estiver valendo naquele instante.
+    if (!ligado) {
+      if (correndo(estado)) mudar(pausar)
+      return
+    }
+    const reler = () => {
+      const terminou = mudar()
       if (terminou) {
-        gravarJson(CHAVE_POMODORO, novo)
-        definirEstado(novo)
         definirAviso(terminou === 'foco' ? 'Foco concluído. Hora da pausa.' : 'Pausa encerrada. Quando quiser, comece o próximo foco.')
         if (som) tocarAviso(terminou)
       }
     }
-    passo()
-    const id = window.setInterval(passo, 1000)
-    return () => window.clearInterval(id)
-  }, [ligado, som, estado])
+    const receber = (e: StorageEvent) => {
+      if (e.key === CHAVE_POMODORO || e.key === null) reler()
+    }
+    const passo = () => {
+      const instante = Date.now()
+      if (estado.fimEm !== null && instante >= estado.fimEm) reler()
+      else definirAgora(instante)
+    }
+    window.addEventListener('storage', receber)
+    window.addEventListener('pageshow', reler)
+    window.addEventListener('focus', reler)
+    reler()
+    const id = correndo(estado) ? window.setInterval(passo, 1000) : undefined
+    return () => {
+      window.clearInterval(id)
+      window.removeEventListener('storage', receber)
+      window.removeEventListener('pageshow', reler)
+      window.removeEventListener('focus', reler)
+    }
+  }, [ligado, som, estado, mudar])
 
   useEffect(() => {
     if (!aviso) return
