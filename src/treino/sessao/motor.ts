@@ -42,6 +42,8 @@ export type Estado = {
   pausada:boolean;
   /** Distingue uma pausa seguida de retomada enquanto a outra aba dormia. */
   pausaEm?:number;
+  /** Desempata deslocamentos entre abas, inclusive no mesmo milissegundo. */
+  posicaoEm?:number;
   /** Último intervalo visível salvo antes de suspender a página. */
   ocultadaEm?:number;
   assinatura:string;

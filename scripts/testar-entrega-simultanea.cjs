@@ -38,7 +38,11 @@ window.preparar=()=>gravar(chaveDados,acrescentar(lerDados(),[{id:"z:0",data:1,s
 const orig=Storage.prototype.setItem
 Storage.prototype.setItem=function(k,v){
  // Congele o estado no recibo. Recuse também a reversão ou a limpeza.
- if(window.recusaPausa&&k===api.armazenamento||window.bloquear&&k===chaveDados||window.cortou&&k===api.armazenamento)throw new DOMException("Z","QuotaExceededError")
+ if(window.recusaPausa&&k===api.armazenamento){
+   window.recusadas=(window.recusadas||0)+1
+   throw new DOMException("Z","QuotaExceededError")
+ }
+ if(window.bloquear&&k===chaveDados||window.cortou&&k===api.armazenamento)throw new DOMException("Z","QuotaExceededError")
  if(window.armado&&k===api.armazenamento&&JSON.parse(v).recibo)window.cortou=true
  return orig.call(this,k,v)
 }
@@ -69,6 +73,50 @@ for(const cache of [true,false]){
  const base="http://127.0.0.1:"+server.address().port
  const b=await chromium.launch({ignoreDefaultArgs:cache?["--disable-back-forward-cache"]:[],executablePath:process.env.CHROME||"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"})
  try{
+if(cache)for(const ms of [59999,60000,60001])for(const evento of ["normal","perdido","imediato"]){
+ const recusa=evento!=="normal"
+ const c=await b.newContext({serviceWorkers:"block"})
+ try{
+   c.setDefaultTimeout(4000)
+   if(recusa)await c.addInitScript(()=>window.addEventListener("storage",e=>e.isTrusted&&e.stopImmediatePropagation(),true))
+   const abrir=async()=>{
+     const a=await c.newPage()
+     await a.goto(base+"/s")
+     await a.waitForFunction(()=>!!window.tick||window.api?.estado.fim||window.api?.estado.pausada)
+     return a
+   }
+   const p=await abrir(),q=await abrir()
+   await p.evaluate(ms=>{preparar();localStorage.now=ms/1000;api.ir(1)},ms)
+   await q.evaluate(evento=>{
+     window.recusaPausa=evento!=="normal"
+     if(evento==="imediato")window.dispatchEvent(new StorageEvent("storage",{
+       key:api.armazenamento,newValue:localStorage[api.armazenamento]
+     }))
+     api.pausar()
+   },evento)
+   if(ms<60000){
+     await q.waitForFunction(()=>api.estado.pausada)
+     if(recusa){
+       await q.evaluate(()=>window.recusaPausa=false)
+       await q.getByRole("button",{name:"Tentar salvar a pausa"}).press("Enter")
+     }
+     await q.waitForFunction(()=>!api.erro)
+     assert.deepEqual(await q.evaluate(()=>{
+       const e=JSON.parse(localStorage[api.armazenamento])
+       return [e.pos,e.pausada,e.limite-e.decorrido]
+     }),[1,true,1])
+     await q.evaluate(()=>{localStorage.now=90;api.pausar()})
+     await q.waitForFunction(()=>!api.estado.pausada)
+     await q.evaluate(()=>{localStorage.now=90.001;window.tick()})
+     await q.waitForFunction(()=>api.estado.fim)
+   }else await p.waitForFunction(()=>api.estado.fim)
+   const nova=await abrir()
+   assert.deepEqual(await nova.evaluate(()=>[api.estado.pos,api.estado.fim,api.estado.decorrido,
+     api.estado.itens["z:1"].tempo,api.estado.itens["z:2"]?.tempo??0,ler().length]),
+     ms<60000?[1,true,60000,59999,1,2]:[0,true,60000,60000,0,2])
+   console.log("Posição no prazo aprovada",{ms,evento})
+ }finally{await c.close()}
+}
 if(cache)for(const caso of ["fila","recusa","retomada"]){
  const recusa=caso==="recusa"
  const c=await b.newContext({serviceWorkers:"block"})
@@ -77,7 +125,7 @@ if(cache)for(const caso of ["fila","recusa","retomada"]){
    const abrir=async()=>{
      const a=await c.newPage()
      await a.goto(base+"/s")
-     await a.waitForFunction(()=>!!window.api)
+     await a.waitForFunction(()=>!!window.tick||window.api?.estado.fim||window.api?.estado.pausada)
      return a
    }
    const origem=await abrir()
@@ -102,8 +150,13 @@ if(cache)for(const caso of ["fila","recusa","retomada"]){
      await abas[1].waitForFunction(()=>!api.estado.pausada)
    }
    await fila.evaluate(()=>soltar())
-   await fila.waitForFunction(async()=>!(await navigator.locks.query()).held.length&&!(await navigator.locks.query()).pending.length)
+   await fila.waitForFunction(async()=>{
+     const {held,pending}=await navigator.locks.query()
+     return !held.length&&!pending.length
+   })
    if(recusa){
+     // Confirme que a recuperação e a pausa foram recusadas em cada aba.
+     for(const aba of abas)await aba.waitForFunction(()=>window.recusadas>=2)
      await abas[0].evaluate(()=>window.recusaPausa=false)
      await abas[0].getByRole("button",{name:"Tentar salvar a pausa"}).press("Enter")
      await abas[0].waitForFunction(()=>!api.erro)
@@ -238,10 +291,11 @@ for(const etapa of ["antes","depois","recusa","semLocks","prazo"]){
  console.log("Interrupção aprovada",etapa)
  }finally{await c.close()}
 }
-for(const etapa of ["controle","sessao","historico","isolada","semFila","dupla","recusaUma","recusaAmbas"])for(const semAviso of [false,true])for(const manual of [false,true]){
- const semLocks=["dupla","recusaUma","recusaAmbas"].includes(etapa)
+for(const etapa of ["controle","sessao","historico","isolada","provisoria","semFila","dupla","recusaUma","recusaAmbas"])for(const semAviso of [false,true])for(const manual of [false,true]){
+ const semLocks=["provisoria","dupla","recusaUma","recusaAmbas"].includes(etapa)
  if(etapa==="semFila"&&semAviso)continue
  if(etapa==="isolada"&&(semAviso||manual))continue
+ if(etapa==="provisoria"&&(!semAviso||manual))continue
  const falha=etapa!=="controle"
  const c=await b.newContext({serviceWorkers:"block"})
  await c.route("**/*",r=>r.fulfill({contentType:"text/html",body:"<body></body>"}))
@@ -252,6 +306,31 @@ for(const etapa of ["controle","sessao","historico","isolada","semFila","dupla",
  await p.addScriptTag({content:js});await p.waitForFunction(()=>!!window.tick||window.api?.estado.fim,null,{timeout:2500})
  return p}
  const p=await abrir()
+ if(etapa==="provisoria"){
+   // A leitura seguinte já vê a reversão, mas o aviso storage não chegou.
+   await p.evaluate(()=>{
+     preparar()
+     window.bloquear=true
+     const ler=Storage.prototype.getItem
+     Storage.prototype.getItem=function(k){
+       const v=ler.call(this,k)
+       if(k!==api.armazenamento)return v
+       Storage.prototype.getItem=ler
+       window.provisorio=true
+       return JSON.stringify({...JSON.parse(v),fim:true,recibo:{id:"z:1",data:159999,pendentes:[]}})
+     }
+     t(60);window.tick()
+   })
+   await p.locator('[role=alert] button').waitFor({timeout:4000})
+   assert.deepEqual(await p.evaluate(()=>[window.provisorio,api.estado.fim,ler().length]),[true,false,1])
+   await p.evaluate(()=>window.bloquear=false)
+   await p.locator('[role=alert] button').press("Enter")
+   await p.waitForFunction(()=>api.estado.fim)
+   assert.deepEqual(await (await abrir()).evaluate(()=>ler().map(t=>t.segundos)),[7,60])
+   console.log("Recibo transitório sem aviso aprovado")
+   await c.close()
+   continue
+ }
  if(etapa==="isolada"){
    // Só o histórico é recusado. Sem outra aba, a tentativa seguinte deve
    // ler de novo o registro preexistente e conservar seu tempo.
