@@ -20,13 +20,17 @@ const props={dados:{historico:[],favoritas:[],notas:{},agenda:{
   z1:{q:meia-dia*2,tentativas:2,proximaRevisao:meia},
   z2:{q:meia-dia*2,tentativas:2,proximaRevisao:meia+dia}
 }},questoes:Array.from({length:80},(_,i)=>({id:"z"+i,numero:i+1,tema:"X",assunto:"Y",prova:{id:"p",nome:"P",ano:2026}})),iniciar(){throw Error("sessão inesperada")}};
-createRoot(document.querySelector("#app")).render(<Turma><Cronograma {...props}/><Desempenho {...props} aba="revisao"/></Turma>);
+const raiz=createRoot(document.querySelector("#app"));
+window.painel=(comAgenda=true)=>raiz.render(<Turma><Cronograma {...props}/><Desempenho {...props} aba="revisao" dados={comAgenda?props.dados:{...props.dados,agenda:{}}}/></Turma>);
+window.painel(!window.adiar);
 `;
 async function pacote(){
   const r=await build({stdin:{contents:fonte,resolveDir:process.cwd(),loader:"jsx"},bundle:true,write:false,jsx:"automatic",outfile:"out.js",
     banner:{js:"const semArte=()=>({});"},define:{__LIVROS_PED__:"[]",__SITE_PED__:"{}",__CONTA_PED__:"{}",__TEMAS_PED__:"[]","import.meta.glob":"semArte","import.meta.env":'{"PROD":true,"DEV":false,"BASE_URL":"/"}',"process.env.NODE_ENV":'"production"'},
     loader:{".css":"empty",".webp":"empty",".png":"empty",".svg":"empty"},
     plugins:[{name:"agenda",setup(b){
+      b.onLoad({filter:/cronograma\/apoio\.ts$/},({path})=>({loader:"ts",contents:fs.readFileSync(path,"utf8")
+        .replace("export function useResumos(){",'$& return [{id:"x",tema:areaDoCatalogo("X"),titulo:"X",versao:1,minutos:1}];')}));
       // Isola a seleção do acervo para trabalhar sem conteúdo nem gabarito.
       b.onLoad({filter:/plano\/roteiro\.ts$/},({path})=>({loader:"ts",contents:fs.readFileSync(path,"utf8")
         .replace(/export const elegivel=.*?;/,'export const elegivel=q=>q.id.startsWith("z");')}));
@@ -47,15 +51,60 @@ async function estado(p){
       atual:!!el('.cg-dia--hoje[aria-pressed=true]'),
       data:el("#rv-topo")?.textContent.match(/\d{2}\/\d{2}/)?.[0],
       progresso:el(".rv-anel")?.getAttribute("aria-label").match(/\d+/g),
-      metas:Object.entries(JSON.parse(localStorage["ped:cronograma:v2"]||"{}").marcas||{}).map(([d,m])=>[d,m.meta.total])
+      metas:Object.entries(JSON.parse(localStorage["ped:cronograma:v2"]||"{}").marcas||{}).map(([d,m])=>[d,m.meta?.total])
     };
   });
+}
+async function metasEntreAbas(contexto,p,url,js,cota){
+  const outra=await contexto.newPage();
+  await outra.goto(url);
+  await p.evaluate(bloquear=>{
+    window.adiar=true;
+    if(bloquear){
+      const gravar=Storage.prototype.setItem;
+      Storage.prototype.setItem=function(chave,valor){
+        if(chave==="ped:revisao:dias-meta") throw new DOMException("Cota","QuotaExceededError");
+        gravar.call(this,chave,valor);
+      };
+    }
+  },cota);
+  await p.evaluate(js);
+  await estado(p);
+  await outra.evaluate(()=>{
+    localStorage["ped:revisao:dias-meta"]=JSON.stringify(["2027-01-30"]);
+    const e=JSON.parse(localStorage["ped:cronograma:v2"]);
+    e.marcas["2027-01-30"]={leitura:true};
+    e.atualizadoEm++;
+    localStorage["ped:cronograma:v2"]=JSON.stringify(e);
+  });
+  await p.evaluate(()=>window.painel());
+  await estado(p);
+  await p.evaluate(()=>document.querySelector(".cg-passo--leitura button[aria-pressed]").click());
+  const ler=()=>p.evaluate(()=>({
+    dias:JSON.parse(localStorage["ped:revisao:dias-meta"]),
+    sequencia:document.querySelector("#rv-topo [title] dd strong")?.textContent.match(/\d+/)?.[0],
+    hojeConta:document.querySelector("#rv-topo [title] dd small")?.textContent==="hoje já conta",
+    aviso:!!document.querySelector("#rv-topo [role=alert]"),
+    leituras:Object.entries(JSON.parse(localStorage["ped:cronograma:v2"]).marcas).filter(([,v])=>v.leitura).map(([d])=>d).sort()
+  }));
+  await estado(p);
+  const dias=["2027-01-30","2027-01-31"];
+  const completo={dias,sequencia:"2",hojeConta:true,aviso:false,leituras:dias};
+  assert.deepEqual(await ler(),cota?{...completo,dias:dias.slice(0,1),sequencia:"1",hojeConta:false,aviso:true}:completo);
+  await p.reload();
+  await p.evaluate(js);
+  await estado(p);
+  assert.deepEqual(await ler(),completo);
+  await p.evaluate(()=>window.dispatchEvent(new Event("focus")));
+  await estado(p);
+  assert.deepEqual(await ler(),completo);
+  console.log(cota?"recuperação após cota":"metas e leituras em duas abas","ok");
 }
 (async()=>{
   const js=await pacote();
   const b=await chromium.launch({executablePath:"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"});
   try{
-    for(const evento of ["marca","abandono","cota","timer","visibilitychange","focus","pageshow","manual"]){
+    for(const evento of ["dias","semEspaco","marca","abandono","cota","timer","visibilitychange","focus","pageshow","manual"]){
       const contexto=await b.newContext({timezoneId:evento==="timer"?"America/Sao_Paulo":"Asia/Tokyo",serviceWorkers:"block"});
       const p=await contexto.newPage();
       const erros=[];
@@ -65,6 +114,12 @@ async function estado(p){
       await p.clock.install({time:new Date(meia-60000)});
       await p.clock.pauseAt(new Date(meia-10000));
       await p.goto(url);
+      if(evento==="dias"||evento==="semEspaco"){
+        await metasEntreAbas(contexto,p,url,js,evento==="semEspaco");
+        assert.deepEqual(erros,[]);
+        await contexto.close();
+        continue;
+      }
       if(evento==="cota") await p.evaluate(()=>{
         const gravar=Storage.prototype.setItem;
         Storage.prototype.setItem=function(chave,valor){

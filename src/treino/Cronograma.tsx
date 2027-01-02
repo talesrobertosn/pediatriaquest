@@ -41,6 +41,18 @@ export function Cronograma({dados,questoes,iniciar}:PainelProps){
     avisar(!salvo);
     definirEstado(salvo??novo);
   }
+  function marcar(parte:Marca){
+    // Aplicar apenas a marca escolhida, preservando as demais mudanças da outra aba.
+    const local=lerEstado(),ritmo=lerPlano();
+    if(!planoMontado()){
+      definirEstado(local);definir(ritmo);criar(false);editar(true);
+      return;
+    }
+    const base=erro && local.atualizadoEm===estado.atualizadoEm?estado:local;
+    const salvo=gravarEstado({...base,marcas:{...base.marcas,[hoje]:{...base.marcas[hoje],...parte}}},hoje);
+    avisar(!salvo);
+    if(salvo){definir(ritmo);definirEstado(salvo)}
+  }
   // A meta do dia fica registrada na primeira vez em que o painel a mostra: é dela que saem o balanço de amanhã e o
   // crédito do que for feito a mais. O mini concluído também fica marcado, para valer depois que a sessão sair da lista.
   useEffect(()=>{
@@ -112,7 +124,7 @@ export function Cronograma({dados,questoes,iniciar}:PainelProps){
     <Visao p={p} plano={plano} questoes={questoes} dados={dados} agora={agora} estado={estado} mini={mini} idsMini={idsMini}
       abrir={abrir} aoAjustar={()=>{editar(true);window.scrollTo(0,0)}}
       aoMudar={parte=>salvar(normalizar({...plano,...parte}),estado.opcoes,false)}
-      aoMarcar={parte=>guardar({...estado,marcas:{...estado.marcas,[hoje]:{...estado.marcas[hoje],...parte}}})}
+      aoMarcar={marcar}
       simular={opcoes=>roteiro(questoes,dados,plano,agora,{...ajustes,opcoes})} aoOpcoes={opcoes=>salvar(plano,opcoes,false)}
       aoPreferir={parte=>guardar({...estado,...parte})}
       aoAbandonar={abandonar}/>
