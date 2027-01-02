@@ -53,12 +53,23 @@ export const useRota = (): string[] => {
       setRota(ler());
       window.scrollTo(0, 0);
     };
-    window.addEventListener("hashchange", aoMudar);
-    // Voltar entre duas páginas sem fragmento não dispara hashchange.
-    const aoVoltar=()=>{if(!location.hash)aoMudar()};
+    // Ao voltar de um caminho público para uma rota com fragmento, pode
+    // haver só popstate. Aguarde a restauração da rolagem pelo navegador.
+    let pendente:number|undefined;
+    const aoVoltar=()=>{
+      window.clearTimeout(pendente);
+      if(!location.hash)aoMudar();
+      else pendente=window.setTimeout(aoMudar,0);
+    };
+    const aoTrocarFragmento=()=>{
+      window.clearTimeout(pendente);
+      aoMudar();
+    };
+    window.addEventListener("hashchange", aoTrocarFragmento);
     window.addEventListener("popstate",aoVoltar);
     return () => {
-      window.removeEventListener("hashchange",aoMudar);
+      window.clearTimeout(pendente);
+      window.removeEventListener("hashchange",aoTrocarFragmento);
       window.removeEventListener("popstate",aoVoltar);
     };
   }, []);

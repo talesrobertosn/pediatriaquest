@@ -163,6 +163,42 @@ async function testar(b,width,tema,versao,historico=false){
   },{marca,tema})
   const url=origem+"/#/resumos/caderno"
   if(versao)await c.addInitScript(()=>{window.requestIdleCallback=()=>1})
+  if(historico==="catalogo"){
+   await p.goto(origem+"/#/resumos")
+   const abrir=p.locator("[data-guia=caderno]").first()
+   await abrir.click()
+   const campo=p.locator(".bb-nota-item textarea").nth(1)
+   await campo.waitFor()
+   const url=p.url()
+   const avisos=[]
+   p.on("dialog",async d=>{avisos.push(d.type());await d.dismiss()})
+   await p.evaluate(()=>{
+    const salvar=Storage.prototype.setItem
+    Storage.prototype.setItem=function(k,v){
+     if(k==="ped:leitor:v1:z")throw new DOMException("X","QuotaExceededError")
+     return salvar.call(this,k,v)
+    }
+    window.liberar=()=>Storage.prototype.setItem=salvar
+   })
+   await campo.fill("C1")
+   await p.locator(".bb-caderno__trilha a").click()
+   assert.deepEqual(avisos,["confirm"])
+   assert.equal(p.url(),url)
+   await p.evaluate(()=>window.liberar())
+   await p.locator(".bb-nota-item [role=status] button").click()
+   for(let i=0;i<2;i++){
+    await p.goBack()
+    await abrir.waitFor()
+    assert.equal(new URL(p.url()).pathname,"/resumos/")
+    await p.goForward()
+    await campo.waitFor()
+    assert.equal(p.url(),url)
+    assert.equal(await campo.inputValue(),"C1")
+   }
+   assert.deepEqual(avisos,["confirm"])
+   console.log(width,tema,"catálogo OK")
+   return
+  }
   if(historico){
    await p.goto(origem+"/#/resumos/z?bloco=b10")
    await p.locator(".lr-rolagem").waitFor()
@@ -359,6 +395,7 @@ async function testar(b,width,tema,versao,historico=false){
  try{for(const width of [390,1440])for(const tema of ["claro","escuro"]){
   await testar(b,width,tema)
   await testar(b,width,tema,undefined,true)
+  await testar(b,width,tema,undefined,"catalogo")
   await testar(b,width,tema,pasta)
   if(process.argv[2])await testar(b,width,tema,path.resolve(process.argv[2]))
  }}
