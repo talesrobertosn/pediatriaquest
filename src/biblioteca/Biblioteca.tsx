@@ -95,6 +95,25 @@ function usarSessao(nome:string,padrao:string){
 type Ordem="area"|"titulo"|"questoes"|"curtos"|"recentes";
 const GRUPOS=["Todos","Por ler","Lendo","Lidos","Favoritos","Com grifos"] as const;
 
+function tamanhoVisivel(){
+  const tela=window.visualViewport;
+  return {largura:window.innerWidth,altura:tela?.height??window.innerHeight,escala:tela?.scale??1};
+}
+
+// Não mova uma seleção já visível nem confunda um gesto de zoom com perda de altura.
+function manterNaAltura(alvo:Element){
+  const tela=window.visualViewport;
+  const y=tela?.offsetTop??0;
+  const topo=Math.max(y,document.querySelector(".cabecalho")?.getBoundingClientRect().bottom??0);
+  const barra=document.querySelector(".navegacao-mobile")?.getBoundingClientRect();
+  const fim=Math.min(y+(tela?.height??innerHeight),barra?.height?barra.top:innerHeight);
+  const r=alvo.getBoundingClientRect();
+  if(r.height>fim-topo)return;
+  const margem=Math.min(6,(fim-topo-r.height)/2);
+  const delta=r.bottom>fim?Math.ceil(r.bottom-fim+margem):r.top<topo?Math.floor(r.top-topo-margem):0;
+  if(delta)window.scrollBy({top:delta,behavior:"instant"});
+}
+
 function Salao({livros,retomando}:{livros:Livro[];retomando:boolean}){
   const titulo=useRef<HTMLHeadingElement>(null);
   const campo=useRef<HTMLInputElement>(null);
@@ -167,20 +186,32 @@ function Salao({livros,retomando}:{livros:Livro[];retomando:boolean}){
     const indice=item?itensVisiveis().findIndex(el=>item.contains(el)):alvo.matches(".bb-vazio button")?0:-1;
     if(indice>=0)focoFavorito.current={alvo,indice};
   },[itensVisiveis]);
-  // A ficha pode ter ficado aberta enquanto a janela mudou de largura.
-  // Aguarde o diálogo devolver o foco antes de realinhar o controle de origem.
-  const larguraDaFicha=useRef<number|null>(null);
   useEffect(()=>{
-    if(ficha){
-      larguraDaFicha.current=window.innerWidth;
-      return;
-    }
+    const janela=window.visualViewport??window;
+    let anterior=tamanhoVisivel();
+    const ajustar=()=>{
+      const antes=anterior;
+      anterior=tamanhoVisivel();
+      if(anterior.escala!==antes.escala||anterior.altura>=antes.altura)return;
+      const alvo=document.activeElement;
+      if(alvo?.matches(".bb-barra-filtros :focus-visible,.bb-linha :focus-visible,.bb-vazio :focus-visible")&&
+        sala.current?.contains(alvo))manterNaAltura(alvo);
+    };
+    janela.addEventListener("resize",ajustar);
+    return ()=>janela.removeEventListener("resize",ajustar);
+  },[]);
+  // Aguarde a ficha devolver o foco antes de realinhar o controle de origem.
+  const tamanhoDaFicha=useRef<ReturnType<typeof tamanhoVisivel>|null>(null);
+  useEffect(()=>{
+    const agora=tamanhoVisivel();
+    const antes=tamanhoDaFicha.current;
+    tamanhoDaFicha.current=ficha?agora:null;
+    if(ficha||!antes)return;
     const alvo=document.activeElement;
-    if(larguraDaFicha.current!==null&&larguraDaFicha.current!==window.innerWidth&&
-       alvo?.matches(".bbc-cartao,.bb-linha__acao")&&sala.current?.contains(alvo)){
+    if(!alvo?.matches(".bbc-cartao,.bb-linha__acao")||!sala.current?.contains(alvo))return;
+    if(antes.largura!==agora.largura)
       alvo.scrollIntoView({block:"nearest",inline:"nearest",behavior:"instant"});
-    }
-    larguraDaFicha.current=null;
+    else if(antes.escala===agora.escala&&agora.altura<antes.altura)manterNaAltura(alvo);
   },[ficha]);
   const abrirFicha=(livro:Livro|null)=>{
     if(livro&&grupo==="Favoritos")guardarFoco();
