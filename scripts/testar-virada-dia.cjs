@@ -20,6 +20,7 @@ const props={dados:{historico:[],favoritas:[],notas:{},agenda:{
   z1:{q:meia-dia*2,tentativas:2,proximaRevisao:meia},
   z2:{q:meia-dia*2,tentativas:2,proximaRevisao:meia+dia}
 }},questoes:Array.from({length:80},(_,i)=>({id:"z"+i,numero:i+1,tema:"X",assunto:"Y",prova:{id:"p",nome:"P",ano:2026}})),iniciar(){throw Error("sessão inesperada")}};
+if(window.reduzir) delete props.dados.agenda.z2;
 const raiz=createRoot(document.querySelector("#app"));
 window.painel=(comAgenda=true)=>raiz.render(<Turma><Cronograma {...props}/><Desempenho {...props} aba="revisao" dados={comAgenda?props.dados:{...props.dados,agenda:{}}}/></Turma>);
 window.painel(!window.adiar);
@@ -31,6 +32,9 @@ async function pacote(){
     plugins:[{name:"agenda",setup(b){
       b.onLoad({filter:/cronograma\/apoio\.ts$/},({path})=>({loader:"ts",contents:fs.readFileSync(path,"utf8")
         .replace("export function useResumos(){",'$& return [{id:"x",tema:areaDoCatalogo("X"),titulo:"X",versao:1,minutos:1}];')}));
+      // Na análise, um único carimbo neutro habilita os gráficos sem histórico de respostas.
+      b.onLoad({filter:/revisao\/Analise\.tsx$/},({path})=>({loader:"tsx",contents:fs.readFileSync(path,"utf8")
+        .replace("const [periodo,definir]",'if(localStorage["ped:revisao:retratos"]) eventos=[{id:"z0",em:Date.now()-86400000,intervalo:1}]; const [periodo,definir]')}));
       // Isola a seleção do acervo para trabalhar sem conteúdo nem gabarito.
       b.onLoad({filter:/plano\/roteiro\.ts$/},({path})=>({loader:"ts",contents:fs.readFileSync(path,"utf8")
         .replace(/export const elegivel=.*?;/,'export const elegivel=q=>q.id.startsWith("z");')}));
@@ -100,11 +104,89 @@ async function metasEntreAbas(contexto,p,url,js,cota){
   assert.deepEqual(await ler(),completo);
   console.log(cota?"recuperação após cota":"metas e leituras em duas abas","ok");
 }
+async function testarRetratos(contexto,p,url,js,evento){
+  const chave="ped:revisao:retratos";
+  const medir=async aba=>{
+    await estado(aba);
+    return aba.evaluate(chave=>{
+      const dados=JSON.parse(localStorage[chave]);
+      const grafico=document.querySelector('[aria-label^="Retratos da fila"]')?.closest("figure");
+      const linhas=grafico?.querySelectorAll("tbody tr");
+      return {n:dados.length,distintos:new Set(dados.map(o=>o.dia)).size,
+        anterior:dados.at(-2)?.dia,ultimo:dados.at(-1),linhas:linhas?.length,
+        pontos:grafico?.querySelectorAll('g[data-serie="0"] circle').length,
+        legenda:grafico?.querySelector("figcaption")?.textContent.match(/\d+/g),
+        aviso:!!document.querySelector("#rv-aprendizado [role=alert]")};
+    },chave);
+  };
+  await p.evaluate(({chave,meia,dia,evento})=>{
+    const n=evento==="limite"?180:2;
+    localStorage[chave]=JSON.stringify(Array.from({length:n},(_,i)=>({
+      dia:new Date(meia-(n+1-i)*dia).toISOString().slice(0,10),pendentes:5,vencidas:2
+    })));
+    if(evento.startsWith("cota")){
+      const gravar=Storage.prototype.setItem;
+      window.recuperar=()=>Storage.prototype.setItem=gravar;
+      Storage.prototype.setItem=function(k,v){
+        if(k===chave) throw new DOMException("Cota","QuotaExceededError");
+        gravar.call(this,k,v);
+      };
+    }
+  },{chave,meia,dia,evento});
+  await p.evaluate(js);
+  const antes=await medir(p);
+  const quantidade=evento==="limite"?180:3;
+  const cota=evento.startsWith("cota"),abas=evento==="abas"||evento==="cotaAbas";
+  assert.equal(antes.n,cota?2:quantidade);
+  assert.equal(antes.linhas,antes.n);
+  assert.equal(antes.pontos,antes.n);
+  assert.equal(antes.aviso,cota);
+  if(evento==="cotaGrafico"){
+    await p.clock.runFor(200);
+    await p.evaluate(()=>{window.recuperar();window.dispatchEvent(new Event("focus"))});
+  }else if(abas){
+    const outra=await contexto.newPage();
+    await outra.goto(url);
+    await outra.evaluate(()=>window.reduzir=true);
+    await outra.evaluate(js);
+    const menor=await medir(outra);
+    assert.equal(menor.ultimo.pendentes,2);
+    assert.deepEqual(await medir(p),menor);
+    await p.evaluate(()=>{window.recuperar?.();window.dispatchEvent(new Event("focus"))});
+    await outra.close();
+  }else{
+    await p.locator('[aria-label^="Retratos da fila"]').press("ArrowLeft");
+    assert.deepEqual((await medir(p)).legenda,["30","01","2027","2","5"]);
+    await p.clock.setSystemTime(meia+2*dia+1000);
+    await p.evaluate(()=>window.dispatchEvent(new PageTransitionEvent("pageshow",{persisted:true})));
+  }
+  if(evento==="limite"){
+    assert.deepEqual((await medir(p)).legenda,["30","01","2027","2","5"]);
+    const alvo=p.locator('[aria-label^="Retratos da fila"]');
+    await alvo.evaluate(el=>el.querySelector("svg").dispatchEvent(new MouseEvent("mouseout",{bubbles:true})));
+    assert.equal((await medir(p)).legenda[0],"03");
+    await alvo.press("Home");
+    await alvo.press("End");
+  }
+  const depois=await medir(p);
+  for(const campo of ["n","distintos","pontos","linhas"]) assert.equal(depois[campo],quantidade);
+  assert.equal(depois.aviso,false);
+  assert.equal(depois.anterior,evento==="limite"?"2027-01-31":"2027-01-30");
+  assert.equal(depois.ultimo.pendentes,abas?2:3);
+  assert.equal(depois.ultimo.dia,evento==="limite"?"2027-02-03":"2027-01-31");
+  assert.equal(depois.legenda.at(-1),String(depois.ultimo.pendentes));
+  await p.reload();
+  if(abas) await p.evaluate(()=>window.reduzir=true);
+  await p.evaluate(js);
+  assert.deepEqual(await medir(p),depois);
+  console.log(evento,quantidade,"dias conferidos");
+}
+
 (async()=>{
   const js=await pacote();
   const b=await chromium.launch({executablePath:"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"});
   try{
-    for(const evento of ["dias","semEspaco","marca","abandono","cota","timer","visibilitychange","focus","pageshow","manual"]){
+    for(const evento of ["cotaGrafico","cotaAbas","abas","limite","dias","semEspaco","marca","abandono","cota","timer","visibilitychange","focus","pageshow","manual"]){
       const contexto=await b.newContext({timezoneId:evento==="timer"?"America/Sao_Paulo":"Asia/Tokyo",serviceWorkers:"block"});
       const p=await contexto.newPage();
       const erros=[];
@@ -114,6 +196,12 @@ async function metasEntreAbas(contexto,p,url,js,cota){
       await p.clock.install({time:new Date(meia-60000)});
       await p.clock.pauseAt(new Date(meia-10000));
       await p.goto(url);
+      if(["cotaGrafico","cotaAbas","abas","limite"].includes(evento)){
+        await testarRetratos(contexto,p,url,js,evento);
+        assert.deepEqual(erros,[]);
+        await contexto.close();
+        continue;
+      }
       if(evento==="dias"||evento==="semEspaco"){
         await metasEntreAbas(contexto,p,url,js,evento==="semEspaco");
         assert.deepEqual(erros,[]);

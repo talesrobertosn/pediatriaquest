@@ -7,7 +7,11 @@ const inteira=(d:string)=>d.split("-").reverse().join("/"), curta=(d:string)=>d.
 /** Colunas e linhas por dia. O mesmo valor aparece no desenho, na legenda (toque, cursor ou setas) e na tabela. */
 export function Grafico({datas,series,rotulo,porcentagem=false,teto:pedido,inicial}:{datas:string[];series:Serie[];rotulo:string;porcentagem?:boolean;teto?:number|null;inicial?:number}){
   const [ref,largura]=usarLargura<HTMLDivElement>(560);
-  const [ativo,definir]=useState<number|null>(null);
+  // Quando a janela avança, a mesma posição pode passar a indicar outra data.
+  const [selecao,selecionar]=useState<string|null>(null);
+  const indice=selecao===null?-1:datas.indexOf(selecao);
+  const ativo=indice<0?null:indice;
+  const definir=(i:number)=>selecionar(datas[i]);
   const maior=Math.max(0,...series.flatMap(s=>s.valores.map(v=>v??0)));
   // Um teto muito acima do que foi feito achataria as colunas: aí ele não é desenhado.
   const teto=pedido!=null&&pedido<=3*maior?pedido:null;
@@ -22,7 +26,7 @@ export function Grafico({datas,series,rotulo,porcentagem=false,teto:pedido,inici
     {(series.length>1||teto!=null)&&<div className="rv-grafico__legenda">{series.map((s,i)=><span key={s.nome}><i data-serie={i} data-linha={s.linha||undefined}/>{s.nome}</span>)}
       {teto!=null&&<span><i data-serie="teto"/>Teto de agora: {teto}</span>}</div>}
     <div ref={ref} className="rv-grafico__area" tabIndex={0} role="group" aria-label={rotulo+". Use as setas para percorrer os dias; a tabela vem logo abaixo."} onKeyDown={e=>setas(e,mostrado,datas.length,definir)}>
-      <svg width={largura} height={H} viewBox={`0 0 ${largura} ${H}`} aria-hidden="true" onMouseLeave={()=>definir(null)}>
+      <svg width={largura} height={H} viewBox={`0 0 ${largura} ${H}`} aria-hidden="true" onMouseLeave={()=>selecionar(null)}>
         <rect className="rv-grafico__faixa" x={E+mostrado*fatia} y={T} width={fatia} height={H-T-B}/>
         {[0,.5,1].map(f=><g key={f}><line className="rv-grafico__grade" x1={E} x2={largura-D} y1={y(f*alto)} y2={y(f*alto)}/>
           <text x={E-7} y={y(f*alto)+4} textAnchor="end">{(f*alto).toLocaleString("pt-BR")}{porcentagem?"%":""}</text></g>)}
