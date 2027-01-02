@@ -7,8 +7,37 @@ export function entregaMaisRecente(atual:Estado,salvo:Estado|null){
   return Object.keys(salvo.itens).some(id=>salvo.itens[id]?.enviada&&!atual.itens[id]?.enviada);
 }
 
+// O navegador serializa transações de escrita na mesma coleção entre abas.
+// Basta ler uma chave vazia dentro da transação. Nenhum dado de estudo vai
+// para o IndexedDB. A conferência e a gravação locais devem ser síncronas.
+function enfileirarLocalmente(executar:()=>void){
+  return new Promise<void>((resolve,reject)=>{
+    let iniciada=false;
+    function iniciar(){
+      if(iniciada)return;
+      iniciada=true;
+      try{executar();resolve()}catch(erro){reject(erro)}
+    }
+    // Se o navegador também negar IndexedDB, mantenha o acesso local anterior.
+    try{
+      const abrir=indexedDB.open("ped-fila-entregas",1);
+      abrir.onupgradeneeded=()=>abrir.result.createObjectStore("fila");
+      abrir.onerror=iniciar;
+      abrir.onsuccess=()=>{
+        const banco=abrir.result;
+        try{
+          const transacao=banco.transaction("fila","readwrite");
+          transacao.onabort=iniciar;
+          transacao.objectStore("fila").get(0).onsuccess=iniciar;
+        }catch{iniciar()}
+        finally{banco.close()}
+      };
+    }catch{iniciar()}
+  });
+}
+
 export function entregarUmaVez(chave:string,executar:()=>void){
-  if(!navigator.locks){executar();return}
+  if(!navigator.locks)return enfileirarLocalmente(executar);
   return navigator.locks.request("ped:entrega:"+chave,executar);
 }
 
