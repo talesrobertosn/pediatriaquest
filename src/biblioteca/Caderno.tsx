@@ -1,3 +1,4 @@
+import {tamanhoVisivel,manterNaAltura} from "./alturaVisivel";
 import {linkPublico,rotaDoLink} from "../rota";
 import {Retrato} from "../componentes/Retrato";
 import {usarFocoModal} from "../componentes/usarFocoModal";
@@ -114,6 +115,19 @@ export function Caderno({livros}:{livros:Livro[]}){
   const chaveNota=(i:Item)=>JSON.stringify([idDeLeitura(i.livro),i.marca.id]);
   const campos=useRef(new Map<string,HTMLTextAreaElement>());
   const buscaRef=useRef<HTMLInputElement>(null);
+  useEffect(()=>{
+    const janela=window.visualViewport??window;
+    let anterior=tamanhoVisivel();
+    const ajustar=()=>{
+      const antes=anterior;
+      anterior=tamanhoVisivel();
+      if(anterior.escala!==antes.escala||anterior.altura>=antes.altura)return;
+      const alvo=document.activeElement;
+      if(alvo?.closest(".bb-caderno")&&!alvo.closest("[role=dialog]"))manterNaAltura(alvo);
+    };
+    janela.addEventListener("resize",ajustar);
+    return ()=>janela.removeEventListener("resize",ajustar);
+  },[]);
   const desfazerRef=useRef<HTMLButtonElement>(null);
   const foco=useRef<string|null>(null);
   useLayoutEffect(()=>{
@@ -261,7 +275,13 @@ export function Caderno({livros}:{livros:Livro[]}){
   const revisao=chaveEmRevisao===null?-1:itens.findIndex(i=>chaveNota(i)===chaveEmRevisao);
   const atual=itens[revisao];
   const revisar=(indice:number)=>selecionar(itens[indice]?chaveNota(itens[indice]):null);
-  const modal=usarFocoModal(!!atual);
+  const emRevisao=!!atual;
+  const modal=usarFocoModal(emRevisao);
+  useLayoutEffect(()=>{
+    // O aviso desloca os controles. Ao fechar a revisão, o modal devolve o foco sem rolar.
+    const alvo=document.activeElement;
+    if(!emRevisao&&alvo?.closest(".bb-caderno"))manterNaAltura(alvo);
+  },[falha,emRevisao]);
   // Uma troca de destaque começa no topo. Reordenar a mesma marca preserva a leitura.
   useLayoutEffect(()=>{
     const caixa=modal.current;
