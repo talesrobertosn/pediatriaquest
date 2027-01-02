@@ -573,23 +573,31 @@ function Ficha({livro,leitura,questoes,grifos,favorito,aoFavoritar,aoFechar,falh
     let anterior=tamanhoVisivel();
     // Com zoom prévio, o foco inicial do modal pode cair fora da área ampliada.
     const painel=caixa.current;
+    const alinhar=()=>{
+      const alvo=document.activeElement;
+      if(alvo&&alvo!==painel&&painel?.contains(alvo))
+        alvo.scrollIntoView({block:"nearest",inline:"nearest",behavior:"instant"});
+    };
     if(painel&&anterior.escala>1){
-      void Promise.allSettled(painel.getAnimations?.().map(a=>a.finished)??[]).then(()=>{
-        const alvo=document.activeElement;
-        if(alvo&&alvo!==painel&&painel.contains(alvo))
-          alvo.scrollIntoView({block:"nearest",inline:"nearest",behavior:"instant"});
-      });
+      void Promise.allSettled(painel.getAnimations?.().map(a=>a.finished)??[]).then(alinhar);
     }
     const ajustar=()=>{
       const antes=anterior;
       anterior=tamanhoVisivel();
       if(anterior.altura>=antes.altura||anterior.escala!==antes.escala)return;
-      const alvo=document.activeElement;
-      if(alvo&&caixa.current?.contains(alvo)&&alvo!==caixa.current)
-        alvo.scrollIntoView({block:"nearest",inline:"nearest",behavior:"instant"});
+      alinhar();
     };
+    // Após mudar a escala, Tab pode deixar o foco fora da janela ampliada.
+    const navegar=(e:globalThis.KeyboardEvent)=>{
+      if(e.key==="Tab"&&(window.visualViewport?.scale??1)>1)
+        requestAnimationFrame(alinhar);
+    };
+    painel?.addEventListener("keydown",navegar);
     janela.addEventListener("resize",ajustar);
-    return ()=>janela.removeEventListener("resize",ajustar);
+    return ()=>{
+      painel?.removeEventListener("keydown",navegar);
+      janela.removeEventListener("resize",ajustar);
+    };
   },[caixa]);
   useEffect(()=>{
     const rolagem=document.documentElement.style.overflow;
