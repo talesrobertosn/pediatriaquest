@@ -41,6 +41,52 @@ async function percorrer(p,seletor){
   }
 }
 
+async function reduzirAltura(p,width){
+  const cdp=await p.context().newCDPSession(p);
+  const escala=pageScaleFactor=>cdp.send("Emulation.setPageScaleFactor",{pageScaleFactor});
+  const ajustar=async height=>{
+    await p.setViewportSize({width,height});
+    await p.waitForTimeout(200);
+  };
+  const estante=p.locator(".bb-modo button").first();
+  const ficha=p.locator("button.bb-linha__acao").last();
+  try{
+    for(const zoom of [1,2])for(const [alvo,y] of [[estante,99],[estante,359],[ficha,359]]){
+      await escala(1);
+      await ajustar(844);
+      await alvo.focus();
+      await p.keyboard.press("Shift+Tab");
+      await p.keyboard.press("Tab");
+      await alvo.evaluate((e,y)=>scrollBy({top:e.getBoundingClientRect().top-y,behavior:"instant"}),y);
+      await escala(zoom);
+      await p.waitForTimeout(180);
+      const antes=await p.evaluate(()=>scrollY);
+      if(alvo===ficha){
+        await p.keyboard.press("Enter");
+        await p.locator(".bb-inspecao").waitFor();
+      }
+      await ajustar(420);
+      if(alvo===ficha){
+        await p.keyboard.press("Escape");
+        await p.locator(".bb-inspecao").waitFor({state:"hidden"});
+        await p.waitForTimeout(180);
+      }
+      assert(await alvo.evaluate((e,z)=>{
+        const v=visualViewport,r=e.getBoundingClientRect();
+        const limite=Math.min(v.offsetTop+v.height,document.querySelector(".navegacao-mobile").getBoundingClientRect().top);
+        return v.scale===z&&document.activeElement===e&&r.top>=v.offsetTop&&r.bottom<=limite;
+      },zoom),"Controle fora da altura útil com zoom "+zoom);
+      if(y===99)assert.equal(await p.evaluate(()=>scrollY),antes);
+      const fim=await p.evaluate(()=>scrollY);
+      await ajustar(844);
+      assert.equal(await p.evaluate(()=>scrollY),fim);
+    }
+  }finally{
+    await escala(1);
+    await cdp.detach();
+  }
+}
+
 async function mudarLargura(p,width){
   const ajustar=async largura=>{
     await p.setViewportSize({width:largura,height:844});
@@ -92,6 +138,7 @@ async function mudarLargura(p,width){
     await lista.tap();
     const estante=p.locator(".bb-modo button").first();
     await estante.waitFor();
+    await reduzirAltura(p,width);
     await ajustar(860);
     const ficha=p.locator("button.bb-linha__acao").last();
     for(const toque of [false,true]){
