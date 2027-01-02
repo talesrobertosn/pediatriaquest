@@ -161,4 +161,54 @@ for(const etapa of ["controle","sessao","historico","isolada","semFila","dupla",
  assert.deepEqual(await terceira.evaluate(()=>[api.estado.fim,ler().length]),[true,1])
  await c.close()
 }
+// Sem Web Locks, segure apenas o retorno da abertura, sem alterar o banco.
+// A operação antiga deve expirar e ignorar até um retorno tardio de sucesso.
+for(const caso of ["espera","recusa","observadora"]){
+ const c=await b.newContext({serviceWorkers:"block"})
+ await c.route("**/*",r=>r.fulfill({contentType:"text/html",body:"<body></body>"}))
+ const abrir=async()=>{
+   const a=await c.newPage()
+   await a.goto("http://localhost:5199/")
+   await a.addScriptTag({content:js})
+   await a.waitForFunction(()=>!!window.tick||window.api?.estado.fim)
+   return a
+ }
+ const p=await abrir()
+ await p.evaluate(caso=>{
+   window.preparar()
+   Object.defineProperty(navigator,"locks",{value:undefined})
+   if(caso==="recusa"){
+     IDBDatabase.prototype.transaction=()=>{throw new DOMException("Z","QuotaExceededError")}
+   }else{
+     const original=indexedDB.open.bind(indexedDB)
+     indexedDB.open=(...args)=>{
+       const pedido={}
+       window.liberar=()=>{
+         indexedDB.open=original
+         const real=original(...args)
+         for(const evento of ["onupgradeneeded","onsuccess","onerror"]){
+           real[evento]=e=>{pedido.result=real.result;pedido[evento]?.(e)}
+         }
+       }
+       return pedido
+     }
+   }
+ },caso)
+ const origem=caso==="observadora"?await abrir():p
+ await origem.evaluate(()=>{window.t(60);window.tick()})
+ if(caso==="espera"){
+   const repetir=p.locator('[role=alert] button')
+   await repetir.waitFor({timeout:8000})
+   await p.evaluate(()=>window.liberar())
+   await p.waitForTimeout(200)
+   assert.deepEqual(await p.evaluate(()=>[api.estado.fim,ler().length]),[false,1])
+   await repetir.click()
+ }
+ await p.waitForFunction(()=>api.estado.fim,null,{timeout:3000})
+ assert.equal(await p.getByRole("alert").count(),0)
+ const nova=await abrir()
+ assert.deepEqual(await nova.evaluate(()=>[api.estado.fim,api.estado.decorrido,ler().map(t=>t.segundos)]),[true,60000,[7,60]])
+ console.log(caso,"aprovado")
+ await c.close()
+}
 }finally{await b.close()}})().catch(e=>{console.error(e.message.slice(0,220));process.exitCode=1})

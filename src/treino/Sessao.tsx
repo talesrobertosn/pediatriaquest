@@ -283,9 +283,11 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     function receber(e:StorageEvent){
       if(esperandoHistorico.current&&e.key===chaveDoHistorico){conferirOutraAba();return}
       if(e.key!==armazenamento)return;
-      // Não adotar um fim provisório antes da confirmação do histórico.
-      if(simulado&&e.newValue&&ler<Estado|null>(armazenamento,null)?.fim){
-        void entregarUmaVez(armazenamento,()=>{if(montada.current)conferirOutraAba()})?.catch(()=>falhou(true));
+      // A leitura não depende da abertura do IndexedDB. Sem Web Locks,
+      // conferirOutraAba verifica o recibo diretamente no histórico local.
+      if(simulado&&navigator.locks&&e.newValue&&ler<Estado|null>(armazenamento,null)?.fim){
+        const atualizar=()=>{if(montada.current)conferirOutraAba()};
+        void entregarUmaVez(armazenamento,atualizar).catch(atualizar);
       }else conferirOutraAba();
     }
     window.addEventListener("storage",receber);
@@ -297,7 +299,12 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
       await entregarUmaVez(armazenamento,()=>{
         if(montada.current&&estado===atual.current&&!conferirOutraAba())acao();
       });
-    }catch{falhou(true)}finally{emEntrega.current--}
+    }catch{
+      if(montada.current&&estado===atual.current&&!conferirOutraAba()){
+        if(simulado&&!fim&&!pausada)definirFalhaEntrega(true);
+        else falhou(true);
+      }
+    }finally{emEntrega.current--}
   }
   function trocar(parcial:Item) {
     gravar({...estado,itens:{...itens,[q.id]:{...item,...parcial}}});
