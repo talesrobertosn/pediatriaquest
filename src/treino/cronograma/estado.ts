@@ -2,8 +2,10 @@
 // abertas pelo próprio cronograma. Uma estrutura só, com versão, em ped:cronograma:v2. O plano base (data, tempo,
 // folgas e limites) continua em ped:ritmo:v1, no formato de sempre, porque o resto do site lê essa chave.
 // exportarCronograma e importarCronograma juntam os dois num objeto único, pronto para a sincronização da conta.
+import {gravarCopia,ReversaoIncompleta} from "../gravarCopia";
+import {gavetaDoModelo} from "../modelo/gaveta";
 import {gravar,ler} from "../historico";
-import {chaveRitmo,dataValida} from "../ritmo";
+import {chaveRitmo,dataValida,type Plano} from "../ritmo";
 import {validarRitmo,type RitmoSalvo} from "../backupRitmo";
 
 export const chaveEstado="ped:cronograma:v2";
@@ -123,9 +125,21 @@ export function podar(e:Estado,hoje:string):Estado{
   return {...e,marcas:novos(e.marcas),reservas:novos(e.reservas),sessoes:e.sessoes.slice(0,40),
     opcoes:{...e.opcoes,semanasDificeis:e.opcoes.semanasDificeis.filter(d=>d>=corte)}};
 }
-export function gravarEstado(e:Estado,hoje:string,agora=Date.now()){
+export function gravarEstado(e:Estado,hoje:string,agora=Date.now(),plano?:Plano){
   const novo=podar({...e,atualizadoEm:Math.max(agora,e.atualizadoEm+1)},hoje);
-  return gravar(chaveEstado,novo)?novo:null;
+  if(!plano) return gravar(chaveEstado,novo)?novo:null;
+  // O modelo só escreve na memória. No perfil local, desfazer o ritmo se a segunda gravação falhar.
+  const lote=new Map<string,unknown>([[chaveRitmo,plano],[chaveEstado,novo]]);
+  const modelo=gavetaDoModelo(chaveRitmo);
+  if(modelo){
+    for(const [k,v] of lote) modelo.set(k,v);
+    return novo;
+  }
+  try{return gravarCopia(lote)?novo:null}
+  catch(e){
+    if(e instanceof ReversaoIncompleta) return null;
+    throw e;
+  }
 }
 
 /**

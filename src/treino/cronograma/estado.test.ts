@@ -1,6 +1,8 @@
 import {beforeEach,expect,test,vi} from "vitest";
 import {chaveAntiga,chaveEstado,exportarCronograma,gravarEstado,importarCronograma,lerEstado,migrarV1,normalizarEstado,normalizarOpcoes} from "./estado";
-import {chaveRitmo} from "../ritmo";
+import {chaveRitmo,normalizar} from "../ritmo";
+import * as conta from "../situacaoConta";
+import {abrirGaveta,fecharGaveta} from "../modelo/gaveta";
 
 let guardado=new Map<string,string>();
 beforeEach(()=>{
@@ -87,4 +89,30 @@ test("importação recusa formato desconhecido e plano inválido sem tocar no qu
   guardado.set(chaveRitmo,JSON.stringify({minutos:60}));
   expect(importarCronograma({formato:"ped-cronograma",v:2,atualizadoEm:99,plano:null},H)).toBe("ok");
   expect(guardado.has(chaveRitmo)).toBe(false);
+});
+
+test("falha no primeiro plano desfaz a criação do ritmo e permite nova tentativa",()=>{
+  const plano=normalizar({minutos:15,folgas:[1]});
+  const estado=normalizarEstado({});
+  vi.spyOn(localStorage,"setItem").mockImplementationOnce((k,v)=>{guardado.set(k,v)})
+    .mockImplementationOnce(()=>{throw new DOMException("X","QuotaExceededError")});
+  expect(gravarEstado(estado,H,1,plano)).toBeNull();
+  expect(guardado.size).toBe(0);
+  expect(gravarEstado(estado,H,2,plano)).toMatchObject({atualizadoEm:2});
+  expect(guardado.has(chaveEstado)).toBe(true);
+  expect(JSON.parse(guardado.get(chaveRitmo)!)).toEqual(plano);
+});
+
+test("na demonstração as duas partes do ajuste ficam somente em memória",()=>{
+  const valores=new Map<string,unknown>();
+  vi.stubGlobal("location",{hash:"#/cronograma"});
+  const visitante=vi.spyOn(conta,"exigeConta").mockReturnValue(true);
+  abrirGaveta("cronograma",valores);
+  try{
+    const plano=normalizar({minutos:15,folgas:[1]});
+    const salvo=gravarEstado(normalizarEstado({}),H,1,plano);
+    expect(valores.get(chaveRitmo)).toEqual(plano);
+    expect(valores.get(chaveEstado)).toEqual(salvo);
+    expect(guardado.size).toBe(0);
+  }finally{fecharGaveta(valores);visitante.mockRestore();vi.unstubAllGlobals()}
 });

@@ -29,8 +29,8 @@ const ritmos=[{min:30,nome:"Leve",texto:"Para encaixar entre plantões e manter 
  * cronograma se formando ao lado. O plano base grava no formato de sempre (ped:ritmo:v1); os ajustes finos vão para
  * as opções do cronograma. A data é sempre a pessoa quem informa.
  */
-export function Formulario({questoes,dados,atual,opcoes:opcoesAtuais,ajustes,agora,aoSalvar,aoCancelar,erro}:{
-  questoes:Questao[];dados:Dados;atual:Plano;opcoes:Opcoes;ajustes:Ajustes;agora:number;aoSalvar:(p:Plano,o:Opcoes)=>void;aoCancelar?:()=>void;erro:boolean
+export function Formulario({questoes,dados,atual,opcoes:opcoesAtuais,ajustes,agora,aoSalvar,aoCancelar,aoRecarregar,erro}:{
+  questoes:Questao[];dados:Dados;atual:Plano;opcoes:Opcoes;ajustes:Ajustes;agora:number;aoSalvar:(p:Plano,o:Opcoes)=>void;aoCancelar?:()=>void;aoRecarregar?:()=>void;erro:boolean
 }){
   const {escuro}=useTurma();
   const hoje=chaveDoDia(agora),amanha=somarDias(hoje,1),limite=somarDias(hoje,730);
@@ -44,7 +44,9 @@ export function Formulario({questoes,dados,atual,opcoes:opcoesAtuais,ajustes,ago
   const [opcoes,definirOpcoes]=useState(opcoesAtuais);
   const dataValida=/^\d{4}-\d{2}-\d{2}$/.test(data) && data>hoje && data<=limite;
   const pronto=semData || dataValida;
-  const rascunho=useMemo(()=>normalizar({dataProva:semData?"":dataValida?data:"",minutos,folgas,novas,teto,retaFinal}),[semData,dataValida,data,minutos,folgas,novas,teto,retaFinal]);
+  const rascunho=useMemo(()=>normalizar({dataProva:semData?"":dataValida?data:"",minutos,folgas,novas,teto,retaFinal,
+    ...(teto===atual.teto?{retomadaEm:atual.retomadaEm,modo:atual.modo}:{})}),
+    [semData,dataValida,data,minutos,folgas,novas,teto,retaFinal,atual]);
   const temas=useMemo(()=>[...new Set(questoes.filter(elegivel).map(q=>q.tema))].sort((a,b)=>a.localeCompare(b,"pt-BR")),[questoes]);
   const minutosQuestao=ajustes.minutosQuestao??1.5;
   const cabem=(min:number)=>Math.max(1,Math.floor(min/minutosQuestao));
@@ -143,9 +145,13 @@ export function Formulario({questoes,dados,atual,opcoes:opcoesAtuais,ajustes,ago
           <Personalizar opcoes={opcoes} folgas={folgas} temas={temas} hoje={hoje} dataProva={rascunho.dataProva} aoMudar={parte=>definirOpcoes(o=>({...o,...parte}))}/>
         </section>
 
+        {aoRecarregar&&<div role="alert" className="cg-nota cg-nota--erro">
+          <p>O plano mudou em outra aba. Carregue a versão salva antes de editar de novo.</p>
+          <button type="button" className="cg-btn" onClick={aoRecarregar}>Descartar rascunho e atualizar</button>
+        </div>}
         {erro && <p className="cg-nota cg-nota--erro" role="alert">Não foi possível salvar o plano neste navegador.</p>}
         <div className="cg-form__navegacao">
-          <button type="button" className="cg-btn cg-btn--forte cg-btn--grande" disabled={!pronto} onClick={salvar}>{aoCancelar?"Salvar ajustes":"Criar meu cronograma"}</button>
+          <button type="button" className="cg-btn cg-btn--forte cg-btn--grande" disabled={!pronto||!!aoRecarregar} onClick={salvar}>{aoCancelar?"Salvar ajustes":"Criar meu cronograma"}</button>
           {aoCancelar && <button type="button" className="cg-btn cg-btn--fantasma" onClick={aoCancelar}>Cancelar</button>}
           {!pronto && <span className="cg-nota">Informe a data da prova (ou marque que ainda não sabe) para criar o cronograma.</span>}
         </div>
@@ -166,7 +172,7 @@ export function Formulario({questoes,dados,atual,opcoes:opcoesAtuais,ajustes,ago
           </dl>
           {sim.ate!==null && sim.pendentes>0 && <p className="cg-ao-vivo__total">{sim.fora>0?<>Cabem <span>{sim.cobre}%</span> das questões novas que faltam.</>:<>O plano cobre <span>todas</span> as questões novas que faltam.</>}</p>}
           <p className="cg-nota">Atrasou, o plano redistribui pelos dias que faltam. Adiantou, os próximos dias ficam mais leves.</p>
-          <button type="button" className="cg-btn cg-btn--forte" onClick={salvar}>{aoCancelar?"Salvar ajustes":"Criar meu cronograma"}</button>
+          <button type="button" className="cg-btn cg-btn--forte" disabled={!!aoRecarregar} onClick={salvar}>{aoCancelar?"Salvar ajustes":"Criar meu cronograma"}</button>
         </>:<p className="cg-nota">Informe a data da prova e o cronograma aparece aqui, se formando enquanto você responde.</p>}
       </aside>
     </div>

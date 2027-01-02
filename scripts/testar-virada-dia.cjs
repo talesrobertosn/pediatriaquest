@@ -20,6 +20,7 @@ const props={dados:{historico:[],favoritas:[],notas:{},agenda:{
   z1:{q:meia-dia*2,tentativas:2,proximaRevisao:meia},
   z2:{q:meia-dia*2,tentativas:2,proximaRevisao:meia+dia}
 }},questoes:Array.from({length:80},(_,i)=>({id:"z"+i,numero:i+1,tema:"X",assunto:"Y",prova:{id:"p",nome:"P",ano:2026}})),iniciar(){throw Error("sessão inesperada")}};
+if(window.agendaSintetica) props.dados.agenda=window.agendaSintetica;
 if(window.reduzir) delete props.dados.agenda.z2;
 const raiz=createRoot(document.querySelector("#app"));
 window.painel=(comAgenda=true)=>raiz.render(<Turma><Cronograma {...props}/><Desempenho {...props} aba="revisao" dados={comAgenda?props.dados:{...props.dados,agenda:{}}}/></Turma>);
@@ -324,7 +325,8 @@ async function testarCalendario(p,js){
   console.log("calendário semanal e mensal, histórico e limite inferior conferidos");
 }
 
-(async()=>{
+module.exports={pacote,estado,meia,dia};
+if(require.main===module) (async()=>{
   const js=await pacote();
   const b=await chromium.launch({executablePath:"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"});
   try{
