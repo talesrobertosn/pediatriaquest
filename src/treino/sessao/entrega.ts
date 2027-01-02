@@ -12,10 +12,17 @@ export function entregaMaisRecente(atual:Estado,salvo:Estado|null){
 // para o IndexedDB. A conferência e a gravação locais devem ser síncronas.
 function enfileirarLocalmente(executar:()=>void){
   return new Promise<void>((resolve,reject)=>{
-    let iniciada=false;
+    // Uma abertura pode ficar atrás de outra operação bloqueada sem disparar
+    // erro. Expirar a espera não autoriza executar fora da fila.
+    let encerrada=false;
+    const espera=window.setTimeout(()=>{
+      encerrada=true;
+      reject(new Error("Tempo de espera pela fila de entrega esgotado"));
+    },5000);
     function iniciar(){
-      if(iniciada)return;
-      iniciada=true;
+      if(encerrada)return;
+      encerrada=true;
+      window.clearTimeout(espera);
       try{executar();resolve()}catch(erro){reject(erro)}
     }
     // Se o navegador também negar IndexedDB, mantenha o acesso local anterior.
@@ -25,6 +32,7 @@ function enfileirarLocalmente(executar:()=>void){
       abrir.onerror=iniciar;
       abrir.onsuccess=()=>{
         const banco=abrir.result;
+        if(encerrada){banco.close();return}
         try{
           const transacao=banco.transaction("fila","readwrite");
           transacao.onabort=iniciar;
