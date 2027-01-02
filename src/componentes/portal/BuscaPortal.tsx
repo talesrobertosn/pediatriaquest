@@ -5,7 +5,7 @@ import {usarConteudo} from "./usarConteudo";
 import {usarAcesso} from "../../treino/niveis";
 import {rotaDoEndereco} from "../../rota";
 import {lerRecentes} from "./recentes";
-import { useDeferredValue, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useDeferredValue, useEffect, useLayoutEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { ArrowRight, Search, X } from "lucide-react";
 import { ferramentas } from "../../../nucleo/catalogo";
 import type { Ligacoes } from "../../biblioteca/dados";
@@ -173,7 +173,7 @@ export function BuscaPortal({ paginas, aoIr, focar, aoDigitar }: { paginas: Pagi
   }, [termos, qAdiada, prontas, porTitulo, recentes, ligacoes, assuntos, baralhos, livros, indices, resumoLivre, questoes, cartoes]);
 
   useEffect(() => { definirAtivo(0); }, [qAdiada]);
-  useEffect(() => { lista.current?.querySelector<HTMLElement>('[aria-selected="true"]')?.scrollIntoView({ block: "nearest" }); }, [ativo]);
+
 
   const ir = (r: Resultado) => { aoIr?.(); location.hash = href(r.destino); };
   const teclas = (e: KeyboardEvent<HTMLInputElement>) => {
@@ -186,6 +186,30 @@ export function BuscaPortal({ paginas, aoIr, focar, aoDigitar }: { paginas: Pagi
   const buscando = !!q.trim();
   const vazio = buscando && !resultados.length && estado !== "carregando";
   const mostrar = (focado || buscando) && (resultados.length > 0 || buscando);
+  useLayoutEffect(() => {
+    const painel = lista.current;
+    if (!mostrar || !painel) return;
+    const corpo = painel.closest(".pt--janela")?.querySelector<HTMLElement>(".pt-corpo");
+    if (!corpo) {
+      painel.querySelector<HTMLElement>('[aria-selected="true"]')?.scrollIntoView({ block: "nearest" });
+      return;
+    }
+    const alinhar = () => {
+      // O rodapé do Menu não rola com a lista e não pode cobrir o último resultado.
+      const espaco = corpo.getBoundingClientRect().bottom - painel.getBoundingClientRect().top;
+      painel.style.setProperty("--pt-espaco", Math.max(0, espaco) + "px");
+      const item = painel.querySelector<HTMLElement>('[aria-selected="true"]');
+      if (!item) return;
+      const caixa = painel.getBoundingClientRect(), r = item.getBoundingClientRect();
+      if (r.top < caixa.top || r.height >= caixa.height - 4) painel.scrollTop += r.top - caixa.top - 2;
+      else if (r.bottom > caixa.bottom) painel.scrollTop += r.bottom - caixa.bottom + 2;
+    };
+    alinhar();
+    const observador = new ResizeObserver(alinhar);
+    observador.observe(corpo);
+    return () => observador.disconnect();
+  }, [mostrar, ativo, resultados]);
+
   const grupos = [...new Set(resultados.map((r) => r.grupo))];
 
   return (
