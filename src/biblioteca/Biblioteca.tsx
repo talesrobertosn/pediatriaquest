@@ -144,6 +144,32 @@ function Salao({livros,retomando}:{livros:Livro[];retomando:boolean}){
   const contagem=Object.fromEntries(GRUPOS.map(g=>[g,semGrupo.filter(x=>passa(g,x.l,x.grifos)).length]));
   const ativos=!!(busca.trim()||area||grupo!=="Todos");
   const limpar=()=>{buscar("");escolher("");filtrar("Todos")};
+  // Ao remover um favorito em outra aba, o navegador perde o foco se o
+  // cartão desaparece. Guardar a posição antes de o React atualizar a lista.
+  const sala=useRef<HTMLDivElement>(null);
+  const focoFavorito=useRef<{alvo:Element;indice:number}|null>(null);
+  const itensVisiveis=useCallback(()=>Array.from(sala.current?.querySelectorAll<HTMLElement>(".bbc-cartao,.bb-linha__titulo a")??[]),[]);
+  useEffect(()=>{
+    if(grupo!=="Favoritos")return;
+    const guardar=(e:StorageEvent)=>{
+      if((e.key!==null&&e.key!=="ped:livros:favoritos")||e.storageArea!==localStorage)return;
+      const alvo=document.activeElement;
+      const item=alvo?.closest(".bbc-cartao,.bb-linha");
+      if(!alvo||!item||!sala.current?.contains(item))return;
+      const indice=itensVisiveis().findIndex(el=>item.contains(el));
+      if(indice>=0)focoFavorito.current={alvo,indice};
+    };
+    window.addEventListener("storage",guardar,true);
+    return ()=>window.removeEventListener("storage",guardar,true);
+  },[grupo,itensVisiveis]);
+  useEffect(()=>{
+    const foco=focoFavorito.current;
+    focoFavorito.current=null;
+    if(!foco||grupo!=="Favoritos"||foco.alvo.isConnected||document.activeElement!==document.body)return;
+    const itens=itensVisiveis();
+    const destino=itens[Math.min(foco.indice,itens.length-1)]??sala.current?.querySelector<HTMLButtonElement>(".bb-vazio button");
+    destino?.focus();
+  },[est.favoritos,grupo,itensVisiveis]);
 
   // Os resumos dos temas das últimas questões erradas (as 40 mais recentes).
   const erros=useMemo(()=>{
@@ -165,7 +191,7 @@ function Salao({livros,retomando}:{livros:Livro[];retomando:boolean}){
   const escolherArea=(a:string)=>{escolher(a);if(a)window.setTimeout(irResultados,60)};
   const soBusca=busca.trim()&&!filtrados.length?indexados.filter(x=>palavras.every(p=>x.indice.includes(p))).length:0;
 
-  return <div className={"bb bb--"+vista}>
+  return <div ref={sala} className={"bb bb--"+vista}>
     <header className="bb-salao">
       <div className="bb-palco"><Arte/><Brisa tipo="po"/><span className="bb-palco__veu" aria-hidden="true"/><Retrato cena="leitura" className="bb-palco__gigi" src={gigiLendo} alt="" width={420} height={420} decoding="async" draggable={false} {...{fetchpriority:"high"}}/></div>
       <div className="bb-entrada">
@@ -212,7 +238,7 @@ function Salao({livros,retomando}:{livros:Livro[];retomando:boolean}){
           {ligacoes&&<option value="questoes">Mais questões do tema</option>}
           <option value="curtos">Leitura mais curta</option><option value="recentes">Abertos por último</option>
         </select></label>
-      <p className="bb-achados" role="status"><b>{filtrados.length}</b> de {livros.length} {ativos&&<button type="button" onClick={limpar}>Limpar filtros</button>}</p>
+      <p className="bb-achados" role="status"><b>{filtrados.length}</b> de {livros.length} {ativos&&<button type="button" onClick={()=>{limpar();campo.current?.focus()}}>Limpar filtros</button>}</p>
     </div>}
 
     {!filtrados.length&&(!busca.trim()||textos)&&<div className="bb-vazio" role="status">
@@ -220,11 +246,11 @@ function Salao({livros,retomando}:{livros:Livro[];retomando:boolean}){
       {soBusca>0?<>
         <strong>Os filtros escondem {soBusca} {soBusca===1?"resumo":"resumos"} para “{busca.trim()}”.</strong>
         <p>A busca acha, mas a área ou o progresso escolhidos tiram {soBusca===1?"ele":"eles"} da tela.</p>
-        <button type="button" className="bb-botao-ler" onClick={()=>{escolher("");filtrar("Todos")}}>Manter só a busca</button>
+        <button type="button" className="bb-botao-ler" onClick={()=>{escolher("");filtrar("Todos");campo.current?.focus()}}>Manter só a busca</button>
       </>:<>
         <strong>{busca.trim()?`Nada para “${busca.trim()}”.`:grupo==="Favoritos"?"Nenhum favorito ainda.":grupo==="Com grifos"?"Nenhum resumo grifado ainda.":"Nenhum resumo com esses filtros."}</strong>
         <p>{busca.trim()?"Tente o nome da doença, do sinal ou da área.":grupo==="Favoritos"?"Abra a ficha de um resumo, ou o fim da leitura, e toque na estrela.":grupo==="Com grifos"?"No leitor, selecione um trecho e escolha uma cor.":"Tente outra área ou outro progresso."}</p>
-        <button type="button" className="bb-botao-ler" onClick={limpar}>Limpar filtros</button>
+        <button type="button" className="bb-botao-ler" onClick={()=>{limpar();campo.current?.focus()}}>Limpar filtros</button>
       </>}
     </div>}
 
