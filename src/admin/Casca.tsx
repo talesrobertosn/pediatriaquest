@@ -32,6 +32,26 @@ function Moldura({rota,dados,versao,situacao,atualizar}:{rota:string[];dados:Ind
   const {parte,detalhe}=lerRota(rota);
   const area=areas.find(a=>a.id===parte.area)!,irmas=partesDe(area.id);
   const [buscando,buscar]=useState(false);
+  const desktop=useRef<HTMLButtonElement>(null),movel=useRef<HTMLButtonElement>(null);
+  const origem=useRef<{botao:HTMLButtonElement;url:string}|null>(null);
+  const abrirBusca=useCallback((alvo:EventTarget|null)=>{
+    const botao=[desktop.current,movel.current].find(el=>el===alvo);
+    origem.current=botao?{botao,url:location.href}:null;
+    buscar(true);
+  },[]);
+  useEffect(()=>{
+    if(buscando)return;
+    const anterior=origem.current;
+    origem.current=null;
+    if(!anterior||anterior.botao.getClientRects().length)return;
+    // Ao girar a tela, o botão que abriu a busca pode ter sido ocultado.
+    const quadro=requestAnimationFrame(()=>{
+      if(location.href!==anterior.url||document.activeElement!==document.body)return;
+      const destino=anterior.botao===desktop.current?movel.current:desktop.current;
+      if(destino?.getClientRects().length)destino.focus();
+    });
+    return ()=>cancelAnimationFrame(quadro);
+  },[buscando]);
   const {escuro,trocar}=useTurma();
   const relatos=usarFonte("relatos");
   const abertos=relatos.estado==="pronto"?relatos.dados.filter(pendente).length:0;
@@ -43,11 +63,11 @@ function Moldura({rota,dados,versao,situacao,atualizar}:{rota:string[];dados:Ind
       const escrevendo=alvo.matches?.("input,textarea,select,[contenteditable=true]");
       const paleta=(e.ctrlKey||e.metaKey)&&!e.altKey&&e.key.toLowerCase()==="k";
       const barraDireta=e.key==="/"&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!escrevendo;
-      if((paleta||barraDireta)&&!document.querySelector("dialog[open]")){e.preventDefault();buscar(true)}
+      if((paleta||barraDireta)&&!document.querySelector("dialog[open]")){e.preventDefault();abrirBusca(alvo)}
     }
     window.addEventListener("keydown",atalho,true);
     return ()=>window.removeEventListener("keydown",atalho,true);
-  },[]);
+  },[abrirBusca]);
   // No celular, a parte e a área abertas ficam à vista dentro das próprias barras.
   useEffect(()=>{
     let vale=true;
@@ -70,7 +90,7 @@ function Moldura({rota,dados,versao,situacao,atualizar}:{rota:string[];dados:Ind
   return <div className="pn pn-casca">
     <aside className="pn-lateral">
       <a className="pn-marca" href="#/admin"><Retrato cena="boasVindas" src={gigi} alt="" width="36" height="36" loading="lazy" decoding="async"/><span><b>Ped Questões</b><small>Administração</small></span></a>
-      <button type="button" className="pn-gatilho" onClick={()=>buscar(true)} aria-keyshortcuts="Control+k Meta+k"><Search size={16} aria-hidden="true"/><span>Buscar</span><kbd>Ctrl K</kbd></button>
+      <button type="button" ref={desktop} className="pn-gatilho" onClick={e=>abrirBusca(e.currentTarget)} aria-keyshortcuts="Control+k Meta+k"><Search size={16} aria-hidden="true"/><span>Buscar</span><kbd>Ctrl K</kbd></button>
       <nav aria-label="Áreas do painel">{grupos.map(g=><div key={g.nome} role="group" aria-label={g.nome}><small aria-hidden="true">{g.nome}</small>{g.areas.map(a=>{
         const Icone=icones[a.id],dela=partesDe(a.id),aberta=a===area;
         return <div key={a.id}>
@@ -89,7 +109,7 @@ function Moldura({rota,dados,versao,situacao,atualizar}:{rota:string[];dados:Ind
         <span className="pn-hora" role="status">{situacao==="falhou"?"Não deu para atualizar":"Atualizado às "+hora(dados.atualizado)}</span>
         {botaoAtualizar}
         <a className="pn-botao contorno so-largo" href={enderecoDe("exportar")}><Download size={16} aria-hidden="true"/><span>Exportar</span></a>
-        <button type="button" className="pn-icone so-movel" onClick={()=>buscar(true)} aria-label="Buscar no painel"><Search size={20}/></button>
+        <button type="button" ref={movel} className="pn-icone so-movel" onClick={e=>abrirBusca(e.currentTarget)} aria-label="Buscar no painel"><Search size={20}/></button>
         <button type="button" className="pn-icone so-movel" onClick={trocar} aria-label={escuro?"Usar tema claro":"Usar tema escuro"}>{escuro?<Sun size={20}/>:<Moon size={20}/>}</button>
         <a className="pn-icone so-movel" href="#/" aria-label="Voltar ao site"><ArrowLeft size={20}/></a>
       </header>
