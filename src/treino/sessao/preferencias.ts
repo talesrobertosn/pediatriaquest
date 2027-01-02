@@ -31,24 +31,39 @@ export const FONTE = {min:80,max:150,passo:5} as const;
 export const padrao:Record<Opcao,boolean> = {embaralhar:true,mapa:false,placar:false,atalhos:false,dicasTeclado:false,
   pomodoro:false,somPomodoro:true,etiquetas:true,etiquetasSimulado:false};
 
-export function usarPreferenciasSessao(){
-  const [prefs,definir]=useState(()=>{
-    const salvo=lerJson(CHAVE_PREFERENCIAS) as Partial<typeof padrao & {fonte:number;espaco:Espaco}> | null;
-    const inicio={...padrao,fonte:100,espaco:"compacto" as Espaco};
-    for (const k of Object.keys(padrao) as Opcao[]) {
-      const v=salvo?.[k];
-      if (typeof v==="boolean") inicio[k]=v;
-    }
-    if (typeof salvo?.fonte==="number" && salvo.fonte>=FONTE.min && salvo.fonte<=FONTE.max) inicio.fonte=salvo.fonte;
-    if (salvo?.espaco && Object.hasOwn(espacos,salvo.espaco)) inicio.espaco=salvo.espaco;
-    return inicio;
-  });
-  function alterar(mudanca:Partial<typeof prefs>){
-    const novo={...prefs,...mudanca};
-    definir(novo);
-    gravarJson(CHAVE_PREFERENCIAS,novo);
+function lerPreferencias(){
+  const salvo=lerJson(CHAVE_PREFERENCIAS) as Partial<typeof padrao & {fonte:number;espaco:Espaco}> | null;
+  const inicio={...padrao,fonte:100,espaco:"compacto" as Espaco};
+  for (const k of Object.keys(padrao) as Opcao[]) {
+    const v=salvo?.[k];
+    if (typeof v==="boolean") inicio[k]=v;
   }
-  return {prefs, alternar:(k:Opcao)=>alterar({[k]:!prefs[k]}), ajustar:(fonte:number)=>alterar({fonte:Math.min(FONTE.max,Math.max(FONTE.min,fonte))}), espacar:(espaco:Espaco)=>alterar({espaco})};
+  if (typeof salvo?.fonte==="number" && salvo.fonte>=FONTE.min && salvo.fonte<=FONTE.max) inicio.fonte=salvo.fonte;
+  if (salvo?.espaco && Object.hasOwn(espacos,salvo.espaco)) inicio.espaco=salvo.espaco;
+  return inicio;
+}
+
+export function usarPreferenciasSessao(){
+  const [prefs,definir]=useState(lerPreferencias);
+  const atual=useRef(prefs);
+  const pendentes=useRef<{base:typeof prefs;mudancas:Partial<typeof prefs>} | null>(null);
+  function alterar(mudanca:Partial<typeof prefs>){
+    // Mudar só o controle acionado nesta sessão. Outra aba pode ter salvo
+    // opções diferentes e a última gravação desta aba pode ter falhado.
+    atual.current={...atual.current,...mudanca};
+    definir(atual.current);
+    const base=lerPreferencias();
+    const salvar={...pendentes.current?.mudancas};
+    if(pendentes.current){
+      // Uma escolha mais recente para o mesmo campo prevalece sobre a tentativa recusada.
+      for(const k of Object.keys(salvar) as (keyof typeof prefs)[]){
+        if(base[k]!==pendentes.current.base[k]) delete salvar[k];
+      }
+    }
+    const mudancas={...salvar,...mudanca};
+    pendentes.current=gravarJson(CHAVE_PREFERENCIAS,{...base,...mudancas})?null:{base,mudancas};
+  }
+  return {prefs, alternar:(k:Opcao)=>alterar({[k]:!atual.current[k]}), ajustar:(fonte:number)=>alterar({fonte:Math.min(FONTE.max,Math.max(FONTE.min,fonte))}), espacar:(espaco:Espaco)=>alterar({espaco})};
 }
 /** Som curto de fim de fase: duas notas suaves. Sem áudio no aparelho, só o aviso escrito. */
 function tocarAviso(fase: FasePomodoro) {
