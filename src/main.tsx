@@ -22,6 +22,6 @@ iniciarPrecarga();
 navegarSemRecarregar();
 createRoot(document.getElementById("raiz") as HTMLElement).render(
   <StrictMode>
-    <RecuperarPagina><Turma><App /></Turma></RecuperarPagina>
+    <Turma><RecuperarPagina><App /></RecuperarPagina></Turma>
   </StrictMode>
 );
