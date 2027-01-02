@@ -28,3 +28,11 @@ describe("filtro no endereço",()=>{
     expect(linkTreinar({})).toBe("#/treinar");
   });
 });
+
+it("preserva o termo inteiro ao recarregar ou abrir o destino do Menu",()=>{
+  for(const tamanho of [119,120,121,240]){
+    const busca="Z".repeat(tamanho-3)+"&+#";
+    const link=linkTreinar({busca});
+    expect(daConsulta(new URLSearchParams(link.split("?")[1]))?.busca).toBe(busca);
+  }
+});

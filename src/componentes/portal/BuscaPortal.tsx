@@ -64,7 +64,8 @@ export function BuscaPortal({ paginas, aoIr, focar, aoDigitar }: { paginas: Pagi
   const {questoes,cartoes,falhas}=usarConteudo(qAdiada);
   const resumoLivre=usarAcesso("resumoInteiro")==="livre";
   const [focado, definirFocado] = useState(false);
-  const [ativo, definirAtivo] = useState(0);
+  const [escolha, escolher] = useState<string | null>(null);
+  const alterarBusca = (valor: string) => { escolher(null); definirQ(valor); };
   const [livros, definirLivros] = useState<Livro[]>([]);
   const [ligacoes, definirLigacoes] = useState<Ligacoes | null>(null);
   const [baralhos, definirBaralhos] = useState<ItemIndice[]>([]);
@@ -173,16 +174,25 @@ export function BuscaPortal({ paginas, aoIr, focar, aoDigitar }: { paginas: Pagi
     return [...new Set(saida.map(r=>r.grupo))].flatMap(grupo=>saida.filter(r=>r.grupo===grupo));
   }, [termos, qAdiada, prontas, porTitulo, recentes, ligacoes, assuntos, baralhos, livros, indices, resumoLivre, questoes, cartoes]);
 
-  useEffect(() => { definirAtivo(0); }, [qAdiada]);
-
-
-  const ir = (r: Resultado) => { aoIr?.(); location.hash = href(r.destino); };
+  // Novos grupos podem chegar acima da opção selecionada.
+  const ativo = Math.max(0, resultados.findIndex(r => r.chave === escolha));
+  const pendente = q !== qAdiada;
+  const ir = (r: Resultado) => {
+    if (campo.current?.value !== qAdiada) return;
+    aoIr?.();
+    location.hash = href(r.destino);
+  };
   const teclas = (e: KeyboardEvent<HTMLInputElement>) => {
     if (compondoBusca(e)) return;
-    if (e.key === "Escape" && q) { e.preventDefault(); e.stopPropagation(); definirQ(""); return; }
+    if (e.key === "Escape" && q) { e.preventDefault(); e.stopPropagation(); alterarBusca(""); return; }
+    // A tecla pode chegar antes de o React atualizar até o valor de q.
+    if (e.currentTarget.value !== qAdiada) {
+      if (e.key === "Enter") e.preventDefault();
+      return;
+    }
     if (!resultados.length) return;
-    if (e.key === "ArrowDown") { e.preventDefault(); definirAtivo((a) => Math.min(resultados.length - 1, a + 1)); }
-    else if (e.key === "ArrowUp") { e.preventDefault(); definirAtivo((a) => Math.max(0, a - 1)); }
+    if (e.key === "ArrowDown") { e.preventDefault(); escolher(resultados[Math.min(resultados.length - 1, ativo + 1)].chave); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); escolher(resultados[Math.max(0, ativo - 1)].chave); }
     else if (e.key === "Enter") { e.preventDefault(); const r = resultados[ativo]; if (r) ir(r); }
   };
   const buscando = !!q.trim();
@@ -222,15 +232,15 @@ export function BuscaPortal({ paginas, aoIr, focar, aoDigitar }: { paginas: Pagi
         <input ref={campo} id={`${id}-q`} type="search" value={q} autoComplete="off" spellCheck={false} enterKeyHint="search"
           placeholder="Buscar no site" title="Buscar questão, resumo, cartão ou calculadora"
           onFocus={() => { definirFocado(true); carregar(); }} onBlur={() => window.setTimeout(() => definirFocado(false), 150)}
-          onChange={(e) => { carregar(); definirQ(e.target.value); }} onKeyDown={teclas}
+          onChange={(e) => { carregar(); alterarBusca(e.target.value); }} onKeyDown={teclas}
           role="combobox" aria-expanded={mostrar} aria-controls={`${id}-lista`} aria-autocomplete="list"
-          aria-activedescendant={mostrar && resultados.length ? `${id}-r${ativo}` : undefined} />
-        {q ? <button type="button" className="pt-busca__limpar" onClick={() => { definirQ(""); campo.current?.focus(); }} aria-label="Limpar a busca"><X size={16} aria-hidden="true" /></button>
+          aria-activedescendant={mostrar && !pendente && resultados.length ? `${id}-r${ativo}` : undefined} />
+        {q ? <button type="button" className="pt-busca__limpar" onClick={() => { alterarBusca(""); campo.current?.focus(); }} aria-label="Limpar a busca"><X size={16} aria-hidden="true" /></button>
           : <kbd className="pt-busca__atalho" aria-hidden="true">Ctrl K</kbd>}
       </div>
       <p className="so-leitor" role="status" aria-live="polite">{buscando ? (estado === "carregando" ? "Abrindo os resumos" : resultados.length === 1 ? "1 resultado" : `${resultados.length} resultados`) : ""}</p>
       {mostrar && (
-        <ul ref={lista} id={`${id}-lista`} className="pt-resultados" role="listbox" aria-label={buscando ? "Resultados da busca" : "Acessos recentes"}>
+        <ul ref={lista} id={`${id}-lista`} className="pt-resultados" aria-busy={pendente} role="listbox" aria-label={buscando ? "Resultados da busca" : "Acessos recentes"}>
           {buscando && estado === "carregando" && <li className="pt-resultados__aviso" role="presentation"><span className="pt-girando" aria-hidden="true" /> Abrindo os resumos…</li>}
           {buscando && estado === "erro" && <li className="pt-resultados__aviso" role="presentation">Não deu para abrir os resumos. <button className="botao" onClick={carregar}>Tentar de novo</button></li>}
           {buscando && buscarTexto && textos===undefined && <li className="pt-resultados__aviso" role="presentation">Buscando no texto dos resumos…</li>}
@@ -243,8 +253,8 @@ export function BuscaPortal({ paginas, aoIr, focar, aoDigitar }: { paginas: Pagi
               <ul role="group" aria-label={g}>
                 {resultados.filter((r) => r.grupo === g).map((r) => {
                   const i = resultados.indexOf(r);
-                  return <li key={r.chave} id={`${id}-r${i}`} role="option" aria-selected={i === ativo} className={"pt-resultado" + (i === ativo ? " pt-resultado--ativo" : "")}
-                    onMouseDown={(e) => e.preventDefault()} onClick={() => ir(r)} onMouseMove={() => i !== ativo && definirAtivo(i)}>
+                  return <li key={r.chave} id={`${id}-r${i}`} role="option" aria-disabled={pendente} aria-selected={!pendente && i === ativo} className={"pt-resultado" + (!pendente && i === ativo ? " pt-resultado--ativo" : "")}
+                    onMouseDown={(e) => e.preventDefault()} onClick={() => ir(r)} onMouseMove={() => !pendente && i !== ativo && escolher(r.chave)}>
                     <span className="pt-resultado__icone"><IconeMenu nome={r.icone} /></span>
                     <span className="pt-resultado__texto"><strong>{r.titulo}</strong>{r.texto && <small>{r.texto}</small>}</span>
                     <ArrowRight size={15} aria-hidden="true" />

@@ -49,7 +49,7 @@ export function daConsulta(p:URLSearchParams,arvoreDe:(tipo:Recorte["tipo"])=>No
   const f:Recorte={...base,
     estado:um<Recorte["estado"]>("situacao",estados)??base.estado,
     ordem:um<Recorte["ordem"]>("ordem",ordens)??base.ordem,
-    temas:[...new Set(temas)],provas:[...new Set(p.getAll("edicao"))],busca:(p.get("busca")??"").slice(0,120),
+    temas:[...new Set(temas)],provas:[...new Set(p.getAll("edicao"))],busca:p.get("busca")??"",
     imagem:p.get("imagem")==="1",chave:gab===null?base.chave:gab==="1",
     limite:n==="todas"?0:n&&/^\d{1,4}$/.test(n)?Number(n):base.limite,
     modo:p.get("modo")==="simulado"?"simulado":"treino",
