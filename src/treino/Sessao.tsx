@@ -26,7 +26,7 @@ import {chaveDoDia} from "../util/dia";
 import {anteciparFigura} from "./sessao/anteciparFigura";
 import {entregaMaisRecente,entregarUmaVez,pausaMaisRecente,mudouDurantePausaLocal,podeSalvarAoOcultar,tempoSalvoMaisRecente} from "./sessao/entrega";
 import {marcarRetomada} from "./retomada";
-import {chaveDados as chaveDoHistorico,chaveSessao,ler,lerDados as lerHistorico,registros,vigiarConta} from "./historico";
+import {entregaIncompleta,chaveDados as chaveDoHistorico,chaveSessao,ler,lerDados as lerHistorico,registros,vigiarConta} from "./historico";
 import "./sessao.css";
 
 type Modal = "Mapa" | "Encerrar sessão" | "Atalhos" | "Preferências" | "Pausa" | "Conta" | "Fim";
@@ -73,8 +73,18 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   const {prefs,alternar,ajustar,espacar} = usarPreferenciasSessao();
   const nome = usarNome();
   const oculto = useRef({desde:document.visibilityState==="hidden"?Date.now():0,ms:0});
+  const interrompida=useRef<string|null>(null);
   const [estado, salvar] = useState(()=>{
     let salvo=abrir(armazenamento,questoes,modo,minutos);
+    if(simulado&&!soLer&&entregaIncompleta(salvo)){
+      // Só desfaça os envios desta tentativa. Preserve os anteriores e o relógio.
+      interrompida.current=JSON.stringify(salvo);
+      for(const id of salvo.recibo?.pendentes??[]){
+        if(Object.hasOwn(salvo.itens,id)&&salvo.itens[id])delete salvo.itens[id].enviada;
+      }
+      delete salvo.recibo;
+      salvo.fim=false;
+    }
     if(avulsa&&salvo.itens[questoes[0].id]?.enviada){
       // Recarregar no mesmo dia mostra a resposta dada; em outro dia, a questão volta em branco.
       const ultima=dados.historico.filter(t=>t.id===questoes[0].id).at(-1);
@@ -96,7 +106,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   });
   const [agora, relogio] = useState(Date.now);
   const [erro, falhou] = useState(false);
-  const [falhaEntrega,definirFalhaEntrega]=useState(false);
+  const [falhaEntrega,definirFalhaEntrega]=useState(interrompida.current!==null);
   const emEntrega=useRef(0);
   const repetirEntrega=useRef<HTMLButtonElement>(null);
   const cota=usarCota("questao");
@@ -281,7 +291,9 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   useEffect(()=>{
     montada.current=true;
     esquecerEscolha();
-    gravar(estado);
+    if(interrompida.current){
+      void entregarUmaVez(armazenamento,recuperarEntrega).catch(()=>{if(montada.current)definirFalhaEntrega(true)});
+    }else gravar(estado);
     function receber(e:StorageEvent){
       if(esperandoHistorico.current&&e.key===chaveDoHistorico){conferirOutraAba();return}
       if(e.key!==armazenamento)return;
@@ -295,10 +307,24 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     window.addEventListener("storage",receber);
     return ()=>{montada.current=false;window.removeEventListener("storage",receber)};
   },[armazenamento]);
+  // A aba que escreveu o recibo pode ainda estar salvando. Releia na mesma
+  // fila exclusiva da entrega, antes de permitir alterações ou nova tentativa.
+  function recuperarEntrega(){
+    if(!montada.current||!vigente()||!interrompida.current)return;
+    const salvo=abrir(armazenamento,questoes,modo,minutos);
+    if(JSON.stringify(salvo)===interrompida.current&&entregaIncompleta(salvo)){
+      localStorage.setItem(armazenamento,JSON.stringify(estado));
+    }else if(!conferirOutraAba()&&JSON.stringify(salvo)!==JSON.stringify(estado)){
+      atual.current=salvo;
+      salvar(salvo);
+    }
+    interrompida.current=null;
+  }
   async function entregar(acao:()=>void){
     emEntrega.current++;
     try{
       await entregarUmaVez(armazenamento,()=>{
+        recuperarEntrega();
         if(montada.current&&estado===atual.current&&!conferirOutraAba())acao();
       });
     }catch{
@@ -431,7 +457,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     const lote=pendentes.filter(v=>!autoavaliavel(v)).map(v=>confirmar(v,novo.itens[v.id],modo,data));
     const entrega=simulado&&lote.length?{
       registrar:()=>registrar(lote,true),
-      recibo:{id:lote[0].id,data:lote[0].data},
+      recibo:{id:lote[0].id,data:lote[0].data,pendentes:pendentes.map(v=>v.id)},
       retomar:{...novo,itens:{...novo.itens}}
     }:undefined;
     for (const v of pendentes) novo.itens[v.id]={...novo.itens[v.id],enviada:true};

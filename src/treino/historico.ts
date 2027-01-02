@@ -1,3 +1,4 @@
+import type {Estado} from "./sessao/motor";
 import type {Dados,Modo,RevisaoDaSessao,Tentativa} from "./tipos";
 import {proximoRegistro,type RegistroQuestao} from "../estado/revisao";
 import {gavetaDoModelo} from "./modelo/gaveta";
@@ -113,8 +114,14 @@ export function lerDados():Dados {
   return ler(chaveDados,{historico:[],favoritas:[],notas:{}});
 }
 export function rodadas():Rodada[] {return ler(chaveSessoes,[])}
+export function entregaIncompleta(estado:Pick<Estado,"fim"|"recibo">){
+  const recibo=estado.recibo;
+  return estado.fim&&Array.isArray(recibo?.pendentes)&&
+    !lerDados().historico.some(t=>t.id===recibo.id&&t.data===recibo.data);
+}
 export function progresso(r:Rodada) {
-  return ler(chaveSessao(r.chave),{pos:0,fim:false});
+  const salvo=ler(chaveSessao(r.chave),{pos:0,fim:false});
+  return entregaIncompleta(salvo)?{...salvo,fim:false}:salvo;
 }
 export function acrescentar(d:Dados,novas:Tentativa[]):Dados {
   const unicas = new Map<string,Tentativa>();
