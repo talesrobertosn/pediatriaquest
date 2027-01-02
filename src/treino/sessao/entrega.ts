@@ -7,6 +7,8 @@ export function entregaMaisRecente(atual:Estado,salvo:Estado|null){
   return Object.keys(salvo.itens).some(id=>salvo.itens[id]?.enviada&&!atual.itens[id]?.enviada);
 }
 
+const ESPERA_MAXIMA_MS=5000;
+
 // O navegador serializa transações de escrita na mesma coleção entre abas.
 // Basta ler uma chave vazia dentro da transação. Nenhum dado de estudo vai
 // para o IndexedDB. A conferência e a gravação locais devem ser síncronas.
@@ -18,7 +20,7 @@ function enfileirarLocalmente(executar:()=>void){
     const espera=window.setTimeout(()=>{
       encerrada=true;
       reject(new Error("Tempo de espera pela fila de entrega esgotado"));
-    },5000);
+    },ESPERA_MAXIMA_MS);
     function iniciar(){
       if(encerrada)return;
       encerrada=true;
@@ -46,7 +48,12 @@ function enfileirarLocalmente(executar:()=>void){
 
 export function entregarUmaVez(chave:string,executar:()=>void){
   if(!navigator.locks)return enfileirarLocalmente(executar);
-  return navigator.locks.request("ped:entrega:"+chave,executar);
+  // Retire o pedido da fila nativa. Abandonar só a espera deixaria o
+  // navegador executar a entrega antiga quando a outra aba soltasse a chave.
+  const controle=new AbortController();
+  const espera=window.setTimeout(()=>controle.abort(),ESPERA_MAXIMA_MS);
+  return navigator.locks.request("ped:entrega:"+chave,{signal:controle.signal},executar)
+    .finally(()=>window.clearTimeout(espera));
 }
 
 // A aba pode receber os dois eventos juntos e encontrar o relógio já retomado.
