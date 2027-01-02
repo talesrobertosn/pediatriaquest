@@ -1,5 +1,5 @@
 import {expect,test} from "vitest";
-import {entregaMaisRecente,pausaMaisRecente,mudouDurantePausaLocal} from "./entrega";
+import {entregaMaisRecente,pausaMaisRecente,mudouDurantePausaLocal,podeSalvarAoOcultar,tempoSalvoMaisRecente} from "./entrega";
 import type {Estado} from "./motor";
 
 const base:Estado={assinatura:"simulado:A|B",itens:{A:{valor:"A"}},pos:0,limite:0,decorrido:0,inicio:1,pausada:false,fim:false};
@@ -51,4 +51,23 @@ test("a pausa recusada respeita o avanço da outra aba mesmo sem novo marcador d
   expect(mudouDurantePausaLocal(pausa,null,avancou)).toBe(false);
   expect(mudouDurantePausaLocal(pausa,baseSalva,{...avancou,criada:2})).toBe(false);
   expect(mudouDurantePausaLocal(pausa,baseSalva,{...avancou,assinatura:"simulado:Z"})).toBe(false);
+});
+
+test("a saída da aba não grava sobre outra posição, pausa ou sessão removida",()=>{
+  expect(podeSalvarAoOcultar(volta,JSON.parse(JSON.stringify(volta)))).toBe(true);
+  expect(podeSalvarAoOcultar(volta,{...volta,pos:0})).toBe(false);
+  expect(podeSalvarAoOcultar(volta,null)).toBe(false);
+  expect(podeSalvarAoOcultar(pausa,pausa)).toBe(false);
+  const fim={...volta,fim:true};
+  expect(podeSalvarAoOcultar(fim,fim)).toBe(false);
+});
+
+test("só adota um intervalo visível mais recente da mesma sessão ativa",()=>{
+  const salvo={...volta,ocultadaEm:50001,inicio:50001,decorrido:30000};
+  expect(tempoSalvoMaisRecente(volta,salvo)).toBe(true);
+  expect(tempoSalvoMaisRecente(salvo,salvo)).toBe(false);
+  expect(tempoSalvoMaisRecente(volta,{...salvo,decorrido:volta.decorrido})).toBe(false);
+  expect(tempoSalvoMaisRecente(volta,{...salvo,criada:2})).toBe(false);
+  expect(tempoSalvoMaisRecente(pausa,salvo)).toBe(false);
+  expect(tempoSalvoMaisRecente({...volta,fim:true},salvo)).toBe(false);
 });

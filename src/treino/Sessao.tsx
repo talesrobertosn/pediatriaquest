@@ -24,7 +24,7 @@ import {usarDeslizar} from "./sessao/usarDeslizar";
 import {usarNome} from "./nome";
 import {chaveDoDia} from "../util/dia";
 import {anteciparFigura} from "./sessao/anteciparFigura";
-import {entregaMaisRecente,entregarUmaVez,pausaMaisRecente,mudouDurantePausaLocal} from "./sessao/entrega";
+import {entregaMaisRecente,entregarUmaVez,pausaMaisRecente,mudouDurantePausaLocal,podeSalvarAoOcultar,tempoSalvoMaisRecente} from "./sessao/entrega";
 import {marcarRetomada} from "./retomada";
 import {chaveSessao,ler,registros,vigiarConta} from "./historico";
 import "./sessao.css";
@@ -171,7 +171,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     if(!vigente())return true;
     const salvo=abrir(armazenamento,questoes,modo,minutos);
     if(!entregaMaisRecente(atual.current,salvo)&&!pausaMaisRecente(atual.current,salvo)&&
-       !mudouDurantePausaLocal(atual.current,baseDaPausa.current,salvo))return false;
+       !tempoSalvoMaisRecente(atual.current,salvo)&&!mudouDurantePausaLocal(atual.current,baseDaPausa.current,salvo))return false;
     baseDaPausa.current=null;
     falhou(false);
     // O intervalo oculto anterior já foi contabilizado pelo aparelho que gravou.
@@ -204,8 +204,15 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   useEffect(()=>{
     function mudou(){
       const o=oculto.current;
-      if(document.visibilityState==="hidden") o.desde||=Date.now();
-      else {
+      if(document.visibilityState==="hidden"){
+        if(o.desde)return;
+        const instante=Date.now();
+        o.desde=instante;
+        if(!simulado||soLer||!limite||fim||pausada||estado!==atual.current||!vigente())return;
+        if(!podeSalvarAoOcultar(estado,ler<Estado|null>(armazenamento,null)))return;
+        const novo=marcarTempo(instante);
+        if(novo.decorrido>estado.decorrido)gravar({...novo,ocultadaEm:instante});
+      }else {
         if(conferirOutraAba())return;
         const instante=Date.now();
         if(o.desde){o.ms+=tempoOculto(atual.current,o.desde,instante);o.desde=0}
@@ -214,7 +221,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     }
     document.addEventListener("visibilitychange",mudou);
     return ()=>document.removeEventListener("visibilitychange",mudou);
-  },[]);
+  },[estado,simulado,soLer]);
   useEffect(()=>{
     montada.current=true;
     esquecerEscolha();
