@@ -330,9 +330,51 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:FichaLivr
 
   // Grava a posição (com folga) enquanto lê, e ao sair.
   const gravarPos=useRef(()=>{});
+  const posicaoProcessada=useRef("");
+  const blocoExterno=useRef("");
+  const identificarPosicao=useCallback(()=>{
+    const {bloco,fracao,pct}=posRef.current;
+    return JSON.stringify([chave,bloco,fracao,Math.round(pct)]);
+  },[chave]);
+  useEffect(()=>{
+    // Uma outra aba pode gravar entre a última rolagem e o fim dos 900 ms.
+    // Ignorar apenas essa posição, sem impedir a próxima rolagem deliberada.
+    const externa=(e:StorageEvent)=>{
+      if(e.key==="ped:livros:leituras"){
+        try{
+          const antes=JSON.parse(e.oldValue??"null")?.[chave];
+          const depois=JSON.parse(e.newValue??"null")?.[chave];
+          if(JSON.stringify(antes)===JSON.stringify(depois))return;
+        }catch{return}
+      }else if(e.key!==null&&e.key!==chaveMarcas(chave)+":pos")return;
+      if(e.storageArea!==localStorage)return;
+      blocoExterno.current=posRef.current.bloco;
+      posicaoProcessada.current=identificarPosicao();
+    };
+    // O carregamento da fonte pode mudar a fração sem o leitor ter rolado.
+    // Para blocos longos, a próxima interação libera também o avanço dentro do bloco.
+    const retomar=()=>{
+      if(!blocoExterno.current)return;
+      blocoExterno.current="";
+      posicaoProcessada.current=identificarPosicao();
+    };
+    const eventos=["wheel","pointerdown","keydown","touchstart"] as const;
+    const container=raiz.current;
+    for(const nome of eventos)container?.addEventListener(nome,retomar,{capture:true,passive:true});
+    window.addEventListener("storage",externa);
+    return ()=>{
+      window.removeEventListener("storage",externa);
+      for(const nome of eventos)container?.removeEventListener(nome,retomar,true);
+    };
+  },[chave,identificarPosicao]);
   gravarPos.current=()=>{
     const {bloco,fracao,pct}=posRef.current;
     if(!bloco)return;
+    // O histórico pode restaurar a mesma página depois que outra aba avançou.
+    // Só voltar a gravar se houve movimento ou se a tentativa anterior falhou.
+    const posicao=identificarPosicao();
+    if(blocoExterno.current===bloco||posicaoProcessada.current===posicao)return;
+    blocoExterno.current="";
     const chavePosicao=chaveMarcas(chave)+":pos";
     if(previa){
       // A prévia não pode substituir o ponto da leitura integral ao sair.
@@ -344,8 +386,9 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:FichaLivr
         (anterior===previa.continuar&&salva?.progresso>Math.round(previa.fracao*100))
       ))return;
     }
-    gravar(chavePosicao,bloco);
-    est.salvarLeitura(chave,{bloco,fracao,progresso:Math.round(pct)});
+    const salva=gravar(chavePosicao,bloco);
+    const detalhada=est.salvarLeitura(chave,{bloco,fracao,progresso:Math.round(pct)});
+    posicaoProcessada.current=salva&&detalhada?posicao:"";
   };
   useEffect(()=>{
     if(!pos.bloco)return;
