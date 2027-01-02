@@ -73,11 +73,11 @@ function Previa({ids,titulo,mapa,registros,niveis,agora,minutos,restantes,fechar
   </div></Janela>;
 }
 
-function Flashcards(){
+function Flashcards({agora}:{agora:number}){
   const p=useProgresso();
   const [escondido,esconder]=useState(()=>ler(CHAVE_FLASH,false));
   const mudar=(v:boolean)=>{gravar(CHAVE_FLASH,v);esconder(v)};
-  const fila=useMemo(()=>contarFila(montarFila(Object.keys(p.cartoes),p)),[p]), hoje=fila.aprender+fila.revisar;
+  const fila=useMemo(()=>contarFila(montarFila(Object.keys(p.cartoes),p,agora)),[p,agora]), hoje=fila.aprender+fila.revisar;
   if(escondido) return <p><button type="button" className="cd-leve" onClick={()=>mudar(false)}><Layers size={16} aria-hidden="true"/> Mostrar os flashcards de hoje</button></p>;
   return <article className="rv-folha rv-flash"><Layers size={24} aria-hidden="true"/><div><h3>Flashcards de hoje</h3>
     <p>{hoje?(hoje===1?"1 cartão pede":milhar(hoje)+" cartões pedem")+" revisão hoje.":"Nenhum cartão para rever hoje."} A fila deles é separada da fila das questões.</p></div>
@@ -274,7 +274,7 @@ export function Revisao({questoes,dados,iniciar,registro,itens,agora,aoMudarRitm
         <button type="button" className="cd-leve" disabled={(pagina+1)*POR_PAGINA>=fila.length} onClick={()=>{paginar(pagina+1);irA("rv-fila")}}>Próxima</button></div>}
     </section>
 
-    <section className="rv-secao rv-alvo" id="rv-extras"><Flashcards/>
+    <section className="rv-secao rv-alvo" id="rv-extras"><Flashcards agora={agora}/>
       <article className="rv-folha"><Cabeca titulo="Cada revisão conta" texto="Pequenos passos também constroem uma história."><a className="cd-leve" href="#/conquistas">Ver as conquistas</a></Cabeca>
         <ul className="rv-emblemas">{emblemas.map(e=><li key={e.id}><Medalha id={e.id} tamanho={56} bloqueada={!e.ganhou}/><div><b>{e.nome}</b><small>{e.descricao}</small>{!e.ganhou&&<Barra valor={e.valor} meta={e.meta} rotulo={e.nome}/>}</div></li>)}</ul>
         <p className="rv-nota">Até aqui: {milhar(eventosGerais.length)} {eventosGerais.length===1?"revisão feita":"revisões feitas"}, {milhar(resgatadas(dados.historico))} com atraso resgatadas e {seq.maior} {seq.maior===1?"dia":"dias"} na maior sequência.</p></article></section>

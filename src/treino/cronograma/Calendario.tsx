@@ -26,9 +26,9 @@ export function Calendario({p,plano,feitos,inicio,porId,resumos,lidos,marcas,opc
   const hoje=p.hoje,prova=plano.dataProva&&plano.dataProva>=hoje?plano.dataProva:null;
   const fim=prova??p.dias[p.dias.length-1]?.data??hoje;
   const [vista,definirVista]=useState(vistaSalva);
-  const [semana,definirSemana]=useState(()=>segundaDe(hoje));
-  const [mes,definirMes]=useState(()=>mesDe(hoje));
-  const [escolhida,escolher]=useState(hoje);
+  // Sem navegação explícita, a grade e a seleção acompanham a data do painel.
+  const [fixada,fixar]=useState<{semana:string;mes:string;dia:string}|null>(null);
+  const {semana,mes,dia:escolhida}=fixada??{semana:segundaDe(hoje),mes:mesDe(hoje),dia:hoje};
   const doPlano=useMemo(()=>new Map(p.dias.map(d=>[d.data,d])),[p.dias]);
   const naSemana=vista==="semana";
   const celulas=useMemo(()=>{
@@ -53,13 +53,13 @@ export function Calendario({p,plano,feitos,inicio,porId,resumos,lidos,marcas,opc
   const totais={agendadas:doMes.reduce((s,c)=>s+(c.passado||!c.plano?0:c.plano.novas.length+c.plano.revisar.length),0),
     feitas:doMes.reduce((s,c)=>s+(c.feito?.n??0),0),estudo:doMes.filter(c=>!c.passado&&(c.estado==="plano"||c.estado==="final")).length};
   const primeiraSemana=segundaDe(inicio<hoje?inicio:hoje),ultimaSemana=segundaDe(fim);
-  const ir=(n:number)=>naSemana?definirSemana(somarDias(semana,7*n)):definirMes(somarMes(mes,n));
+  const ir=(n:number)=>fixar({semana:naSemana?somarDias(semana,7*n):semana,mes:naSemana?mes:somarMes(mes,n),dia:escolhida});
   const fimSemana=somarDias(semana,6);
   const tituloSemana=semana===segundaDe(hoje)?"Esta semana":`Semana de ${+semana.slice(8)}${mesDe(semana)!==mesDe(fimSemana)?"/"+semana.slice(5,7):""} a ${diaCivil(fimSemana).toLocaleDateString("pt-BR",{day:"numeric",month:"long"})}`;
   function trocar(){
     const nova=naSemana?"mes":"semana";
-    if(naSemana) definirMes(mesDe(sel.chave));
-    else definirSemana(segundaDe(sel.outro?(mesDe(hoje)===mes?hoje:mes+"-01"):sel.chave));
+    if(fixada && naSemana) fixar({...fixada,mes:mesDe(sel.chave)});
+    else if(fixada) fixar({...fixada,semana:segundaDe(sel.outro?(mesDe(hoje)===mes?hoje:mes+"-01"):sel.chave)});
     definirVista(nova);aoMudarVista(nova);
   }
   const marco=opcoes.provaExtra&&opcoes.provaExtra.data>=hoje?opcoes.provaExtra:null;
@@ -90,7 +90,7 @@ export function Calendario({p,plano,feitos,inicio,porId,resumos,lidos,marcas,opc
           <small>{plural(totais.estudo,"dia","dias")} de estudo pela frente · {totais.agendadas} questões agendadas · {totais.feitas} feitas</small></h2>
         <div className="cg-linha">
           <button type="button" className="cg-mini" onClick={()=>ir(-1)} disabled={naSemana?semana<=primeiraSemana:mes<=mesDe(primeiraSemana)} aria-label={naSemana?"Semana anterior":"Mês anterior"}><ArrowLeft size={14}/></button>
-          <button type="button" className="cg-mini" onClick={()=>{definirMes(mesDe(hoje));definirSemana(segundaDe(hoje));escolher(hoje)}}>hoje</button>
+          <button type="button" className="cg-mini" onClick={()=>fixar(null)}>hoje</button>
           <button type="button" className="cg-mini" onClick={()=>ir(1)} disabled={naSemana?semana>=ultimaSemana:mes>=mesDe(fim)} aria-label={naSemana?"Próxima semana":"Próximo mês"}><ArrowRight size={14}/></button>
           <button type="button" className="cg-btn cg-mes__troca" onClick={trocar} aria-pressed={!naSemana}><CalendarDays size={14}/> {naSemana?"Abrir o mês inteiro":"Voltar para a semana"}</button>
         </div>
@@ -100,7 +100,7 @@ export function Calendario({p,plano,feitos,inicio,porId,resumos,lidos,marcas,opc
         {celulas.map(c=>{
           const lista=itens(c),topo=lista[0];
           return <li key={c.chave} className={c.outro?"cg-dia--outro":""}><button type="button" className={`cg-dia cg-dia--${c.estado}${c.hoje?" cg-dia--hoje":""}`}
-            aria-pressed={sel.chave===c.chave} disabled={c.estado==="fora"} onClick={()=>escolher(c.chave)}
+            aria-pressed={sel.chave===c.chave} disabled={c.estado==="fora"} onClick={()=>fixar(c.hoje?null:{semana,mes,dia:c.chave})}
             aria-label={`${longa(c.chave)}: ${texto(c)||"sem tarefa"}${topo&&c.estado!=="folga"?", "+topo.nome:""}${etiqueta(c)?", "+etiqueta(c):""}${c.mini?", dia de mini-simulado":""}${marco?.data===c.chave?", "+marco.nome:""}`}>
             <span className="cg-dia__n"><span><b className="cg-dia__sem">{SEM3[diaDaSemana(c.chave)]} </b>{+c.chave.slice(8)}{c.hoje && <em> hoje</em>}</span>{c.mini && <img className="cg-selo-mini" src={selo} alt="" width={22} height={22} loading="lazy" decoding="async" draggable={false}/>}</span>
             {(etiqueta(c) || marco?.data===c.chave) && <span className="cg-dia__marca">{marco?.data===c.chave && <b>{marco.nome}</b>}{etiqueta(c) && c.estado!=="final" && <i>{etiqueta(c)}</i>}</span>}
