@@ -28,7 +28,7 @@ async function testar(fonte){
     await p.goto(base+"/#/resumos")
     await p.locator(".bb-busca input").waitFor()
     assert.equal(await p.evaluate(()=>getComputedStyle(document.documentElement).fontSize),fonte+"px")
-    for(const width of [320,390,1440,...[40,63,68,75,83].flatMap(n=>[n*fonte,n*fonte+1])]){
+    for(const width of [320,390,1440,...[18,40,63,68,75,83].flatMap(n=>[n*fonte,n*fonte+1])]){
       await p.setViewportSize({width,height:844})
       await p.evaluate(()=>document.fonts.ready)
       const ok=await p.evaluate(()=>{
