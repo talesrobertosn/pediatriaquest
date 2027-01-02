@@ -41,11 +41,88 @@ async function percorrer(p,seletor){
   }
 }
 
+async function mudarLargura(p,width){
+  const ajustar=async largura=>{
+    await p.setViewportSize({width:largura,height:844});
+    await p.waitForTimeout(300);
+  };
+  async function manter(alvo,largura){
+    await alvo.focus();
+    await p.keyboard.press("Shift+Tab");
+    await p.keyboard.press("Tab");
+    assert(await alvo.evaluate(e=>e===document.activeElement));
+    await ajustar(largura);
+    assert(await alvo.evaluate(e=>{
+      const r=e.getBoundingClientRect();
+      return e===document.activeElement&&r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight&&
+        e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+    }), "Foco fora de alcance em "+largura+" "+alvo);
+  }
+  const lista=p.locator(".bbc-filtro--lista");
+  await ajustar(859);
+  await manter(lista,860);
+  await manter(lista,859);
+  await ajustar(1440);
+  await manter(p.locator(".bbc-filtro:not(.bbc-filtro--lista)").last(),390);
+  await ajustar(860);
+  await manter(p.locator(".bbc-cartao").last(),390);
+  await ajustar(860);
+  await p.keyboard.press("Enter");
+  await p.locator(".bb-inspecao").waitFor();
+  await ajustar(390);
+  await p.keyboard.press("Escape");
+  await p.locator(".bbc-cartao:focus").waitFor();
+  assert(await p.locator(".bbc-cartao").last().evaluate(e=>{
+    const r=e.getBoundingClientRect();
+    return e===document.activeElement&&e.contains(document.elementFromPoint(r.x+r.width/2,r.y+3));
+  }));
+  const campo=p.locator(".bb-busca input");
+  await campo.fill("Z");
+  await ajustar(860);
+  assert(await campo.evaluate(e=>e===document.activeElement&&e.value==="Z"));
+  await campo.fill("");
+  await ajustar(width);
+  if(width===390){
+    await p.locator(".bbc-cartao").first().tap();
+    await p.locator(".bb-inspecao").waitFor();
+    await ajustar(860);
+    assert(await p.locator(".bb-inspecao").evaluate(e=>e.contains(document.activeElement)));
+    await p.locator(".bb-inspecao__fechar").tap();
+    await ajustar(width);
+    await lista.tap();
+    const estante=p.locator(".bb-modo button").first();
+    await estante.waitFor();
+    await ajustar(860);
+    const ficha=p.locator("button.bb-linha__acao").last();
+    for(const toque of [false,true]){
+      if(toque)await ficha.tap();
+      else{
+        await ficha.focus();
+        await p.keyboard.press("Enter");
+      }
+      await p.locator(".bb-inspecao").waitFor();
+      await ajustar(toque?860:390);
+      if(toque)await p.locator(".bb-inspecao__fechar").tap();
+      else await p.keyboard.press("Escape");
+      await p.locator(".bb-inspecao").waitFor({state:"hidden"});
+      await p.waitForTimeout(200);
+      assert(await ficha.evaluate(e=>{
+        const r=e.getBoundingClientRect();
+        return e===document.activeElement&&e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+      }));
+    }
+    await estante.tap();
+    await lista.waitFor();
+    await ajustar(width);
+    assert.equal(await p.locator(".bbc-filtro--lista").count(),1);
+  }
+}
+
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROME||"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"});
  try{
   for(const width of [390,1440])for(const tema of ["claro","escuro"]){
-    const p=await browser.newPage({viewport:{width,height:844},reducedMotion:"reduce",serviceWorkers:"block"});
+    const p=await browser.newPage({viewport:{width,height:844},hasTouch:width===390,reducedMotion:"reduce",serviceWorkers:"block"});
     await p.route("**/*",r=>{
       const u=new URL(r.request().url());
       if(u.origin!==base)return r.abort();
@@ -57,6 +134,7 @@ async function percorrer(p,seletor){
     await p.evaluate(async t=>{document.documentElement.dataset.tema=t;await document.fonts.ready},tema);
     await percorrer(p,".bbc-filtros");
     await percorrer(p,".bbc-fileira__trilho");
+    await mudarLargura(p,width);
     await p.evaluate(()=>{
       sessionStorage.setItem("ped:livros:sessao:grupo","Favoritos");
       sessionStorage.setItem("ped:livros:sessao:busca","Z");

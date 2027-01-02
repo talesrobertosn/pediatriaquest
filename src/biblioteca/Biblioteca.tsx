@@ -167,6 +167,21 @@ function Salao({livros,retomando}:{livros:Livro[];retomando:boolean}){
     const indice=item?itensVisiveis().findIndex(el=>item.contains(el)):alvo.matches(".bb-vazio button")?0:-1;
     if(indice>=0)focoFavorito.current={alvo,indice};
   },[itensVisiveis]);
+  // A ficha pode ter ficado aberta enquanto a janela mudou de largura.
+  // Aguarde o diálogo devolver o foco antes de realinhar o controle de origem.
+  const larguraDaFicha=useRef<number|null>(null);
+  useEffect(()=>{
+    if(ficha){
+      larguraDaFicha.current=window.innerWidth;
+      return;
+    }
+    const alvo=document.activeElement;
+    if(larguraDaFicha.current!==null&&larguraDaFicha.current!==window.innerWidth&&
+       alvo?.matches(".bbc-cartao,.bb-linha__acao")&&sala.current?.contains(alvo)){
+      alvo.scrollIntoView({block:"nearest",inline:"nearest",behavior:"instant"});
+    }
+    larguraDaFicha.current=null;
+  },[ficha]);
   const abrirFicha=(livro:Livro|null)=>{
     if(livro&&grupo==="Favoritos")guardarFoco();
     definirFicha(livro);

@@ -1,4 +1,4 @@
-import {useEffect,useMemo,useRef,useState,type FocusEvent,type CSSProperties,type ReactNode} from "react";
+import {useEffect,useLayoutEffect,useMemo,useRef,useState,type FocusEvent,type CSSProperties,type ReactNode} from "react";
 import {Check,ChevronLeft,ChevronRight,List,Star} from "lucide-react";
 import {areaDoCatalogo,gruposDaEstante,NOME_ESTADO,SELO_ANTIGO,novosPrimeiro,estadoDe,parouEm,pctDe,semMovimento,linkResumo,type Leitura,type FichaLivro as Livro} from "./dados";
 
@@ -10,6 +10,10 @@ const MAX_FILEIRA=18;
 // O navegador pode considerar visível um botão com apenas alguns pixels na faixa.
 // Mova só a faixa horizontal, sem reposicionar a página ao trocar de foco.
 function revelarFoco({target,currentTarget}:FocusEvent<HTMLDivElement>){
+  alinharFaixa(target,currentTarget);
+}
+
+function alinharFaixa(target:Element,currentTarget:HTMLElement){
   if(!target.matches(":focus-visible")||currentTarget.scrollWidth<=currentTarget.clientWidth)return;
   const faixa=currentTarget.getBoundingClientRect(),item=target.getBoundingClientRect();
   const comSetas=currentTarget.classList.contains("bbc-fileira__trilho")&&matchMedia("(min-width:860px) and (hover:hover)").matches;
@@ -18,6 +22,13 @@ function revelarFoco({target,currentTarget}:FocusEvent<HTMLDivElement>){
   if(esquerda<0||direita>0)currentTarget.scrollLeft+=esquerda<0?Math.floor(esquerda):Math.ceil(direita);
 }
 
+function revelarAposMudanca(catalogo:HTMLElement|null){
+  const alvo=document.activeElement;
+  if(!alvo||!catalogo?.contains(alvo)||!alvo.matches(":focus-visible"))return;
+  const faixa=alvo.closest<HTMLElement>(".bbc-filtros,.bbc-fileira__trilho");
+  alvo.scrollIntoView({block:"nearest",inline:"nearest",behavior:"instant"});
+  if(faixa)alinharFaixa(alvo,faixa);
+}
 
 export type PropsCatalogo={
   livros:Livro[];filtrados:Livro[];ativos:boolean;area:string;busca:string;
@@ -29,19 +40,45 @@ export type PropsCatalogo={
 export function Catalogo({livros,filtrados,ativos,area,busca,leituraDe,favoritos,questoes,erros,aoArea,aoLimpar,aoLista,aoAbrir}:PropsCatalogo){
   const tela=useMemo(()=>typeof matchMedia==="undefined"?null:matchMedia("(max-width:859px)"),[]);
   const [estreita,definirEstreita]=useState(!!tela?.matches);
+  const catalogo=useRef<HTMLElement>(null);
+  const atalho=useRef<HTMLButtonElement>(null);
+  const reposicionar=useRef(false);
   useEffect(()=>{
-    const ajustar=()=>definirEstreita(!!tela?.matches);
+    let largura=window.innerWidth,quadro=0;
+    const ajustar=()=>{
+      // O atalho muda de posição no DOM para respeitar a ordem de Tab.
+      reposicionar.current=!!atalho.current?.matches(":focus-visible");
+      definirEstreita(!!tela?.matches);
+    };
+    const redimensionar=()=>{
+      if(largura===window.innerWidth)return;
+      largura=window.innerWidth;
+      cancelAnimationFrame(quadro);
+      quadro=requestAnimationFrame(()=>revelarAposMudanca(catalogo.current));
+    };
     tela?.addEventListener("change",ajustar);
-    return ()=>tela?.removeEventListener("change",ajustar);
+    window.addEventListener("resize",redimensionar);
+    return ()=>{
+      tela?.removeEventListener("change",ajustar);
+      window.removeEventListener("resize",redimensionar);
+      cancelAnimationFrame(quadro);
+    };
   },[tela]);
-  const lista=<button type="button" className="bbc-filtro bbc-filtro--lista" onClick={aoLista}><List size={15}/> Lista e filtros</button>;
+  useLayoutEffect(()=>{
+    if(!reposicionar.current)return;
+    reposicionar.current=false;
+    if(document.activeElement!==document.body)return;
+    atalho.current?.focus({preventScroll:true});
+    revelarAposMudanca(catalogo.current);
+  },[estreita]);
+  const lista=<button ref={atalho} type="button" className="bbc-filtro bbc-filtro--lista" onClick={aoLista}><List size={15}/> Lista e filtros</button>;
   const continuar=useMemo(()=>livros.map(l=>({l,r:leituraDe(l)})).filter(x=>estadoDe(x.r)==="andamento")
     .sort((a,b)=>b.r!.em-a.r!.em).slice(0,12),[livros,leituraDe]);
   const cobrados=useMemo(()=>novosPrimeiro(livros.filter(l=>questoes(l)>0).sort((a,b)=>questoes(b)-questoes(a))).slice(0,MAX_FILEIRA),[livros,questoes]);
   const areas=useMemo(()=>gruposDaEstante(livros),[livros]);
   const cartao=(l:Livro,extra?:string)=><CartaoResumo key={l.id} livro={l} leitura={leituraDe(l)} favorito={favoritos.includes(l.id)} questoes={questoes(l)} extra={extra} aoAbrir={aoAbrir}/>;
   const plural=(n:number)=>n+(n===1?" resumo":" resumos");
-  return <section className="bbc" id="bb-resultados" aria-label="Resumos">
+  return <section ref={catalogo} className="bbc" id="bb-resultados" aria-label="Resumos">
     {continuar.length>0&&!ativos&&<Fileira titulo="Continuar lendo" apoio="Do parágrafo em que você parou." guia="continuar" largo>
       {continuar.map(({l,r})=><CartaoContinuar key={l.id} livro={l} leitura={r}/>)}
     </Fileira>}
