@@ -366,3 +366,6 @@ main:has(.ped-sessao[data-espaco=compacto]){padding-top:8px}
 }
 .ped-janela .ped-pausa-local{margin:0 0 16px;line-height:1.5}
 .ped-janela .ped-pausa-local + .ped-linha button{min-height:44px}
+
+.ped-sessao .ped-aviso-entrega{padding:8px 12px 14px}
+.ped-sessao .ped-aviso-entrega button{min-height:44px}

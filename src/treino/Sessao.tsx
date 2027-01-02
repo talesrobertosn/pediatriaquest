@@ -96,6 +96,9 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   });
   const [agora, relogio] = useState(Date.now);
   const [erro, falhou] = useState(false);
+  const [falhaEntrega,definirFalhaEntrega]=useState(false);
+  const emEntrega=useRef(0);
+  const repetirEntrega=useRef<HTMLButtonElement>(null);
   const cota=usarCota("questao");
   const [liberado,liberar]=useState<{acao:"confirmar"|"finalizar"|"desmarcar";ids:string[]}|null>(null);
   const [modal, exibir] = useState<Modal | null>(null);
@@ -181,6 +184,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     relogio(instante);
     atual.current=salvo;
     encerrada.current=salvo.fim;
+    if(salvo.fim)definirFalhaEntrega(false);
     salvar(salvo);exibir(null);revisar(false);
     return true;
   }
@@ -188,17 +192,30 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     if(estado!==atual.current||conferirOutraAba())return false;
     const mudou=atual.current!==novo||baseDaPausa.current!==null;
     const base=novo.pausada?(baseDaPausa.current??JSON.stringify(ler<Estado|null>(armazenamento,null))):null;
+    try {
+      localStorage.setItem(armazenamento,JSON.stringify(novo));
+      baseDaPausa.current=null;
+      falhou(false);
+    }catch{
+      falhou(true);
+      // A outra aba precisa enxergar o fim antes de liberar o histórico.
+      if(simulado&&novo.fim&&!estado.fim){definirFalhaEntrega(true);return false}
+      baseDaPausa.current=base;
+      atual.current=novo;
+      salvar(novo);
+      return true;
+    }
     atual.current=novo;
     salvar(novo);
-    try { localStorage.setItem(armazenamento,JSON.stringify(novo)); baseDaPausa.current=null; falhou(false);
-      if(mudou&&!soLer&&!avulsa)marcarRetomada(chave,novo,titulo||questoes[0].prova.nome); }
-    catch { baseDaPausa.current=base; falhou(true); }
+    if(mudou&&!soLer&&!avulsa){
+      try{marcarRetomada(chave,novo,titulo||questoes[0].prova.nome)}catch{falhou(true)}
+    }
     return true;
   }
   /** Fecha a conta do tempo até `data`. Aba escondida não conta como tempo na questão. */
-  function marcarTempo(data:number){
+  function marcarTempo(data:number,consumir=true){
     const o=oculto.current,ms=o.ms+(o.desde?tempoOculto(estado,o.desde,data):0);
-    o.ms=0;if(o.desde)o.desde=data;
+    if(consumir){o.ms=0;if(o.desde)o.desde=data}
     return cronometrar(estado,q,data,ms);
   }
   useEffect(()=>{
@@ -209,6 +226,8 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
         const instante=Date.now();
         o.desde=instante;
         if(!simulado||soLer||!limite||fim||pausada||estado!==atual.current||!vigente())return;
+        // Não troque o estado que a entrega aguarda para confirmar.
+        if(emEntrega.current)return;
         if(!podeSalvarAoOcultar(estado,ler<Estado|null>(armazenamento,null)))return;
         const novo=marcarTempo(instante);
         if(novo.decorrido>estado.decorrido)gravar({...novo,ocultadaEm:instante});
@@ -232,10 +251,13 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     window.addEventListener("storage",receber);
     return ()=>{montada.current=false;window.removeEventListener("storage",receber)};
   },[armazenamento]);
-  function entregar(acao:()=>void){
-    void entregarUmaVez(armazenamento,()=>{
-      if(montada.current&&estado===atual.current&&!conferirOutraAba())acao();
-    })?.catch(()=>falhou(true));
+  async function entregar(acao:()=>void){
+    emEntrega.current++;
+    try{
+      await entregarUmaVez(armazenamento,()=>{
+        if(montada.current&&estado===atual.current&&!conferirOutraAba())acao();
+      });
+    }catch{falhou(true)}finally{emEntrega.current--}
   }
   function trocar(parcial:Item) {
     gravar({...estado,itens:{...itens,[q.id]:{...item,...parcial}}});
@@ -344,11 +366,18 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
       if(gravar({...estado,itens:{...itens,[q.id]:novo}})) registrar([confirmar(q,novo,modo,Date.now())]);
     });
   }
+  useLayoutEffect(()=>{
+    const botao=repetirEntrega.current;
+    if(!botao)return;
+    botao.focus({preventScroll:true});
+    botao.scrollIntoView({block:"center",behavior:"instant"});
+  },[falhaEntrega,pausada]);
   function concluir(){exibir(null);comCota("finalizar",porEntregar)}
   function finalizar(permitidas?:Set<string>) {
-    if (encerrada.current) return;
+    if (encerrada.current||pausada) return;
     const data=Date.now();
-    const novo=marcarTempo(data);
+    // Se a gravação falhar, a próxima tentativa ainda precisa descontar a ausência.
+    const novo=marcarTempo(data,false);
     const pendentes = questoes.filter(v=>novo.itens[v.id]?.valor?.trim() && !novo.itens[v.id].enviada && (!permitidas||permitidas.has(v.id)));
     const lote=pendentes.filter(v=>!autoavaliavel(v)).map(v=>confirmar(v,novo.itens[v.id],modo,data));
     for (const v of pendentes) novo.itens[v.id]={...novo.itens[v.id],enviada:true};
@@ -356,6 +385,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     if(permitidas) for(const id of porEntregar) if(!permitidas.has(id)&&questoes.find(v=>v.id===id)?.prova.tipo!=="discursiva") novo.itens[id]={...novo.itens[id],valor:""};
     if(!gravar({...novo,fim:true,pausada:false}))return;
     encerrada.current=true;
+    definirFalhaEntrega(false);
     if (!simulado) for (const v of pendentes) lembrarPosicao(v,validarOrdem(v,estado.ordens?.[v.id]),data);
     if (lote.length) registrar(lote);
     exibir(null); verResultado();
@@ -563,7 +593,10 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
       <strong role="status">{pomo.aviso}</strong>
     </div>}
     {cota.janela}
-    {erro && !pausada && <p role="alert">Não foi possível salvar esta sessão neste navegador.</p>}
+    {!pausada&&(falhaEntrega||erro)&&<div role="alert" className="ped-linha ped-aviso-entrega">
+      {falhaEntrega?"Não foi possível salvar a entrega neste navegador.":"Não foi possível salvar esta sessão neste navegador."}
+      {simulado&&!fim&&(falhaEntrega||esgotado)&&<button ref={repetirEntrega} className="ped-principal" onClick={concluir}>Tentar entregar novamente</button>}
+    </div>}
     <div className={lateral ? "ped-paineis" : undefined}>
       <div className="ped-texto" style={{"--ped-fonte":fonte/100} as CSSProperties}>
         <div className="ped-palco" ref={palco}>
