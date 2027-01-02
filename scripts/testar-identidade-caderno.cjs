@@ -5,7 +5,7 @@ const livro={id:"z",titulo:"Z",arquivo:"z.json",area:"X",volume:1,subtemas:[],co
 const texto="## X"+"\n\nX".repeat(180)
 const marca={id:"M1",cor:"verde",nota:"",ancora:{capitulo:"z",versao:1,trechos:[{bloco:"b32",inicio:0,fim:1,exato:"X"}],prefixo:"",sufixo:""}}
 async function testar(b,width,tema){
- const c=await b.newContext({viewport:{width,height:844},serviceWorkers:"block",reducedMotion:"reduce"})
+ const c=await b.newContext({viewport:{width,height:844},hasTouch:true,serviceWorkers:"block",reducedMotion:"reduce"})
  try{
   const p=await c.newPage(),outra=await c.newPage()
   c.setDefaultTimeout(5000)
@@ -134,6 +134,46 @@ async function testar(b,width,tema){
   await p.keyboard.press("ArrowRight")
   assert.equal(await nota.textContent(),"R8")
   assert.equal(await destino(),segundo)
+  const caixa=p.locator(".bb-revisao")
+  const verificarTopo=async()=>{
+   await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))))
+   assert.deepEqual(await caixa.evaluate(el=>[el.scrollTop,el.contains(document.activeElement)]),[0,true])
+  }
+  const voltar=async()=>{
+   await caixa.locator("button").first().press("Enter")
+   await verificarTopo()
+   assert.equal(await caixa.locator("button").first().isDisabled(),true)
+  }
+  await voltar()
+  await p.keyboard.press("Escape")
+  // No mesmo destaque, preservar a leitura. No próximo, começar pelo topo.
+  await outra.evaluate(()=>{
+   for(const id of ["z","zz"]){
+    const k="ped:leitor:v1:"+id
+    const lista=JSON.parse(localStorage[k])
+    lista[0].nota=(id+" ").repeat(2400)
+    localStorage[k]=JSON.stringify(lista)
+   }
+  })
+  await p.waitForFunction(()=>[...document.querySelectorAll(".bb-nota-item textarea")].every(el=>el.value.length>2000))
+  await abrir.click()
+  await verificarTopo()
+  await caixa.evaluate(el=>el.scrollTop=200)
+  await outra.evaluate(()=>localStorage.removeItem("ped:leitor:v1:zz"))
+  await p.locator(".bb-nota-item").nth(1).waitFor({state:"detached"})
+  assert.equal(await caixa.evaluate(el=>el.scrollTop),200)
+  await outra.evaluate(m=>localStorage["ped:leitor:v1:zz"]=JSON.stringify([
+   {...m,nota:"Z ".repeat(2400),favorita:true,ancora:{...m.ancora,capitulo:"zz"}}
+  ]),marca)
+  await p.locator(".bb-nota-item").nth(1).waitFor()
+  await p.keyboard.press("ArrowRight")
+  await verificarTopo()
+  await voltar()
+  await caixa.locator(".bb-botao-ler").tap()
+  await verificarTopo()
+  assert.equal(await destino(),segundo)
+  await p.keyboard.press("Escape")
+  assert.equal(await abrir.evaluate(el=>el===document.activeElement),true)
   console.log(width,tema,"OK")
  }finally{await c.close()}
 }
