@@ -253,6 +253,12 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     if(consumir){o.ms=0;if(o.desde)o.desde=data}
     return cronometrar(estado,q,data,ms);
   }
+  function guardarTempoSimulado(instante:number){
+    if(!simulado||soLer||!limite||fim||pausada||estado!==atual.current||!vigente())return;
+    if(!podeSalvarAoOcultar(estado,ler<Estado|null>(armazenamento,null)))return;
+    const novo=marcarTempo(instante);
+    if(novo.decorrido>estado.decorrido)gravar({...novo,ocultadaEm:instante});
+  }
   useEffect(()=>{
     function mudou(){
       const o=oculto.current;
@@ -260,12 +266,8 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
         if(o.desde)return;
         const instante=Date.now();
         o.desde=instante;
-        if(!simulado||soLer||!limite||fim||pausada||estado!==atual.current||!vigente())return;
         // Não troque o estado que a entrega aguarda para confirmar.
-        if(emEntrega.current)return;
-        if(!podeSalvarAoOcultar(estado,ler<Estado|null>(armazenamento,null)))return;
-        const novo=marcarTempo(instante);
-        if(novo.decorrido>estado.decorrido)gravar({...novo,ocultadaEm:instante});
+        if(!emEntrega.current)guardarTempoSimulado(instante);
       }else {
         if(conferirOutraAba())return;
         const instante=Date.now();
@@ -615,7 +617,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     {comFolha&&<FolhaRespostas questoes={questoes} titulo={titulo}/>}
     <div className="ped-topo" ref={barra}>
       <div className="ped-linha ped-barra">
-        <button aria-label={voltarPara?"Voltar "+(veioDoResumo?"ao resumo":"à questão anterior"):"Sair da sessão"} onClick={()=>{ if(ativo) pomo.pausar(); if (!fim && !simulado) gravar({...marcarTempo(Date.now()),pausada:!avulsa}); if(voltarPara)history.back();else sair(); }}><ArrowLeft/><span className="ped-largo">{voltarPara??"Sair"}</span></button>
+        <button aria-label={voltarPara?"Voltar "+(veioDoResumo?"ao resumo":"à questão anterior"):"Sair da sessão"} onClick={()=>{ if(ativo) pomo.pausar(); if(simulado) guardarTempoSimulado(Date.now()); else if(!fim) gravar({...marcarTempo(Date.now()),pausada:!avulsa}); if(voltarPara)history.back();else sair(); }}><ArrowLeft/><span className="ped-largo">{voltarPara??"Sair"}</span></button>
         <h1 ref={topo} tabIndex={-1}><span className="ped-largo">{fim?"Revisão":simulado?"Simulado":avulsa?"Questão":revisao?"Revisão":"Treino"}</span>{!avulsa&&<span className="ped-posicao">{pos+1} de {total}</span>}</h1>
         {!avulsa&&<span className="ped-viva" data-destaque={!!(avisoTempo||elogio)}>{viva?<>{avisoTempo?<Clock/>:(elogio||seguidas>=3)&&<Flame/>}{viva}</>:feitas+" de "+total+" respondidas"}</span>}
         <span className="ped-oculto" role="status" aria-live="polite">{avisoTempo||elogio}</span>

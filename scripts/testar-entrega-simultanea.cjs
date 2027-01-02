@@ -29,14 +29,17 @@ window.preparar=()=>gravar(chaveDados,acrescentar(lerDados(),[{id:"z:0",data:1,s
 const orig=Storage.prototype.setItem
 Storage.prototype.setItem=function(k,v){if(window.bloquear&&k===chaveDados)throw new DOMException("Z","QuotaExceededError");return orig.call(this,k,v)}
 ${parte.replace(/const lote=pendentes[^;]+;/,'const lote=[{id:"z:1",data,segundos:novo.itens[q.id]?.tempo/1000}];')}
+ const voltarPara=null,veioDoResumo=false
  window.api={estado,armazenamento,concluir}
  if(estado.fim)window.viuFim=true
  return <div className="ped-sessao">
+ ${s.split("\n").find(x=>x.includes('aria-label={voltarPara?')).replace('<ArrowLeft/>','')}
  ${trecho('    {!pausada&&(falhaEntrega||erro)', '    <div className={lateral')}
  <div style={{height:1700}}/>
  </div>
 }
-createRoot(document.body).render(<Caderno questoes={[{id:"z:1",prova:{}},{id:"z:2",prova:{}}]} dados={{historico:[]}} modo="simulado" chave={chaveZ} registrar={contar} titulo="Z" minutos={1} soLer={false}/>)`
+const root=createRoot(document.body)
+function montar(){root.render(<Caderno sair={()=>root.render(<button id="volta" onClick={montar}>Z</button>)} questoes={[{id:"z:1",prova:{}},{id:"z:2",prova:{}}]} dados={{historico:[]}} modo="simulado" chave={chaveZ} registrar={contar} titulo="Z" minutos={1} soLer={false}/>)};montar()`
 const js=esbuild.buildSync({stdin:{contents:app,resolveDir:raiz,loader:'tsx'},loader:{'.webp':'empty','.png':'empty','.css':'empty'},bundle:true,write:false,jsx:'automatic',define:{"import.meta.env":"{}",'process.env.NODE_ENV':'"production"'}}).outputFiles[0].text
 ;(async()=>{
 const b=await chromium.launch({executablePath:process.env.CHROME||"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"})
@@ -211,4 +214,53 @@ for(const caso of ["espera","recusa","observadora"]){
  console.log(caso,"aprovado")
  await c.close()
 }
+// Uma aba distinta mantém a chave ocupada além do tempo de espera.
+await Promise.all([false,true].flatMap(prazo=>[false,true].map(async sair=>{
+ const c=await b.newContext({serviceWorkers:"block",viewport:{width:390,height:844}})
+ try{
+ await c.route("**/*",r=>r.fulfill({contentType:"text/html",body:"<body></body>"}))
+ const abrir=async()=>{
+ const a=await c.newPage();await a.goto("http://localhost:5199/")
+ await a.evaluate(()=>{window.eventos=0;window.addEventListener("ped:alteracao",()=>window.eventos++)})
+ await a.addScriptTag({content:js});await a.waitForFunction(()=>!!window.tick||window.api?.estado.fim,null,{timeout:4000})
+ return a}
+ const p=await abrir(),q=await c.newPage();await q.goto('http://localhost:5199/')
+ const chave=await p.evaluate(()=>{window.preparar();return api.armazenamento})
+ await q.evaluate(k=>{navigator.locks.request('ped:entrega:'+k,()=>new Promise(ok=>window.soltar=ok))},chave)
+ await q.waitForFunction(()=>!!window.soltar)
+ await p.evaluate(v=>{window.t(v?60:50);if(v)window.tick();else api.concluir()},prazo)
+ await p.waitForFunction(async()=>(await navigator.locks.query()).pending.length===1)
+ const medir=()=>p.evaluate(async()=>[api.estado.fim,ler().map(t=>t.segundos),eventos,!!document.querySelector('[role=alert] button'),(await navigator.locks.query()).pending.length])
+ const repetir=p.locator('[role=alert] button')
+ await repetir.waitFor({timeout:8500})
+ assert.deepEqual(await medir(),[false,[7],0,true,0])
+ assert.ok(await repetir.evaluate(e=>e===document.activeElement))
+ if(sair){
+ const botao=p.getByRole("button",{name:"Sair da sessão"})
+ await botao.focus();await p.keyboard.press("Enter")
+ await p.locator("#volta").waitFor({timeout:2000})
+ await p.locator("#volta").press("Enter")
+ await botao.waitFor({timeout:2000})
+ await p.waitForTimeout(150)
+ }
+ // A reabertura após o prazo agenda uma nova entrega. A antiga já saiu.
+ if(sair&&prazo)await p.waitForFunction(async()=>(await navigator.locks.query()).pending.length===1)
+ assert.equal((await medir())[4],sair&&prazo?1:0)
+ await q.evaluate(()=>soltar())
+ await p.waitForTimeout(220)
+ const liberada=await medir()
+ if(!(sair&&prazo)){
+ assert.equal(liberada[0],false)
+ if(liberada[3])await p.locator('[role=alert] button').click()
+ else await p.evaluate(()=>api.concluir())
+ }
+ await p.waitForFunction(()=>api.estado.fim,null,{timeout:3000})
+ const nova=await abrir()
+ const final=await nova.evaluate(()=>[api.estado.fim,api.estado.decorrido,api.estado.itens['z:1']?.tempo,ler().map(t=>t.segundos)])
+ const ms=prazo?60000:50000
+ assert.deepEqual(final,[true,ms,ms,[7,ms/1000]])
+ assert.equal(await p.evaluate(()=>eventos),1)
+ console.log("Espera nativa aprovada",{prazo,sair})
+ }finally{await c.close()}
+})))
 }finally{await b.close()}})().catch(e=>{console.error(e.message.slice(0,220));process.exitCode=1})
