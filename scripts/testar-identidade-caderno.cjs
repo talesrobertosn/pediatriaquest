@@ -37,6 +37,33 @@ async function testar(b,width,tema){
   const alternar=n=>linhas.nth(n).locator("button[aria-pressed]").click()
   await p.getByRole("button",{name:"Favoritos",exact:true}).click()
   const abrir=p.locator(".bb-caderno__acoes .bb-botao-ler")
+  // O histórico guarda só o identificador da entrada. A outra aba segue sem filtros.
+  const busca=p.locator(".bb-caderno__busca input")
+  if(width===390)await p.setViewportSize({width,height:420})
+  await busca.fill("N2")
+  for(const seletor of [".bb-nota-item__acoes a",".bb-nota-item__onde a",".bb-revisao a"]){
+   const revisando=seletor===".bb-revisao a"
+   if(revisando)await abrir.click()
+   const origem=p.locator(seletor)
+   const href=await origem.getAttribute("href")
+   if(!revisando)await origem.evaluate(el=>window.scrollBy(0,el.getBoundingClientRect().bottom-innerHeight+2))
+   await origem.press("Enter")
+   await p.locator(".lr-rolagem").waitFor()
+   await p.goBack()
+   const alvo=p.locator(revisando?".bb-nota-item__acoes a":seletor)
+   await alvo.waitFor()
+   assert.equal(await busca.inputValue(),"N2")
+   assert.equal(await alvo.getAttribute("href"),href)
+   assert.equal(await alvo.evaluate(el=>{
+    const r=el.getBoundingClientRect()
+    return el===document.activeElement&&el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))
+   }),true)
+   assert.equal(await p.getByRole("button",{name:"Favoritos",exact:true}).getAttribute("aria-pressed"),"true")
+   assert.equal(await p.evaluate(()=>JSON.stringify(history.state).includes("N2")||location.href.includes("N2")),false)
+   assert.equal(await linhas.count(),3)
+  }
+  if(width===390)await p.setViewportSize({width,height:844})
+  await busca.fill("")
   await abrir.click()
   await p.keyboard.press("ArrowRight")
   const nota=p.locator(".bb-revisao__nota")

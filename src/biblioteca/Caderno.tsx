@@ -3,9 +3,9 @@ import {Retrato} from "../componentes/Retrato";
 import {usarFocoModal} from "../componentes/usarFocoModal";
 import gigiCaderno from "../arte/turma/caderno-gigi.webp";
 import tataLivros from "../arte/turma/biblioteca-vazia-tata.webp";
-import {useEffect,useLayoutEffect,useMemo,useRef,useState,type CSSProperties} from "react";
+import {useEffect,useLayoutEffect,useMemo,useRef,useState,type CSSProperties,type MouseEvent} from "react";
 import {ChevronLeft,ChevronRight,Download,NotebookPen,Search,Star,Trash2} from "lucide-react";
-import {gravar} from "../treino/historico";
+import {vigiarConta,gravar} from "../treino/historico";
 import {cores,type Marca} from "./leitor/texto";
 import {idDeLeitura,urlLongo,areaDoCatalogo,areasNaEstante,chaveMarcas,estadoDe,leituraDe,lerMarcas,normal,parouEm,pctDe,linkResumo,urlResumo,usarEstante,type FichaLivro as Livro} from "./dados";
 import {Capa} from "./Estante";
@@ -36,14 +36,27 @@ export function exportarCaderno(itens:Item[]){
   return linhas.join("\n");
 }
 
+type Filtro=""|"notas"|"favoritos";
+type Ordem="resumo"|"recentes";
+type Retorno={
+  mesmaConta:ReturnType<typeof vigiarConta>;busca:string;area:string;cor:string;so:Filtro;ordem:Ordem;
+  marca:string;titulo:boolean;topo:number;entrada:number;
+};
+// Só a última saída para o leitor, em memória nesta aba. A busca pode conter uma nota.
+let retorno:Retorno|undefined;
+function lerRetorno(){
+  if(retorno?.mesmaConta()&&history.state?.pedCaderno===retorno.entrada)return retorno;
+}
+
 export function Caderno({livros}:{livros:Livro[]}){
   const est=usarEstante();
   const [versao,atualizar]=useState(0);
-  const [busca,buscar]=useState("");
-  const [area,escolher]=useState("");
-  const [cor,colorir]=useState("");
-  const [so,filtrar]=useState<""|"notas"|"favoritos">("");
-  const [ordem,ordenar]=useState<"resumo"|"recentes">("resumo");
+  const [volta]=useState(lerRetorno);
+  const [busca,buscar]=useState(volta?.busca??"");
+  const [area,escolher]=useState(volta?.area??"");
+  const [cor,colorir]=useState(volta?.cor??"");
+  const [so,filtrar]=useState<Filtro>(volta?.so??"");
+  const [ordem,ordenar]=useState<Ordem>(volta?.ordem??"resumo");
   const [chaveEmRevisao,selecionar]=useState<string|null>(null);
   const [desfazer,guardar]=useState<{id:string;marca:Marca;indice:number}|null>(null);
   const [rascunhos,definirRascunhos]=useState(new Map<string,string>());
@@ -58,6 +71,14 @@ export function Caderno({livros}:{livros:Livro[]}){
     foco.current=null;
     (destino??buscaRef.current)?.focus();
   });
+  const prepararVolta=(e:MouseEvent<HTMLAnchorElement>,i:Item,titulo=false)=>{
+    if(e.defaultPrevented||e.button||e.ctrlKey||e.shiftKey||e.metaKey||e.altKey)return;
+    const entrada=Date.now();
+    try{
+      history.replaceState({...history.state,pedCaderno:entrada},"");
+      retorno={entrada,mesmaConta:vigiarConta(),busca,area,cor,so,ordem,marca:chaveNota(i),titulo,topo:window.scrollY};
+    }catch{ /* A navegação continua mesmo sem acesso ao histórico. */ }
+  };
   const [falha,avisar]=useState("");
   const versoes=useMemo(()=>livros.flatMap(l=>{
     const longo=l.aprofundamento;
@@ -150,6 +171,16 @@ export function Caderno({livros}:{livros:Livro[]}){
   },[modal,revisao]);
   const bibliotecaRef=useRef<HTMLAnchorElement>(null);
   useLayoutEffect(()=>{
+    if(!volta)return;
+    const linha=campos.current.get(volta.marca)?.closest("li");
+    const link=linha?.querySelector<HTMLAnchorElement>(volta.titulo?".bb-nota-item__onde a":".bb-nota-item__acoes a");
+    const alvo=link??buscaRef.current??bibliotecaRef.current;
+    window.scrollTo({top:volta.topo,behavior:"instant"});
+    alvo?.focus({preventScroll:true});
+    // Respeita o espaço reservado às barras fixas sem deslocar um alvo já visível.
+    alvo?.scrollIntoView({block:"nearest",behavior:"instant"});
+  },[volta]);
+  useLayoutEffect(()=>{
     if(chaveEmRevisao===null||revisao>=0)return;
     selecionar(null);
     // Sem resultados, o botão que abriu a revisão fica desabilitado ou desaparece.
@@ -202,7 +233,7 @@ export function Caderno({livros}:{livros:Livro[]}){
       <p className="bb-achados" role="status"><b>{itens.length}</b> de {todos.length} {botaoDesfazer}</p>
       {!itens.length&&<p className="bb-caderno__nada">Nenhum destaque com esses filtros.</p>}
       <ul className="bb-notas">{itens.map(i=><li key={chaveNota(i)} className="bb-nota-item" data-cor={i.marca.cor} style={{"--capa":i.livro.cor} as CSSProperties}>
-        <p className="bb-nota-item__onde"><a href={link(i.livro,i.marca.ancora.trechos[0].bloco)}>{i.livro.titulo}</a><span>{i.secao}</span></p>
+        <p className="bb-nota-item__onde"><a onClick={e=>prepararVolta(e,i,true)} href={link(i.livro,i.marca.ancora.trechos[0].bloco)}>{i.livro.titulo}</a><span>{i.secao}</span></p>
         <blockquote><span>{i.texto}</span></blockquote>
         <textarea ref={el=>{if(el)campos.current.set(chaveNota(i),el);else campos.current.delete(chaveNota(i))}}
           rows={i.marca.nota?2:1} aria-label="Nota" placeholder="Escrever uma nota" value={notaVisivel(i)} onChange={e=>mudar(i,{nota:e.target.value})}/>
@@ -212,7 +243,7 @@ export function Caderno({livros}:{livros:Livro[]}){
         </p>}
         <p className="bb-nota-item__acoes">
           <button type="button" aria-pressed={!!i.marca.favorita} onClick={()=>mudar(i,{favorita:!i.marca.favorita})}><Star size={15} fill={i.marca.favorita?"currentColor":"none"}/> {i.marca.favorita?"Favorito":"Favoritar"}</button>
-          <a href={link(i.livro,i.marca.ancora.trechos[0].bloco)}>Abrir no resumo <ChevronRight size={14}/></a>
+          <a onClick={e=>prepararVolta(e,i)} href={link(i.livro,i.marca.ancora.trechos[0].bloco)}>Abrir no resumo <ChevronRight size={14}/></a>
           <button type="button" onClick={()=>mudar(i,null)} aria-label="Remover o destaque"><Trash2 size={15}/> Remover</button>
         </p>
       </li>)}</ul>
@@ -227,7 +258,7 @@ export function Caderno({livros}:{livros:Livro[]}){
         {rascunhos.has(chaveNota(atual))&&<p role="status">Nota não salva neste navegador.</p>}
         <div className="bb-revisao__acoes">
           <button type="button" className="bb-botao-linha" disabled={revisao<=0} onClick={()=>revisar(revisao-1)}><ChevronLeft size={16}/> Anterior</button>
-          <a className="bb-botao-texto" href={link(atual.livro,atual.marca.ancora.trechos[0].bloco)}>Abrir no resumo</a>
+          <a className="bb-botao-texto" onClick={e=>prepararVolta(e,atual)} href={link(atual.livro,atual.marca.ancora.trechos[0].bloco)}>Abrir no resumo</a>
           {revisao<itens.length-1?<button type="button" className="bb-botao-ler" onClick={()=>revisar(revisao+1)}>Próximo <ChevronRight size={16}/></button>
             :<button type="button" className="bb-botao-ler" onClick={()=>revisar(-1)}>Concluir</button>}
         </div>
