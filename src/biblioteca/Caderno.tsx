@@ -60,7 +60,7 @@ export function Caderno({livros}:{livros:Livro[]}){
   const [so,filtrar]=useState<Filtro>(volta?.so??"");
   const [ordem,ordenar]=useState<Ordem>(volta?.ordem??"resumo");
   const [chaveEmRevisao,selecionar]=useState<string|null>(null);
-  const [desfazer,guardar]=useState<{id:string;marca:Marca;indice:number}|null>(null);
+  const [desfazer,guardar]=useState<{id:string;marca:Marca;indice:number;rascunho?:Rascunho}|null>(null);
   const [rascunhos,definirRascunhos]=useState(()=>pendencias?.mesmaConta()?pendencias.notas:new Map<string,Rascunho>());
   useLayoutEffect(()=>{
     pendencias=undefined;
@@ -201,7 +201,7 @@ export function Caderno({livros}:{livros:Livro[]}){
     const ok=salvar(id,lista);
     if(m===null&&ok){
       foco.current="desfazer";
-      guardar({id,marca,indice});
+      guardar({id,marca,indice,rascunho:rascunhos.get(chave)});
     }
     if(ok&&m?.nota!==undefined&&rascunhos.has(chaveNota(i)))foco.current=chaveNota(i);
     if(m?.nota!==undefined||(m===null&&ok)){
@@ -223,7 +223,10 @@ export function Caderno({livros}:{livros:Livro[]}){
       lista.splice(indice,0,marca);
       if(!salvar(id,lista))return;
     }
-    foco.current=JSON.stringify([id,marca.id]);
+    const chave=JSON.stringify([id,marca.id]);
+    const {rascunho}=desfazer;
+    if(rascunho)definirRascunhos(atuais=>atuais.has(chave)?atuais:new Map(atuais).set(chave,rascunho));
+    foco.current=chave;
     guardar(null);
   };
   const botaoDesfazer=desfazer&&<button ref={desfazerRef} className="bb-botao-linha" type="button" onClick={restaurar}>Desfazer a remoção</button>;
