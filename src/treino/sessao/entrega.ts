@@ -28,3 +28,15 @@ export function mudouDurantePausaLocal(atual:Estado,base:string|null,salvo:Estad
   return base!==null&&atual.pausada&&!atual.fim&&atual.assinatura===salvo.assinatura&&
     atual.criada===salvo.criada&&JSON.stringify(salvo)!==base;
 }
+
+export function tempoSalvoMaisRecente(atual:Estado,salvo:Estado){
+  return !atual.fim&&!atual.pausada&&!!atual.limite&&atual.assinatura.startsWith("simulado:")&&
+    atual.assinatura===salvo.assinatura&&atual.criada===salvo.criada&&
+    (salvo.ocultadaEm??0)>(atual.ocultadaEm??0)&&salvo.decorrido>atual.decorrido;
+}
+
+// A página que está saindo não deve substituir uma edição feita em outra aba.
+export function podeSalvarAoOcultar(atual:Estado,salvo:Estado|null){
+  return !atual.fim&&!atual.pausada&&!!atual.limite&&atual.assinatura.startsWith("simulado:")&&
+    !!salvo&&JSON.stringify(atual)===JSON.stringify(salvo);
+}

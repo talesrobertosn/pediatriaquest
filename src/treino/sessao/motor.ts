@@ -41,6 +41,8 @@ export type Estado = {
   pausada:boolean;
   /** Distingue uma pausa seguida de retomada enquanto a outra aba dormia. */
   pausaEm?:number;
+  /** Último intervalo visível salvo antes de suspender a página. */
+  ocultadaEm?:number;
   assinatura:string;
   /** Quando a sessão começou. Sessões guardadas antes deste campo não o têm. */
   criada?:number;
