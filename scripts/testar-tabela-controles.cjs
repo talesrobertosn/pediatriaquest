@@ -12,7 +12,7 @@ async function conferir(b,width,tema){
   // Só marcadores neutros. A prévia e o corte são calculados pelo leitor.
   const livro={id:"z",arquivo:"z.json",titulo:"Z",area:"X",subtemas:[],referencias:["X"],ligacoes:[{secao:"X",questoes:["tep-2000:1"]}],
     secoes:[{id:"b0",titulo:"X",nivel:2}],abertura:{partes:1,blocos:8},minutos:1,palavras:12,volume:1,cor:"#12766C"}
-  const texto="# Z\n\n## X\n\n"+"Z\n\n".repeat(8)+"| 2000:1 | X | Y |\n|---|---|---|\n| A | B | C |\n\n| X | Y | Z |\n|---|---|---|\n| A | B | C |\n\n"+"Z\n\n".repeat(100)+"ZZ_FINAL"
+  const texto="# Z\n\n## X\n\n"+"Z\n\n".repeat(7)+"2000:1 ".repeat(10)+"\n\n| 2000:1 | X | Y |\n|---|---|---|\n| A | B | C |\n\n| X | Y | Z |\n|---|---|---|\n| A | B | C |\n\n"+"Z\n\n".repeat(100)+"ZZ_FINAL"
   await p.route("**/*",async r=>{
     const u=new URL(r.request().url())
     if(u.origin!==base||r.request().method()!=="GET")return r.abort()
@@ -31,6 +31,27 @@ async function conferir(b,width,tema){
   const corte=p.locator(".lr .corte-conta")
   await corte.waitFor()
   await p.evaluate(()=>document.fonts.ready)
+  // O botão seguinte não deve capturar o limite de toque da linha anterior.
+  const grupo=p.locator(".lr-pagina p").filter({has:p.locator("button.te-questao")}).first()
+  await grupo.evaluate(el=>el.scrollIntoView({block:"center",behavior:"instant"}))
+  const pontos=await grupo.evaluate(el=>[...el.querySelectorAll("button.te-questao")].map(botao=>{
+    const r=botao.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2
+    const acertos=Array.from({length:44},(_,i)=>botao.contains(document.elementFromPoint(x,y+i-21.5))).filter(Boolean).length
+    return {x,y,acertos}
+  }))
+  assert.equal(pontos.length,10)
+  assert(pontos.every(ponto=>ponto.acertos===44))
+  if(width<640){
+    assert(pontos.at(-1).y>pontos[0].y)
+    await grupo.evaluate(el=>el.addEventListener("click",e=>{
+      e.preventDefault()
+      e.stopPropagation()
+      el.dataset.atingido=String([...el.querySelectorAll("button")].indexOf(e.target.closest("button")))
+    },{capture:true,once:true}))
+    await p.touchscreen.tap(pontos[0].x,pontos[0].y+21.5)
+    assert.equal(await grupo.getAttribute("data-atingido"),"0")
+  }
+  if(process.env.CAPTURAS)await grupo.screenshot({path:process.env.CAPTURAS+"/grupo-"+width+"-"+tema+".png"})
   const alvo=p.locator(".te-tabela thead button.te-questao")
   await alvo.waitFor({state:"attached",timeout:4000})
   await alvo.evaluate(e=>e.scrollIntoView({block:"center",behavior:"instant"}))
