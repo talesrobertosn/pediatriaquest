@@ -74,17 +74,21 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   const nome = usarNome();
   const oculto = useRef({desde:document.visibilityState==="hidden"?Date.now():0,ms:0});
   const interrompida=useRef<string|null>(null);
+  function prepararRecuperacao(salvo:Estado){
+    // Só desfaça os envios desta tentativa. Preserve os anteriores e o relógio.
+    interrompida.current=JSON.stringify(salvo);
+    for(const id of salvo.recibo?.pendentes??[]){
+      if(Object.hasOwn(salvo.itens,id)&&salvo.itens[id])delete salvo.itens[id].enviada;
+    }
+    // A última marca de tempo da aba interrompida vale também para outras
+    // abas que voltarem do cache depois de o recibo já ter sido removido.
+    salvo.ocultadaEm=salvo.inicio;
+    delete salvo.recibo;
+    salvo.fim=false;
+  }
   const [estado, salvar] = useState(()=>{
     let salvo=abrir(armazenamento,questoes,modo,minutos);
-    if(simulado&&!soLer&&entregaIncompleta(salvo)){
-      // Só desfaça os envios desta tentativa. Preserve os anteriores e o relógio.
-      interrompida.current=JSON.stringify(salvo);
-      for(const id of salvo.recibo?.pendentes??[]){
-        if(Object.hasOwn(salvo.itens,id)&&salvo.itens[id])delete salvo.itens[id].enviada;
-      }
-      delete salvo.recibo;
-      salvo.fim=false;
-    }
+    if(simulado&&!soLer&&entregaIncompleta(salvo))prepararRecuperacao(salvo);
     if(avulsa&&salvo.itens[questoes[0].id]?.enviada){
       // Recarregar no mesmo dia mostra a resposta dada; em outro dia, a questão volta em branco.
       const ultima=dados.historico.filter(t=>t.id===questoes[0].id).at(-1);
@@ -192,6 +196,9 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     if(esperandoHistorico.current)return true;
     if(!entregaMaisRecente(atual.current,salvo)&&!pausaMaisRecente(atual.current,salvo)&&
        !tempoSalvoMaisRecente(atual.current,salvo)&&!mudouDurantePausaLocal(atual.current,baseDaPausa.current,salvo))return false;
+    return adotarSessao(salvo);
+  }
+  function adotarSessao(salvo:Estado){
     baseDaPausa.current=null;
     falhou(false);
     // O intervalo oculto anterior já foi contabilizado pelo aparelho que gravou.
@@ -291,9 +298,21 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   useEffect(()=>{
     montada.current=true;
     esquecerEscolha();
-    if(interrompida.current){
-      void entregarUmaVez(armazenamento,recuperarEntrega).catch(()=>{if(montada.current)definirFalhaEntrega(true)});
-    }else gravar(estado);
+    function recuperar(){
+      void entregarUmaVez(armazenamento,recuperarEntrega).catch(()=>{if(montada.current&&vigente())definirFalhaEntrega(true)});
+    }
+    if(interrompida.current)recuperar();
+    else gravar(estado);
+    function retornar(e:PageTransitionEvent){
+      // O cache de navegação restaura o componente sem passar pela inicialização.
+      if(!e.persisted||!simulado||soLer||!vigente()||atual.current.fim)return;
+      const salvo=abrir(armazenamento,questoes,modo,minutos);
+      if(!entregaIncompleta(salvo))return;
+      prepararRecuperacao(salvo);
+      adotarSessao(salvo);
+      definirFalhaEntrega(true);
+      recuperar();
+    }
     function receber(e:StorageEvent){
       if(esperandoHistorico.current&&e.key===chaveDoHistorico){conferirOutraAba();return}
       if(e.key!==armazenamento)return;
@@ -304,8 +323,9 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
         void entregarUmaVez(armazenamento,atualizar).catch(atualizar);
       }else conferirOutraAba();
     }
+    window.addEventListener("pageshow",retornar);
     window.addEventListener("storage",receber);
-    return ()=>{montada.current=false;window.removeEventListener("storage",receber)};
+    return ()=>{montada.current=false;window.removeEventListener("pageshow",retornar);window.removeEventListener("storage",receber)};
   },[armazenamento]);
   // A aba que escreveu o recibo pode ainda estar salvando. Releia na mesma
   // fila exclusiva da entrega, antes de permitir alterações ou nova tentativa.
@@ -313,10 +333,9 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     if(!montada.current||!vigente()||!interrompida.current)return;
     const salvo=abrir(armazenamento,questoes,modo,minutos);
     if(JSON.stringify(salvo)===interrompida.current&&entregaIncompleta(salvo)){
-      localStorage.setItem(armazenamento,JSON.stringify(estado));
-    }else if(!conferirOutraAba()&&JSON.stringify(salvo)!==JSON.stringify(estado)){
-      atual.current=salvo;
-      salvar(salvo);
+      localStorage.setItem(armazenamento,JSON.stringify(atual.current));
+    }else if(!conferirOutraAba()&&JSON.stringify(salvo)!==JSON.stringify(atual.current)){
+      adotarSessao(salvo);
     }
     interrompida.current=null;
   }
