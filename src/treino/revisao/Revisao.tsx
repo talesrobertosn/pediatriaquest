@@ -282,7 +282,7 @@ export function Revisao({questoes,dados,iniciar,registro,itens,agora,aoMudarRitm
 
     <section className="rv-secao rv-alvo" id="rv-aprendizado">
       {erroRetratos&&<p className="rv-folha rv-aviso" role="alert">Não foi possível salvar o histórico da fila de hoje neste navegador.</p>}
-      <Analise {...{registros:registrosDoFiltro,eventos,historico,mapa,plano,retratos,agora}} teto={ritmo.limite} aoDia={chave=>{mostrarDia({chave});irA("rv-calendario")}}/></section>
+      <Analise {...{registros:registrosDoFiltro,eventos,historico,mapa,plano,retratos,agora}} teto={ritmo.limite} aoDia={chave=>mostrarDia({chave})}/></section>
 
     <section className="rv-secao rv-alvo" id="rv-fila">
       <Cabeca titulo="Cada pendência, com o motivo" texto="Quando venceu, para quando está planejada e por que vale rever.">

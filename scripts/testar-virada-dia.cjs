@@ -272,12 +272,64 @@ async function testarDatas(p,js,evento){
   console.log(evento,esperados.length,"datas conferidas");
 }
 
+async function testarCalendario(p,js){
+  await p.evaluate(js);
+  const verificar=async (dia,atual=false)=>{
+    await estado(p);
+    const marcado=p.locator('.rv-cal__grade button[aria-pressed=true]');
+    assert.equal(await marcado.count(),1);
+    assert.equal(await marcado.isEnabled(),true);
+    assert.equal(await marcado.getAttribute("aria-current"),atual?"date":null);
+    const nome=new Date(dia+"T12:00:00Z").toLocaleDateString("pt-BR",{
+      timeZone:"America/Sao_Paulo",weekday:"long",day:"numeric",month:"long"
+    });
+    assert.ok((await marcado.getAttribute("aria-label")).startsWith(nome));
+    assert.ok((await p.locator(".rv-cal__data").textContent()).toLowerCase().startsWith(nome));
+  };
+  const clicar=seletor=>p.evaluate(s=>document.querySelector(s).click(),seletor);
+  const mes='.rv-cal__nav .cd-segmentos button:last-child';
+  const semana='.rv-cal__nav .cd-segmentos button:first-child';
+  const hoje='.rv-cal__nav span button:nth-child(2)';
+  const anterior='.rv-cal__nav span button:first-child';
+  await verificar("2027-01-31",true);
+  await p.clock.runFor(10400);
+  await verificar("2027-02-01",true);
+  await clicar(mes);
+  // Sexta-feira, com a segunda da mesma semana no ano anterior.
+  const atalho=p.locator(".rv-calor button:nth-last-child(32)");
+  await p.emulateMedia({reducedMotion:"reduce"});
+  for(const tecla of ["Enter","Space"]){
+    await atalho.focus();
+    await p.keyboard.press(tecla);
+    await verificar("2027-01-01");
+    assert.ok(await p.evaluate(()=>document.activeElement.matches('.rv-cal__grade button[aria-pressed=true]')));
+    await p.keyboard.press("Tab");
+    assert.equal(await p.evaluate(()=>document.activeElement.querySelector(".rv-cal__num")?.textContent),"2");
+  }
+  await clicar(semana);
+  await verificar("2027-01-01");
+  await clicar(mes);
+  await p.clock.setSystemTime(meia+dia+100);
+  await p.evaluate(()=>window.dispatchEvent(new Event("focus")));
+  await verificar("2027-01-01");
+  await clicar(hoje);
+  await verificar("2027-02-02",true);
+  for(let i=0;i<6;i++) await clicar(anterior);
+  await verificar("2026-08-04");
+  await clicar(semana);
+  await verificar("2026-08-04");
+  assert.ok(await p.locator(anterior).isDisabled());
+  await clicar(hoje);
+  await verificar("2027-02-02",true);
+  console.log("calendário semanal e mensal, histórico e limite inferior conferidos");
+}
+
 (async()=>{
   const js=await pacote();
   const b=await chromium.launch({executablePath:"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"});
   try{
     const perfis=["relogio","invertida","duplicada","cotaOrdem"];
-    for(const evento of ["sequencia",...perfis,"cotaGrafico","cotaAbas","abas","limite","dias","semEspaco","marca","abandono","cota","timer","visibilitychange","focus","pageshow","manual"]){
+    for(const evento of ["calendario","sequencia",...perfis,"cotaGrafico","cotaAbas","abas","limite","dias","semEspaco","marca","abandono","cota","timer","visibilitychange","focus","pageshow","manual"]){
       const contexto=await b.newContext({timezoneId:evento==="timer"?"America/Sao_Paulo":"Asia/Tokyo",serviceWorkers:"block"});
       const p=await contexto.newPage();
       const erros=[];
@@ -287,8 +339,9 @@ async function testarDatas(p,js,evento){
       await p.clock.install({time:new Date(meia-60000)});
       await p.clock.pauseAt(new Date(meia-10000));
       await p.goto(url);
-      if(evento==="sequencia"||perfis.includes(evento)){
-        if(evento==="sequencia") await testarSequencia(p,js);
+      if(evento==="calendario"||evento==="sequencia"||perfis.includes(evento)){
+        if(evento==="calendario") await testarCalendario(p,js);
+        else if(evento==="sequencia") await testarSequencia(p,js);
         else await testarDatas(p,js,evento);
         assert.deepEqual(erros,[]);
         await contexto.close();
