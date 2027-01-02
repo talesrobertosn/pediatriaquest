@@ -80,6 +80,24 @@ async function conferir(b,width,tema,vista){
       assert.ok(fim.visivel)
       await p.keyboard.press("Escape")
       console.log(tema,width,"troca durante a abertura OK")
+      await origem.focus()
+      await p.keyboard.press("Enter")
+      await p.locator(".bb-inspecao").waitFor()
+      await p.waitForTimeout(380)
+      for(const zoom of [1,1.5,2,1]){
+        await cdp.send("Emulation.setPageScaleFactor",{pageScaleFactor:zoom})
+        await p.waitForTimeout(150)
+        for(const [tecla,classe] of [["Shift+Tab","bb-botao-texto"],["Tab","bb-inspecao__fechar"]]){
+          await p.keyboard.press(tecla)
+          await p.waitForTimeout(250)
+          const alvo=await medir()
+          assert.equal(alvo.zoom,zoom)
+          assert.equal(alvo.classe,classe)
+          assert.ok(alvo.visivel,JSON.stringify(alvo))
+        }
+      }
+      await p.keyboard.press("Escape")
+      console.log(tema,width,"trocas de escala OK")
       return
     }
     for(const zoom of [1,2]){
