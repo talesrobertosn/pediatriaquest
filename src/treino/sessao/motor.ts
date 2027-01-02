@@ -100,6 +100,16 @@ export function confirmar(q:Questao, item:Item, modo:Modo, data:number):Tentativ
   };
 }
 
+/** A pausa congela o saldo. Na volta da suspensão, use o instante atual, sem esperar o próximo pulso. */
+export function duracaoSessao(estado:Estado,agora:number){
+  const intervalo=estado.pausada||estado.fim?0:Math.max(0,agora-estado.inicio);
+  return estado.decorrido+intervalo;
+}
+
+export function prazoEsgotado(estado:Estado,agora:number){
+  return !!estado.limite&&duracaoSessao(estado,agora)>=estado.limite;
+}
+
 /** O tempo depois do prazo já foi excluído do relógio e não pode ser descontado outra vez. */
 export function tempoOculto(estado:Estado,desde:number,agora:number){
   if(estado.pausada||estado.fim)return 0;

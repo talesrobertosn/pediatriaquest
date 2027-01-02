@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, Check, ChevronLeft, ChevronRight, Clock, Ellipsi
 import type { Questao, SessaoProps } from "./tipos";
 import { Janela } from "./sessao/Leitura";
 import { Cartao } from "./sessao/Questao";
-import { autoavaliavel, abrir, confirmar, cronometrar, tempoOculto, discursiva, estadoItem, formatar, type Avaliacao, type Estado, type Item } from "./sessao/motor";
+import { autoavaliavel, abrir, confirmar, cronometrar, duracaoSessao, prazoEsgotado, tempoOculto, discursiva, estadoItem, formatar, type Avaliacao, type Estado, type Item } from "./sessao/motor";
 import { espacos, FONTE, opcoes, usarPreferenciasSessao, usarPomodoro, type Espaco } from "./sessao/preferencias";
 import { correndo, formatarRelogio, restante, RITMOS } from "./sessao/pomodoro";
 import { lembrarPosicao, prepararOrdens, validarOrdem } from "./sessao/ordemAlternativas";
@@ -148,8 +148,8 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     return ()=>window.removeEventListener("pagehide",guardar);
   },[armazenamento,corrigir,q.id,leitura,naProva]);
   const encerrada = useRef(fim);
-  const duracao = estado.decorrido + (fim || pausada ? 0 : Math.max(0,agora-estado.inicio));
-  const esgotado = !!limite && duracao >= limite;
+  const duracao = duracaoSessao(estado,agora);
+  const esgotado = prazoEsgotado(estado,agora);
   const status = (v:Questao) => estadoItem(v,itens[v.id],simulado,fim);
   const pendente=(v:Questao)=>["Em branco","Rascunho"].includes(status(v)) ||
     (!simulado&&autoavaliavel(v)&&!itens[v.id]?.avaliacao);
@@ -194,7 +194,11 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     function mudou(){
       const o=oculto.current;
       if(document.visibilityState==="hidden") o.desde||=Date.now();
-      else if(o.desde){o.ms+=tempoOculto(atual.current,o.desde,Date.now());o.desde=0}
+      else {
+        const instante=Date.now();
+        if(o.desde){o.ms+=tempoOculto(atual.current,o.desde,instante);o.desde=0}
+        relogio(instante);
+      }
     }
     document.addEventListener("visibilitychange",mudou);
     return ()=>document.removeEventListener("visibilitychange",mudou);
@@ -346,6 +350,8 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   }
   function pausar() {
     const agora=Date.now();
+    // O clique pode chegar antes da atualização de 500 ms que dispara a entrega.
+    if(!pausada&&prazoEsgotado(estado,agora)){relogio(agora);return}
     gravar({...marcarTempo(agora),inicio:agora,pausada:!pausada});
     relogio(agora); exibir(null);
   }
