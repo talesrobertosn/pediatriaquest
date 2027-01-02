@@ -121,6 +121,10 @@ export function MenuModal({ buscar, encerrar, caminho }: { buscar: boolean; ence
   useLayoutEffect(() => {
     const el = caixa.current!;
     const anterior = document.activeElement as HTMLElement | null;
+    // A devolução de foco do diálogo pode colocar o cursor no começo da busca.
+    const selecao = anterior instanceof HTMLInputElement && anterior.type === "search"
+      ? {campo: anterior, inicio: anterior.selectionStart, fim: anterior.selectionEnd, sentido: anterior.selectionDirection}
+      : null;
     el.showModal();
     if (!buscar) el.focus();
     const fechar = () => el.close();
@@ -133,6 +137,9 @@ export function MenuModal({ buscar, encerrar, caminho }: { buscar: boolean; ence
         ? [...document.querySelectorAll<HTMLElement>(".navegacao-mobile__menu, .nav-link--menu")].find(btn => btn.getClientRects().length)
         : anterior;
       destino?.focus({ preventScroll: true });
+      if (selecao && document.activeElement === selecao.campo && selecao.campo.type === "search") {
+        selecao.campo.setSelectionRange(selecao.inicio, selecao.fim, selecao.sentido ?? undefined);
+      }
     };
   }, [buscar]);
   return createPortal(
