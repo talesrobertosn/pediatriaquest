@@ -13,10 +13,23 @@ async function montar(){
     "../dados/usarFonte":'export const usarMesa=()=>({ler:async()=>({estado:"pronto",dados:[]})})',
     "./acesso":"export const SeloAcesso=()=>null,usarAcessos=()=>({acesso:new Map()})"
   }
+  Object.assign(modulos,{
+    "../componentes/Retrato":"export const Retrato=()=>null",
+    "../componentes/RecuperarPagina":"export const RecuperarPagina=({children})=>children",
+    "../componentes/Turma":"export const useTurma=()=>({escuro:false,trocar:()=>{}})",
+    "./indicadores":"export const numero=String",
+    "./rotas":'export const areas=[{id:"agora",nome:"X"}],grupos=[],enderecoDe=()=>"#X",partesDe=()=>[{id:"X",area:"agora"}],lerRota=()=>({parte:partesDe()[0]})',
+    "./dados/usarFonte":'export const usarFonte=()=>({estado:"falha"}),criarMesa=()=>({}),Fontes=({children})=>children',
+    "./dados/tempo":'export const hora=()=>"X"',
+    "./triagem":"export const pendente=()=>false",
+    "./Tela":"export const Tela=()=>null",
+    "../arte/turma/retrato-gigi.webp":'export default ""'
+  })
   const pacote=await build({
     stdin:{resolveDir:process.cwd(),loader:"tsx",contents:`
       import {createRoot} from "react-dom/client"
       import {useState} from "react"
+      import {Casca} from "./src/admin/Casca"
       import {Gaveta,Paleta} from "./src/admin/ui/sobreposicoes"
       function Teste(){
         const [aberta,abrir]=useState(false)
@@ -25,11 +38,13 @@ async function montar(){
           {aberta==="gaveta"?<Gaveta titulo="X" fechar={()=>abrir(false)}>Y</Gaveta>:
             aberta&&<Paleta fechar={()=>abrir(false)}/>}</>
       }
-      createRoot(document.getElementById("raiz")).render(<Teste/>)`},
+      const raiz=createRoot(document.getElementById("raiz"))
+      raiz.render(<Teste/>)
+      window.mostrarPainel=()=>raiz.render(<Casca rota={[]} dados={{}} conferir={async()=>false}/>)`},
     jsx:"automatic",bundle:true,write:false,define:{"process.env.NODE_ENV":'"production"'},
     plugins:[{name:"isolado",setup(ctx){
       ctx.onResolve({filter:/.*/},args=>{
-        if(args.importer.endsWith("/admin/ui/sobreposicoes.tsx")&&Object.hasOwn(modulos,args.path))
+        if((args.importer.endsWith("/admin/ui/sobreposicoes.tsx")||args.importer.endsWith("/admin/Casca.tsx"))&&Object.hasOwn(modulos,args.path))
           return {path:args.path,namespace:"local"}
       })
       ctx.onLoad({filter:/.*/,namespace:"local"},({path})=>({contents:modulos[path]}))
@@ -161,6 +176,33 @@ async function conferir(b,codigo,width){
     await origem.evaluate(el=>el.remove())
     await tecla("Escape",false)
     assert.equal(await campo.count(),0)
+  }
+  if(width===390){
+    await p.addStyleTag({path:"src/admin/casca.css"})
+    await p.evaluate(()=>window.mostrarPainel())
+    const grande=p.locator(".pn-gatilho"),pequeno=p.locator(".pn-topo button.so-movel").first()
+    for(const fonte of [16,32]){
+      await p.evaluate(f=>document.documentElement.style.fontSize=f+"px",fonte)
+      for(const [de,para] of [[899,900],[900,899],[390,1440],[1440,390]]){
+        await p.setViewportSize({width:de,height:844})
+        const origem=de<900?pequeno:grande,destino=para<900?pequeno:grande
+        await origem.focus()
+        await p.keyboard.press("Enter")
+        await campo.waitFor()
+        await p.setViewportSize({width:para,height:844})
+        await tecla("Escape",false)
+        assert.ok(await destino.isVisible())
+        assert.ok(await destino.evaluate(a=>a===document.activeElement))
+      }
+    }
+    // A escolha de um destino deve prevalecer sobre o retorno ao botão.
+    await pequeno.focus()
+    await p.keyboard.press("Enter")
+    await campo.waitFor()
+    await p.setViewportSize({width:1440,height:844})
+    await tecla("Enter",false)
+    assert.equal(await p.evaluate(()=>location.hash),"#X1")
+    assert.ok(await grande.evaluate(a=>a!==document.activeElement))
   }
   console.log(width,"OK")
   assert.equal(pedidos,0)
