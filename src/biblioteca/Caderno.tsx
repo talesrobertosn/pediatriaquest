@@ -44,6 +44,7 @@ type Retorno={
 };
 // Só a última saída para o leitor, em memória nesta aba. A busca pode conter uma nota.
 let retorno:Retorno|undefined;
+let pendencias:{mesmaConta:ReturnType<typeof vigiarConta>;notas:Map<string,string>}|undefined;
 function lerRetorno(){
   if(retorno?.mesmaConta()&&history.state?.pedCaderno===retorno.entrada)return retorno;
 }
@@ -59,12 +60,30 @@ export function Caderno({livros}:{livros:Livro[]}){
   const [ordem,ordenar]=useState<Ordem>(volta?.ordem??"resumo");
   const [chaveEmRevisao,selecionar]=useState<string|null>(null);
   const [desfazer,guardar]=useState<{id:string;marca:Marca;indice:number}|null>(null);
-  const [rascunhos,definirRascunhos]=useState(new Map<string,string>());
-  const pendente=rascunhos.size>0;
-  useEffect(()=>{
-    if(!pendente)return;
+  const [rascunhos,definirRascunhos]=useState(()=>pendencias?.mesmaConta()?pendencias.notas:new Map<string,string>());
+  useLayoutEffect(()=>{
+    pendencias=undefined;
+    if(!rascunhos.size)return;
+    const mesmaConta=vigiarConta();
+    let descartou=false;
     // O link interno desmonta o Caderno antes de uma eventual recarga por troca de versão.
     const fechar=(e:BeforeUnloadEvent)=>e.preventDefault();
+    const confirmarSaida=()=>{
+      descartou=window.confirm("Sair sem salvar? Você perderá as notas que ainda não foram salvas.");
+      return descartou;
+    };
+    // O navegador pode impedir um segundo cancelamento consecutivo. Nesse caso
+    // mantemos a edição só em memória até a volta ao Caderno nesta mesma conta.
+    const guardarNaSaida=()=>{
+      if(!descartou&&mesmaConta())pendencias={mesmaConta,notas:rascunhos};
+    };
+    // Voltar e Avançar entre rotas da mesma página não disparam clique nem beforeunload.
+    const navegacao=(window as Window & {navigation?:EventTarget}).navigation;
+    const percorrer=(e:Event)=>{
+      const evento=e as Event & {navigationType:string;destination:{sameDocument:boolean}};
+      if(evento.navigationType==="traverse"&&evento.destination.sameDocument&&e.cancelable&&!e.defaultPrevented&&!confirmarSaida())
+        e.preventDefault();
+    };
     const seguir=(e:MouseEvent)=>{
       if(e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
       const link=e.target instanceof Element?e.target.closest<HTMLAnchorElement>("a[href]"):null;
@@ -72,18 +91,22 @@ export function Caderno({livros}:{livros:Livro[]}){
       const destino=new URL(link.href);
       if(destino.origin!==location.origin||destino.pathname!==location.pathname||
         destino.search!==location.search||destino.hash===location.hash||!destino.hash)return;
-      if(!window.confirm("Sair sem salvar? Você perderá as notas que ainda não foram salvas.")){
+      if(!confirmarSaida()){
         e.preventDefault();
         e.stopPropagation();
       }
     };
+    navegacao?.addEventListener("navigate",percorrer);
+    window.addEventListener("popstate",guardarNaSaida);
     window.addEventListener("beforeunload",fechar);
     document.addEventListener("click",seguir,true);
     return ()=>{
+      navegacao?.removeEventListener("navigate",percorrer);
+      window.removeEventListener("popstate",guardarNaSaida);
       window.removeEventListener("beforeunload",fechar);
       document.removeEventListener("click",seguir,true);
     };
-  },[pendente]);
+  },[rascunhos]);
   const chaveNota=(i:Item)=>JSON.stringify([idDeLeitura(i.livro),i.marca.id]);
   const campos=useRef(new Map<string,HTMLTextAreaElement>());
   const buscaRef=useRef<HTMLInputElement>(null);
@@ -110,6 +133,18 @@ export function Caderno({livros}:{livros:Livro[]}){
   }),[livros]);
   const link=(l:Livro,b?:string)=>l.versao||!livros.some(x=>x.id===l.id&&x.aprofundamento)?urlResumo(l.id,b):urlLongo(l.id,b);
   const todos=useMemo(()=>montarCaderno(versoes,lerMarcas),[livros,versao]); // eslint-disable-line react-hooks/exhaustive-deps
+  const presentes=rascunhos.size?new Set(todos.map(chaveNota)):null;
+  const semMarca=[...rascunhos].filter(([chave])=>!presentes?.has(chave));
+  const descartar=(chave:string)=>{
+    if(!window.confirm("Descartar esta nota não salva?"))return;
+    definirRascunhos(atuais=>{
+      const novos=new Map(atuais);
+      novos.delete(chave);
+      return novos;
+    });
+    if(rascunhos.size===1)avisar("");
+    (buscaRef.current??bibliotecaRef.current)?.focus();
+  };
   const q=normal(busca);
   const itens=useMemo(()=>{
     const l=todos.filter(i=>(!area||areaDoCatalogo(i.livro.area)===area)&&(!cor||i.marca.cor===cor)&&(so!=="notas"||i.marca.nota.trim())&&(so!=="favoritos"||i.marca.favorita)
@@ -236,6 +271,11 @@ export function Caderno({livros}:{livros:Livro[]}){
     </section>}
 
     {falha&&<p className="bb-porta" role="alert">{falha}</p>}
+    {semMarca.map(([chave,nota])=><div key={chave} className="bb-nota-item bb-nota-sem-marca">
+      <p role="status">Este destaque não está mais no caderno. {nota?"Copie a nota antes de sair.":"A nota pendente está vazia."}</p>
+      {nota&&<textarea readOnly rows={2} aria-label="Nota não salva" value={nota}/>}
+      <p className="bb-nota-item__acoes"><button type="button" onClick={()=>descartar(chave)}>Descartar nota</button></p>
+    </div>)}
     {todos.length===0?<div className="bb-vazio">
       <Retrato cena="descanso" src={tataLivros} alt="" width={140} height={105} decoding="async" loading="lazy"/>
       <strong>{desfazer?"Último destaque removido.":"Seu caderno ainda está em branco."}</strong>

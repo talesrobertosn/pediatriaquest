@@ -259,6 +259,7 @@
 .bb-progresso .bb-cor{background:var(--grifo);border-color:#3B2A3A55}
 .bb-notas{display:grid;gap:12px}
 .bb-nota-item{display:grid;grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere;gap:9px;padding:14px 16px 12px 18px;border-radius:18px;border:2px solid var(--ped-traco);border-left:8px solid var(--grifo);background:var(--ped-cartao)}
+.bb-nota-sem-marca{border-left:2px solid var(--ped-traco);margin-bottom:12px}
 .bb-nota-item__onde{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:13.5px;color:var(--ped-texto-2)}
 .bb-nota-item__onde a{font-weight:700;color:var(--ped-texto);text-decoration:none}
 .bb-nota-item__onde a:hover{text-decoration:underline}
