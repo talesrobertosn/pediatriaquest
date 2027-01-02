@@ -24,7 +24,7 @@ import {usarDeslizar} from "./sessao/usarDeslizar";
 import {usarNome} from "./nome";
 import {chaveDoDia} from "../util/dia";
 import {anteciparFigura} from "./sessao/anteciparFigura";
-import {entregaMaisRecente,entregarUmaVez} from "./sessao/entrega";
+import {entregaMaisRecente,entregarUmaVez,pausaMaisRecente} from "./sessao/entrega";
 import {marcarRetomada} from "./retomada";
 import {chaveSessao,ler,registros,vigiarConta} from "./historico";
 import "./sessao.css";
@@ -168,7 +168,12 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   function conferirOutraAba(){
     if(!vigente())return true;
     const salvo=abrir(armazenamento,questoes,modo,minutos);
-    if(!entregaMaisRecente(atual.current,salvo))return false;
+    if(!entregaMaisRecente(atual.current,salvo)&&!pausaMaisRecente(atual.current,salvo))return false;
+    // O intervalo oculto anterior já foi contabilizado pelo aparelho que gravou.
+    const instante=Date.now();
+    oculto.current={desde:document.visibilityState==="hidden"?instante:0,
+      ms:simulado?tempoOculto(salvo,salvo.inicio,instante):0};
+    relogio(instante);
     atual.current=salvo;
     encerrada.current=salvo.fim;
     salvar(salvo);exibir(null);revisar(false);
@@ -195,6 +200,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
       const o=oculto.current;
       if(document.visibilityState==="hidden") o.desde||=Date.now();
       else {
+        if(conferirOutraAba())return;
         const instante=Date.now();
         if(o.desde){o.ms+=tempoOculto(atual.current,o.desde,instante);o.desde=0}
         relogio(instante);
@@ -352,7 +358,8 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     const agora=Date.now();
     // O clique pode chegar antes da atualização de 500 ms que dispara a entrega.
     if(!pausada&&prazoEsgotado(estado,agora)){relogio(agora);return}
-    gravar({...marcarTempo(agora),inicio:agora,pausada:!pausada});
+    gravar({...marcarTempo(agora),inicio:agora,pausada:!pausada,
+      ...(simulado&&limite?{pausaEm:Math.max(agora,(estado.pausaEm??0)+1)}:{})});
     relogio(agora); exibir(null);
   }
 
