@@ -2,6 +2,7 @@ import {useMemo,useState,type CSSProperties} from "react";
 import {ROTULO_FAIXA,ROTULO_MOTIVO,corDaNota,tintaDaNota,distribuicaoNotas,efeitoReescritas,faixaDaNota,mediaFormatada,motivosSomados,
   notasPorSemana,ordenarResumos,resumoGeral,saldoNotas,type FaixaNota,type NotaRecente,type ResumoNota} from "../treino/notasComentario";
 import {numero} from "./indicadores";
+import {usarLotes} from "./usarLotes";
 import "./notas.css";
 
 /** As notas dos comentários por faixa. A tela inteira da triagem fica em modulos/Triagem.tsx. */
@@ -19,7 +20,7 @@ export function Selo({nota}:{nota:number|string}){
 }
 
 export function NotasPorFaixa({resumos,recentes,titulo}:{resumos:ResumoNota[];recentes:NotaRecente[];titulo:(id:string)=>string}){
-  const [limite,ampliar]=useState(60);
+  const {limite,reiniciar,ampliar,foco}=usarLotes(60);
   const [faixa,escolher]=useState<FaixaNota>(()=>FAIXAS.find(([f])=>resumos.some(r=>faixaDaNota(r)===f))![0]);
   const c=useMemo(()=>{
     const geral=resumoGeral(resumos),dist=distribuicaoNotas(recentes);
@@ -37,14 +38,14 @@ export function NotasPorFaixa({resumos,recentes,titulo}:{resumos:ResumoNota[];re
       <article><h3>Notas de 5 ou menos</h3><strong>{pct(soma(0,5),total)}%</strong><p>{numero(soma(0,5))} das {numero(total)} recentes.</p></article>
     </div>
     <section><h3>Questões por faixa</h3>
-      <div className="nc-abas" role="group" aria-label="Faixa">{FAIXAS.map(([f])=><button key={f} className="botao" aria-pressed={faixa===f} onClick={()=>{escolher(f);ampliar(60)}}>{ROTULO_FAIXA[f]} · {daFaixa(f).length}</button>)}</div>
+      <div className="nc-abas" role="group" aria-label="Faixa">{FAIXAS.map(([f])=><button key={f} className="botao" aria-pressed={faixa===f} onClick={()=>{escolher(f);reiniciar()}}>{ROTULO_FAIXA[f]} · {daFaixa(f).length}</button>)}</div>
       <p>{FAIXAS.find(([f])=>f===faixa)![1]}</p>
-      {!lista.length?<p>Nenhuma questão nesta faixa.</p>:<ul className="pa-lista">{lista.slice(0,limite).map(r=><li key={r.id_questao}>
+      {!lista.length?<p>Nenhuma questão nesta faixa.</p>:<ul className="pa-lista">{lista.slice(0,limite).map((r,i)=><li key={r.id_questao}>
         <Selo nota={Number(r.media)}/><div><b>{titulo(r.id_questao)}</b>
           <small>{r.n} {r.n===1?"nota":"notas"} · de {r.minima} a {r.maxima}{r.mensagens>0&&" · "+r.mensagens+(r.mensagens===1?" mensagem":" mensagens")}{Object.entries(r.motivos??{}).map(([m,n])=>" · "+(ROTULO_MOTIVO[m]??m)+" ("+n+")")}</small></div>
-        <a href={editor(r.id_questao)}>Editar</a></li>)}</ul>}
-      {lista.length>limite&&<button type="button" className="pn-botao contorno" onClick={()=>ampliar(n=>n+60)}>Ver mais · {limite} de {lista.length}</button>}
-      {lista.length>60&&<p>Mostrando 60 de {numero(lista.length)}.</p>}
+        <a ref={foco(i)} href={editor(r.id_questao)}>Editar</a></li>)}</ul>}
+      {lista.length>limite&&<button type="button" className="pn-botao contorno nc-ampliar" onClick={ampliar}>Ver mais · {numero(Math.min(60,lista.length-limite))}</button>}
+      {lista.length>60&&<p role="status">Mostrando {numero(Math.min(limite,lista.length))} de {numero(lista.length)}.</p>}
     </section>
     <div className="nc-duas">
       <article><h3>Como as notas se distribuem</h3><ol className="nc-colunas" aria-label="Notas de 1 a 10">{contagem.map((n,i)=><li key={i} style={{"--h":100*n/maior+"%","--av-cor":corDaNota(i+1)} as CSSProperties}>
