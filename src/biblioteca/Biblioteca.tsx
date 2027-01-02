@@ -345,8 +345,8 @@ function BuscaPrincipal({campo,ocultos,livros,leitura,valor,aoMudar,aoAbrir,aoAr
     const tecla=(e:globalThis.KeyboardEvent)=>{
       const alvo=e.target as HTMLElement|null;
       const emCampo=!!alvo&&(/^(INPUT|TEXTAREA|SELECT)$/.test(alvo.tagName)||alvo.isContentEditable);
-      if((e.key==="k"||e.key==="K")&&(e.ctrlKey||e.metaKey)){e.preventDefault();campo.current?.focus();campo.current?.select()}
-      else if(e.key==="/"&&!emCampo&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();campo.current?.focus()}
+      // Ctrl/Cmd+K abre a busca do Menu. Focar aqui também deslocava a página antes da abertura.
+      if(!e.defaultPrevented&&e.key==="/"&&!emCampo&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();campo.current?.focus()}
     };
     window.addEventListener("keydown",tecla);
     return ()=>window.removeEventListener("keydown",tecla);
@@ -388,12 +388,12 @@ function BuscaPrincipal({campo,ocultos,livros,leitura,valor,aoMudar,aoAbrir,aoAr
     <label className="bb-busca__rotulo" htmlFor={id+"-campo"}>Qual assunto você quer estudar?</label>
     <div className={"bb-busca__caixa"+(mostrar?" bb-busca__caixa--aberta":"")}>
       <Search size={20}/>
-      <input ref={campo} id={id+"-campo"} type="search" role="combobox" autoComplete="off" spellCheck={false} enterKeyHint="search"
+      <input ref={campo} id={id+"-campo"} type="search" role="combobox" aria-keyshortcuts="/" autoComplete="off" spellCheck={false} enterKeyHint="search"
         aria-expanded={mostrar} aria-controls={mostrar?id+"-lista":undefined} aria-autocomplete="list" aria-activedescendant={mostrar&&ativa>=0&&opcoes[ativa]?idOpcao(ativa):undefined}
         aria-describedby={id+"-dica"} placeholder="Assunto, área ou trecho" value={valor}
         onChange={e=>{aoMudar(e.target.value);abrir(true)}} onFocus={()=>q&&abrir(true)} onBlur={()=>abrir(false)} onKeyDown={teclar}/>
       {valor&&<button type="button" className="bb-busca__limpar" onClick={()=>{aoMudar("");campo.current?.focus()}} aria-label="Limpar a busca"><X size={18}/></button>}
-      <kbd className="bb-busca__atalho" aria-hidden="true">Ctrl K</kbd>
+      <kbd className="bb-busca__atalho" aria-hidden="true">/</kbd>
     </div>
     <p id={id+"-dica"} className="so-leitor">Digite e use as setas para escolher uma sugestão. Enter abre; Esc fecha.</p>
     <p className="so-leitor" role="status" aria-live="polite">{q?(total?`${total} ${total===1?"resumo encontrado":"resumos encontrados"}`:aviso):""}</p>
