@@ -1,5 +1,5 @@
 import {expect,test} from "vitest";
-import {entregaMaisRecente,pausaMaisRecente,mudouDurantePausaLocal,podeSalvarAoOcultar,tempoSalvoMaisRecente} from "./entrega";
+import {entregaMaisRecente,pausaMaisRecente,posicaoMaisRecente,mudouDurantePausaLocal,podeSalvarAoOcultar,tempoSalvoMaisRecente} from "./entrega";
 import type {Estado} from "./motor";
 
 const base:Estado={assinatura:"simulado:A|B",itens:{A:{valor:"A"}},pos:0,limite:0,decorrido:0,inicio:1,pausada:false,fim:false};
@@ -70,4 +70,17 @@ test("só adota um intervalo visível mais recente da mesma sessão ativa",()=>{
   expect(tempoSalvoMaisRecente(volta,{...salvo,criada:2})).toBe(false);
   expect(tempoSalvoMaisRecente(pausa,salvo)).toBe(false);
   expect(tempoSalvoMaisRecente({...volta,fim:true},salvo)).toBe(false);
+});
+
+test("posição nova só vale na mesma sessão cronometrada ativa e sem retroceder o tempo",()=>{
+  const atual={...volta,posicaoEm:40001};
+  const salvo={...atual,pos:0,posicaoEm:40002};
+  expect(posicaoMaisRecente(atual,salvo)).toBe(true);
+  expect(posicaoMaisRecente(salvo,atual)).toBe(false);
+  for(const diferente of [{fim:true},{pausada:true},{pausaEm:40003},{criada:2},{limite:0},
+    {assinatura:"simulado:Z"},{decorrido:19999},{posicaoEm:undefined}]){
+    expect(posicaoMaisRecente(atual,{...salvo,...diferente})).toBe(false);
+  }
+  expect(posicaoMaisRecente({...atual,pausada:true},salvo)).toBe(false);
+  expect(posicaoMaisRecente({...atual,fim:true},salvo)).toBe(false);
 });

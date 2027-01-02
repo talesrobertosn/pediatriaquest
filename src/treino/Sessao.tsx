@@ -24,7 +24,7 @@ import {usarDeslizar} from "./sessao/usarDeslizar";
 import {usarNome} from "./nome";
 import {chaveDoDia} from "../util/dia";
 import {anteciparFigura} from "./sessao/anteciparFigura";
-import {entregaMaisRecente,entregarUmaVez,pausaMaisRecente,mudouDurantePausaLocal,podeSalvarAoOcultar,tempoSalvoMaisRecente} from "./sessao/entrega";
+import {entregaMaisRecente,entregarUmaVez,pausaMaisRecente,posicaoMaisRecente,mudouDurantePausaLocal,podeSalvarAoOcultar,tempoSalvoMaisRecente} from "./sessao/entrega";
 import {marcarRetomada} from "./retomada";
 import {entregaIncompleta,chaveDados as chaveDoHistorico,chaveSessao,ler,lerDados as lerHistorico,registros,vigiarConta} from "./historico";
 import "./sessao.css";
@@ -196,7 +196,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
       !lerHistorico().historico.some(t=>t.id===recibo.id&&t.data===recibo.data));
     if(esperandoHistorico.current)return true;
     if(!entregaMaisRecente(atual.current,salvo)&&!pausaMaisRecente(atual.current,salvo)&&
-       !tempoSalvoMaisRecente(atual.current,salvo)&&!mudouDurantePausaLocal(atual.current,baseDaPausa.current,salvo))return false;
+       !posicaoMaisRecente(atual.current,salvo)&&!tempoSalvoMaisRecente(atual.current,salvo)&&!mudouDurantePausaLocal(atual.current,baseDaPausa.current,salvo))return false;
     return adotarSessao(salvo);
   }
   function adotarSessao(salvo:Estado){
@@ -214,18 +214,28 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     return true;
   }
   function gravar(novo:Estado,entrega?:{registrar:()=>boolean|void;retomar:Estado;recibo:NonNullable<Estado["recibo"]>}) {
-    if(estado!==atual.current)return false;
-    if(conferirOutraAba()){
-      // A pausa vale nesta aba desde o clique, mesmo que o recibo ainda
-      // aguarde a fila. Só a recuperação exclusiva pode substituir o recibo.
-      if(!vigente()||!esperandoHistorico.current||!interrompida.current||
-         (!novo.pausada&&!estado.pausada)||novo.fim)return false;
-      baseDaPausa.current??=JSON.stringify(estado);
-      atual.current=novo;
-      salvar(novo);
-      falhou(true);
-      recuperar();
-      return true;
+    if(estado!==atual.current&&(!novo.pausada||!posicaoMaisRecente(estado,atual.current)))return false;
+    if(conferirOutraAba()||estado!==atual.current){
+      const recente=atual.current;
+      if(!vigente())return false;
+      if(novo.pausada&&!esperandoHistorico.current&&posicaoMaisRecente(estado,recente)){
+        // O clique pode anteceder o evento storage ou a renderização que ele pediu.
+        if(prazoEsgotado(recente,novo.inicio))return false;
+        novo={...cronometrar(recente,questoes[recente.pos],novo.inicio,oculto.current.ms),
+          pausada:true,pausaEm:novo.pausaEm};
+        oculto.current.ms=0;
+      }else{
+        // A pausa vale nesta aba desde o clique, mesmo que o recibo ainda
+        // aguarde a fila. Só a recuperação exclusiva pode substituir o recibo.
+        if(!esperandoHistorico.current||!interrompida.current||
+           (!novo.pausada&&!estado.pausada)||novo.fim)return false;
+        baseDaPausa.current??=JSON.stringify(estado);
+        atual.current=novo;
+        salvar(novo);
+        falhou(true);
+        recuperar();
+        return true;
+      }
     }
     const mudou=atual.current!==novo||baseDaPausa.current!==null;
     const base=novo.pausada?(baseDaPausa.current??JSON.stringify(ler<Estado|null>(armazenamento,null))):null;
@@ -370,10 +380,22 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   async function entregar(acao:()=>void){
     emEntrega.current++;
     try{
-      await entregarUmaVez(armazenamento,()=>{
+      let provisoria=false;
+      const executar=()=>{
+        if(!montada.current||!vigente()||estado!==atual.current)return;
         recuperarEntrega();
-        if(montada.current&&estado===atual.current&&!conferirOutraAba())acao();
-      });
+        if(estado!==atual.current)return;
+        if(!conferirOutraAba())acao();
+        else provisoria=esperandoHistorico.current;
+      };
+      await entregarUmaVez(armazenamento,executar);
+      // Sem o evento de armazenamento a aba pode ver só o recibo provisório,
+      // mesmo após a reversão. Releia uma vez na fila, sem repetir uma ação.
+      if(provisoria){
+        await new Promise<void>(resolver=>window.setTimeout(resolver,50));
+        if(montada.current&&vigente()&&estado===atual.current)
+          await entregarUmaVez(armazenamento,executar);
+      }
     }catch{
       if(montada.current&&estado===atual.current&&!conferirOutraAba()){
         if(simulado&&!fim&&!pausada)definirFalhaEntrega(true);
@@ -437,7 +459,11 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   },[pos]);
   function ir(n:number) {
     if (n<0 || n>=total) return;
-    const novo=marcarTempo(Date.now());
+    const instante=Date.now();
+    const cronometrada=simulado&&limite&&!fim&&!soLer;
+    if(cronometrada&&prazoEsgotado(estado,instante)){relogio(instante);return}
+    const novo=marcarTempo(instante);
+    if(cronometrada&&n!==pos)novo.posicaoEm=Math.max(instante,(estado.posicaoEm??0)+1);
     if(!gravar({...novo,pos:n})) return;
     if(menu.current) menu.current.open=false;
     lerSo(false);mostrarNaProva(false);dicar("");
@@ -540,7 +566,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   },[fim,pausada]);
   useEffect(()=>{
     if (esgotado && !fim && !pausada && !soLer) concluir();
-  },[esgotado,fim,pausada]);
+  },[esgotado,fim,pausada,estado.posicaoEm]);
 
   // Ao responder a última, o fim da sessão se apresenta sozinho, uma vez.
   const feitasAntes=useRef(feitas);
