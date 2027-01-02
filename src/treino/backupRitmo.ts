@@ -34,7 +34,9 @@ export function prepararRitmo(valor:unknown){
   if(!recebido)return;
   const local=exportarRitmo();
   const atual=comTeto(local??{}),arquivo=comTeto(recebido);
-  const conflito=Object.keys(arquivo).some(k=>{
+  const modosDiferentes=atual.teto!==undefined && arquivo.teto!==undefined &&
+    (atual.modo!==arquivo.modo || atual.retomadaEm!==arquivo.retomadaEm);
+  const conflito=modosDiferentes || Object.keys(arquivo).some(k=>{
     const campo=k as keyof Plano;
     return campo!=="limite" && Object.hasOwn(atual,campo) &&
       JSON.stringify(atual[campo])!==JSON.stringify(arquivo[campo]);
@@ -48,6 +50,13 @@ export function combinarRitmo({local,recebido}:Pick<PreviaRitmo,"local"|"recebid
   const atual=moderno?comTeto(local??{}):local;
   const arquivo=moderno?comTeto(recebido):recebido;
   const unido=preferirArquivo?{...atual,...arquivo}:{...arquivo,...atual};
+  // Em um ritmo com teto, a ausência dessas opções representa a escolha regular.
+  // Uma cópia parcial só com a data não deve desligar a retomada.
+  const escolhido=preferirArquivo?arquivo:atual;
+  if(escolhido?.teto!==undefined){
+    if(!escolhido.modo) delete unido.modo;
+    if(!escolhido.retomadaEm) delete unido.retomadaEm;
+  }
   if(unido.limite!==undefined&&unido.teto!==undefined)unido.limite=normalizar(unido).limite;
   return unido;
 }
@@ -69,6 +78,8 @@ export function descreverRitmo(p:RitmoSalvo){
     p.folgas&&(p.folgas.length?"folgas em "+p.folgas.map(d=>dias[d]).join(", "):"sem folgas"),
     p.teto!==undefined&&(p.teto===null?"sem teto de revisões":"até "+p.teto+" revisões"),
     p.limite!==undefined&&p.teto===undefined&&(p.limite===null?"sem teto de revisões":p.limite+" revisões"),
+    p.modo==="leve"&&"modo leve",
+    p.retomadaEm&&"retomada gradual desde "+p.retomadaEm.split("-").reverse().join("/"),
     p.retaFinal!==undefined&&(p.retaFinal?"reta final de "+p.retaFinal+" dias":"sem reta final")
   ].filter(Boolean).join(" · ");
 }

@@ -53,3 +53,21 @@ test("recusa dados estranhos, dias impossíveis e valores fora do formulário",(
     expect(()=>validarRitmo(v)).toThrow();
   }
 });
+
+test.each(["retomadaEm","modo"])("preserva a escolha de ritmo sem misturar %s de outra versão",campo=>{
+  const regular={teto:15,folgas:[]};
+  const especial={...regular,[campo]:campo==="modo"?"leve":"2027-02-01"};
+  for(const [local,arquivo] of [[regular,especial],[especial,regular]]){
+    salvo=JSON.stringify(local);
+    const previa=prepararRitmo(arquivo)!;
+    expect(previa.conflito).toBe(true);
+    expect(unirRitmo(previa)).toBe(true);
+    expect(exportarRitmo()).toEqual(local);
+    expect(unirRitmo(prepararRitmo(arquivo)!,true)).toBe(true);
+    expect(exportarRitmo()).toEqual(arquivo);
+    expect(descreverRitmo(especial)).not.toBe(descreverRitmo(regular));
+  }
+  salvo=JSON.stringify(especial);
+  expect(unirRitmo(prepararRitmo(data)!,true)).toBe(true);
+  expect(exportarRitmo()).toEqual({...especial,...data});
+});

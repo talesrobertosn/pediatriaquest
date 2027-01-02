@@ -45,5 +45,10 @@ test("mexer no ritmo pela Revisão guarda só o que é dela e não conta como cr
   expect(planoMontado()).toBe(true);
   expect(lerPlano()).toMatchObject({limite:10,teto:15,folgas:[6],dataProva:"2027-05-02",retomadaEm:"2026-12-21"});
   expect(()=>validarRitmo(JSON.parse(gaveta.get(chaveRitmo)!))).not.toThrow();
+  gaveta.set(chaveRitmo,JSON.stringify({limite:30,folgas:[]}));
+  expect(planoMontado()).toBe(true);
+  salvarRitmoRevisao({teto:10,folgas:[1]});
+  expect(planoMontado()).toBe(true);
+  expect(lerPlano()).toMatchObject({limite:10,folgas:[1]});
   vi.unstubAllGlobals();
 });

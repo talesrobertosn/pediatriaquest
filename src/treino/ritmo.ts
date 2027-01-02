@@ -44,9 +44,25 @@ export function salvarRitmoRevisao(r:{teto:number|null;folgas:number[];modo?:"le
   const novo:Partial<Plano>={...resto,teto:r.teto,...(resto.folgas||r.folgas.length?{folgas:r.folgas}:{}),
     ...(r.modo?{modo:r.modo}:{}),...(r.retomadaEm?{retomadaEm:r.retomadaEm}:{})};
   // Quem já tinha o limite calculado (cronograma montado) continua com ele certo.
-  if(resto.minutos!==undefined) novo.limite=normalizar(novo).limite;
+  if(resto.minutos!==undefined || (_l!==undefined && Array.isArray(resto.folgas))) novo.limite=normalizar(novo).limite;
   return gravar(chaveRitmo,novo);
 }
 export function lerPlano():Plano{
   return normalizar(ler<Partial<Plano>|null>(chaveRitmo,null));
+}
+
+/** Também confere ao voltar de suspensão, quando o navegador pode ter adiado o evento storage. */
+export function observarRitmo(conferir:()=>void){
+  function mudou(e:StorageEvent){if(e.key===null || e.key===chaveRitmo) conferir()}
+  function voltou(){if(!document.hidden) conferir()}
+  window.addEventListener("storage",mudou);
+  window.addEventListener("focus",voltou);
+  window.addEventListener("pageshow",voltou);
+  document.addEventListener("visibilitychange",voltou);
+  return ()=>{
+    window.removeEventListener("storage",mudou);
+    window.removeEventListener("focus",voltou);
+    window.removeEventListener("pageshow",voltou);
+    document.removeEventListener("visibilitychange",voltou);
+  };
 }
