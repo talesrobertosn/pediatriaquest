@@ -209,6 +209,17 @@ function Salao({livros,retomando}:{livros:Livro[];retomando:boolean}){
     if(ficha||!antes)return;
     const alvo=document.activeElement;
     if(!alvo?.matches(".bbc-cartao,.bb-linha__acao")||!sala.current?.contains(alvo))return;
+    if(agora.escala>1){
+      // A ficha libera a rolagem da página ao desmontar.
+      const quadro=requestAnimationFrame(()=>{
+        if(document.activeElement!==alvo)return;
+        const r=alvo.getBoundingClientRect(),tela=window.visualViewport;
+        if(tela&&(r.top<tela.offsetTop||r.bottom>tela.offsetTop+tela.height||
+          r.left<tela.offsetLeft||r.right>tela.offsetLeft+tela.width))
+          alvo.scrollIntoView({block:"center",inline:"center",behavior:"instant"});
+      });
+      return ()=>cancelAnimationFrame(quadro);
+    }
     if(antes.largura!==agora.largura)
       alvo.scrollIntoView({block:"nearest",inline:"nearest",behavior:"instant"});
     else if(antes.escala===agora.escala&&agora.altura<antes.altura)manterNaAltura(alvo);
@@ -552,6 +563,25 @@ function Lista({filtrados,agrupar,leitura,questoes,favoritos,grifos,aoAbrir}:{
 function Ficha({livro,leitura,questoes,grifos,favorito,aoFavoritar,aoFechar,falha}:{falha:boolean;livro:Livro;leitura?:Leitura;questoes:number|null;grifos:number;favorito:boolean;aoFavoritar:()=>void;aoFechar:()=>void}){
   const caixa=usarFocoModal();
   const [todas,verTodas]=useState(false);
+  useEffect(()=>{
+    const alvo=document.activeElement;
+    if(alvo?.matches(".bb-botao-texto")&&caixa.current?.contains(alvo))
+      alvo.scrollIntoView({block:"nearest",inline:"nearest",behavior:"instant"});
+  },[todas,caixa]);
+  useEffect(()=>{
+    const janela=window.visualViewport??window;
+    let anterior=tamanhoVisivel();
+    const ajustar=()=>{
+      const antes=anterior;
+      anterior=tamanhoVisivel();
+      if(anterior.altura>=antes.altura||anterior.escala!==antes.escala)return;
+      const alvo=document.activeElement;
+      if(alvo&&caixa.current?.contains(alvo)&&alvo!==caixa.current)
+        alvo.scrollIntoView({block:"nearest",inline:"nearest",behavior:"instant"});
+    };
+    janela.addEventListener("resize",ajustar);
+    return ()=>janela.removeEventListener("resize",ajustar);
+  },[caixa]);
   useEffect(()=>{
     const rolagem=document.documentElement.style.overflow;
     document.documentElement.style.overflow="hidden";

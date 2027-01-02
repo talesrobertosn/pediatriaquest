@@ -216,6 +216,8 @@
 .bb-insp__acoes .bb-botao-ler{flex:1}
 .bb-insp__bloco{display:grid;gap:8px}
 .bb-insp__bloco h3{font:700 12px var(--fonte-texto);letter-spacing:.1em;text-transform:uppercase;color:var(--ped-texto-2)}
+.bb-inspecao :is(button,a){scroll-margin-block:6px}
+.bb-insp__bloco .bb-botao-texto{min-height:44px}
 .bb-insp__partes{counter-reset:parte;border-radius:16px;border:2px solid var(--ped-traco);background:var(--ped-cartao);overflow:hidden}
 .bb-insp__partes li+li{border-top:1px dashed var(--ped-traco)}
 .bb-insp__partes a{counter-increment:parte;display:flex;align-items:center;gap:10px;padding:11px 12px;color:var(--ped-texto);text-decoration:none;font-weight:600;font-size:15px}
