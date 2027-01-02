@@ -24,6 +24,8 @@ let dados=lerDados(),falhaLocal=false
 const avisar=v=>falhaLocal=v, atualizar=v=>dados=v,vigente=()=>true,soLer=false
 ${salvar}
 const contar=${treinar.match(/registrar=\{(.+?)\} favoritar/)[1]}
+import {progresso} from "./historico"
+window.fimLista=()=>progresso({chave:chaveZ}).fim
 window.ler=()=>lerDados().historico
 window.preparar=()=>gravar(chaveDados,acrescentar(lerDados(),[{id:"z:0",data:1,segundos:7}]))
 const orig=Storage.prototype.setItem
@@ -44,6 +46,65 @@ const js=esbuild.buildSync({stdin:{contents:app,resolveDir:raiz,loader:'tsx'},lo
 ;(async()=>{
 const b=await chromium.launch({executablePath:process.env.CHROME||"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"})
 try{
+for(const etapa of ["antes","depois","recusa","semLocks","prazo"]){
+ const c=await b.newContext({serviceWorkers:"block",viewport:{width:390,height:844}})
+ try{
+ await c.route("**/*",r=>r.fulfill({contentType:"text/html",body:"<body></body>"}))
+ if(etapa==="semLocks")await c.addInitScript(()=>Object.defineProperty(navigator,"locks",{value:undefined}))
+ const abrir=async()=>{
+ const a=await c.newPage();await a.goto("http://localhost:5199/")
+ await a.evaluate(()=>{window.eventos=0;window.addEventListener("ped:alteracao",()=>window.eventos++)})
+ if(etapa==="recusa")await a.evaluate(()=>{
+   const original=Storage.prototype.setItem
+   Storage.prototype.setItem=function(k,v){
+     if(!window.livre&&v.includes('"fim":false'))throw new DOMException("Z","QuotaExceededError")
+     return original.call(this,k,v)
+   }
+ })
+ await a.addScriptTag({content:js});await a.waitForFunction(()=>!!window.tick||window.api?.estado.fim,null,{timeout:4000})
+ return a}
+ const p=await abrir(),q=await c.newPage();await q.goto('http://localhost:5199/')
+ const confirmado=etapa==="depois"
+ await p.evaluate(()=>{window.preparar();return api.armazenamento})
+
+ await p.evaluate(prazo=>{
+   window.livre=true
+   const escrever=Storage.prototype.setItem
+   Storage.prototype.setItem=function(k,v){
+     escrever.call(this,k,v)
+     if(k===api.armazenamento&&JSON.parse(v).recibo)window.corte={...localStorage}
+   }
+   t(prazo?60:50);api.concluir()
+ },etapa==="prazo")
+ await p.waitForFunction(()=>api.estado.fim)
+ const copia=await p.evaluate(ok=>ok?{...localStorage,[api.armazenamento]:corte[api.armazenamento]}:corte,confirmado)
+ await p.close()
+ await q.evaluate(o=>Object.assign(localStorage,o),copia)
+
+ const abas=await Promise.all([abrir(),abrir()])
+ if(etapa==="prazo"){
+   for(const aba of abas)await aba.waitForFunction(()=>api.estado.fim,null,{timeout:4000})
+ }else for(const aba of abas){
+   assert.deepEqual(await aba.evaluate(()=>[fimLista(),api.estado.fim,api.estado.decorrido,ler().map(t=>t.segundos)]),
+     [confirmado,confirmado,50000,confirmado?[7,50]:[7]])
+ }
+ if(!confirmado&&etapa!=="prazo"){
+   await Promise.all(abas.map(async aba=>{
+     await aba.evaluate(()=>{window.livre=true;t(50)})
+     const botao=aba.locator('[role=alert] button')
+     if(await botao.count())await botao.focus()
+   }))
+   if(etapa==="recusa")for(const aba of abas)assert.equal(await aba.locator('[role=alert] button').count(),1)
+   await Promise.all(abas.map(async a=>await a.locator('[role=alert] button').count()
+     ?a.keyboard.press('Enter'):a.evaluate(()=>api.concluir())))
+   for(const aba of abas)await aba.waitForFunction(()=>api.estado.fim,null,{timeout:4000})
+ }
+ const nova=await abrir()
+ assert.deepEqual(await nova.evaluate(()=>[fimLista(),api.estado.fim,api.estado.decorrido,ler().map(t=>t.segundos)]),
+   etapa==="prazo"?[true,true,60000,[7,60]]:[true,true,50000,[7,50]])
+ console.log("Interrupção aprovada",etapa)
+ }finally{await c.close()}
+}
 for(const etapa of ["controle","sessao","historico","isolada","semFila","dupla","recusaUma","recusaAmbas"])for(const semAviso of [false,true])for(const manual of [false,true]){
  const semLocks=["dupla","recusaUma","recusaAmbas"].includes(etapa)
  if(etapa==="semFila"&&semAviso)continue
