@@ -1,0 +1,105 @@
+// Executar na raiz do projeto. Componente real com dependências do painel isoladas.
+const {build}=require("esbuild")
+const {chromium}=require("playwright")
+const assert=require("node:assert/strict")
+
+async function montar(){
+  const modulos={
+    "../rotas":`
+      export const areas=[{id:"X",nome:"X"}]
+      export const buscarPartes=q=>["X1","X2","X3"].filter(id=>id.includes(q)).map(id=>({id,nome:id,area:"X"}))
+      export const enderecoDe=id=>"#"+id,linkDaPessoa=enderecoDe`,
+    "../pessoas":"export const selecionarPessoas=()=>[]",
+    "../dados/usarFonte":'export const usarMesa=()=>({ler:async()=>({estado:"pronto",dados:[]})})',
+    "./acesso":"export const SeloAcesso=()=>null,usarAcessos=()=>({acesso:new Map()})"
+  }
+  const pacote=await build({
+    stdin:{resolveDir:process.cwd(),loader:"tsx",contents:`
+      import {createRoot} from "react-dom/client"
+      import {useState} from "react"
+      import {Paleta} from "./src/admin/ui/sobreposicoes"
+      function Teste(){
+        const [aberta,abrir]=useState(false)
+        return <><button id="abrir" onClick={()=>abrir(true)}>X</button>
+          {aberta&&<Paleta fechar={()=>abrir(false)}/>}</>
+      }
+      createRoot(document.getElementById("raiz")).render(<Teste/>)`},
+    jsx:"automatic",bundle:true,write:false,define:{"process.env.NODE_ENV":'"production"'},
+    plugins:[{name:"isolado",setup(ctx){
+      ctx.onResolve({filter:/.*/},args=>{
+        if(args.importer.endsWith("/admin/ui/sobreposicoes.tsx")&&Object.hasOwn(modulos,args.path))
+          return {path:args.path,namespace:"local"}
+      })
+      ctx.onLoad({filter:/.*/,namespace:"local"},({path})=>({contents:modulos[path]}))
+    }}]
+  })
+  return pacote.outputFiles[0].text
+}
+async function conferir(b,codigo,width){
+  const p=await b.newPage({viewport:{width,height:844},serviceWorkers:"block"})
+  p.setDefaultTimeout(4000)
+  let pedidos=0
+  await p.route("**/*",r=>{pedidos++;return r.abort()})
+  await p.setContent('<div id="raiz"></div>')
+  await p.addScriptTag({content:codigo})
+  await p.evaluate(()=>{
+    window.cliques=0
+    document.addEventListener("click",e=>{if(e.target.closest("#pn-achados a"))window.cliques++},true)
+    window.addEventListener("keydown",e=>{window.compondo=e.isComposing},true)
+  })
+  const cdp=await p.context().newCDPSession(p)
+  const compor=text=>cdp.send("Input.imeSetComposition",{text,selectionStart:text.length,selectionEnd:text.length})
+  const abrir=async()=>{
+    await p.locator("#abrir").click()
+    await p.locator(".pn-paleta[open]").waitFor()
+    await campo.focus()
+  }
+  const campo=p.locator(".pn-paleta input")
+  const tecla=async(key,emEdicao)=>{
+    await p.keyboard.press(key)
+    assert.equal(await p.evaluate(()=>window.compondo),emEdicao,key)
+    await p.waitForTimeout(100)
+  }
+  const selecionado=()=>campo.getAttribute("aria-activedescendant")
+  const cliques=()=>p.evaluate(()=>window.cliques)
+  const foco=()=>campo.evaluate(a=>a===document.activeElement)
+  await abrir()
+  await compor("X")
+  for(const key of ["ArrowDown","ArrowUp","ArrowDown","Enter"]){
+    await tecla(key,true)
+    assert.equal(await cliques(),0,key)
+    assert.equal(await selecionado(),"pn-achado-0",key)
+    assert.ok(await foco())
+  }
+  // Escape não deve apagar o prefixo confirmado nem fechar o diálogo.
+  await cdp.send("Input.insertText",{text:"X"})
+  await compor("1")
+  await tecla("Escape",true)
+  assert.ok(await foco())
+  assert.ok((await campo.inputValue()).startsWith("X"))
+  await compor("")
+  assert.equal(await campo.inputValue(),"X")
+  assert.equal(await cliques(),0)
+  assert.equal(await p.evaluate(()=>location.hash),"")
+  // Fora da composição, as setas circulam e Enter segue o link uma única vez.
+  for(const [key,i] of [["ArrowUp",2],["ArrowDown",0],["ArrowDown",1]]){
+    await tecla(key,false)
+    assert.equal(await selecionado(),"pn-achado-"+i)
+  }
+  await tecla("Enter",false)
+  assert.equal(await cliques(),1)
+  assert.equal(await p.evaluate(()=>location.hash),"#X2")
+  assert.equal(await campo.count(),0)
+  await abrir()
+  await tecla("Escape",false)
+  assert.equal(await campo.count(),0)
+  assert.equal(await cliques(),1)
+  console.log(width,"OK")
+  assert.equal(pedidos,0)
+  await p.close()
+}
+;(async()=>{
+  const codigo=await montar()
+  const b=await chromium.launch({executablePath:"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"})
+  try{for(const w of [320,390,1440])await conferir(b,codigo,w)}finally{await b.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})
