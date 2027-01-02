@@ -20,7 +20,8 @@ if(location.pathname==="/s"){
  Object.defineProperty(document,"visibilityState",{get:()=>escondida?"hidden":"visible"})
 }
 window.t=(v,h)=>{agoraFake=100000+v*1000;if(h!==undefined){escondida=h;document.dispatchEvent(new Event("visibilitychange"))}}
-window.setInterval=(fn,ms)=>{if(ms===500)window.tick=fn;return 1}
+// Um ID positivo fictício pode cancelar o timeout real da fila via clearInterval.
+window.setInterval=(fn,ms)=>{if(ms===500)window.tick=fn;return -1}
 import {selecionarEstudo,chaveSessoes} from "./historico"
 const chaveZ="a".repeat(36)
 selecionarEstudo("Z")
@@ -37,17 +38,20 @@ window.preparar=()=>gravar(chaveDados,acrescentar(lerDados(),[{id:"z:0",data:1,s
 const orig=Storage.prototype.setItem
 Storage.prototype.setItem=function(k,v){
  // Congele o estado no recibo. Recuse também a reversão ou a limpeza.
- if(window.bloquear&&k===chaveDados||window.cortou&&k===api.armazenamento)throw new DOMException("Z","QuotaExceededError")
+ if(window.recusaPausa&&k===api.armazenamento||window.bloquear&&k===chaveDados||window.cortou&&k===api.armazenamento)throw new DOMException("Z","QuotaExceededError")
  if(window.armado&&k===api.armazenamento&&JSON.parse(v).recibo)window.cortou=true
  return orig.call(this,k,v)
 }
 ${parte.replace(/const lote=pendentes[^;]+;/,'const lote=[{id:"z:1",data,segundos:novo.itens[q.id]?.tempo/1000}];')}
  const voltarPara=null,veioDoResumo=false
- window.api={estado,armazenamento,concluir,ir}
+ window.api={estado,armazenamento,concluir,ir,pausar,erro}
  if(estado.fim)window.viuFim=true
  return <div className="ped-sessao">
  ${s.split("\n").find(x=>x.includes('aria-label={voltarPara?')).replace('<ArrowLeft/>','')}
  ${trecho('    {!pausada&&(falhaEntrega||erro)', '    <div className={lateral')}
+ {pausada&&<>
+ ${trecho('        {erro&&<p className="ped-pausa-local"', '        </div>').replace('<Play/>','')}
+ </div></>}
  <div style={{height:1700}}/>
  </div>
 }
@@ -65,6 +69,64 @@ for(const cache of [true,false]){
  const base="http://127.0.0.1:"+server.address().port
  const b=await chromium.launch({ignoreDefaultArgs:cache?["--disable-back-forward-cache"]:[],executablePath:process.env.CHROME||"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"})
  try{
+if(cache)for(const caso of ["fila","recusa","retomada"]){
+ const recusa=caso==="recusa"
+ const c=await b.newContext({serviceWorkers:"block"})
+ try{
+   c.setDefaultTimeout(4000)
+   const abrir=async()=>{
+     const a=await c.newPage()
+     await a.goto(base+"/s")
+     await a.waitForFunction(()=>!!window.api)
+     return a
+   }
+   const origem=await abrir()
+   await origem.evaluate(()=>{preparar();localStorage.now=10;api.ir(1)})
+   await origem.waitForFunction(()=>api.estado.pos===1)
+   await origem.evaluate(()=>{localStorage.now=50;window.armado=window.bloquear=true;api.concluir()})
+   await origem.waitForFunction(()=>window.cortou)
+   const chave=await origem.evaluate(()=>api.armazenamento)
+   await origem.close()
+   const fila=await c.newPage()
+   await fila.goto(base+"/x")
+   await fila.evaluate(k=>{navigator.locks.request("ped:entrega:"+k,()=>new Promise(ok=>window.soltar=ok))},chave)
+   await fila.waitForFunction(()=>!!window.soltar)
+   const abas=[await abrir(),await abrir()]
+   await fila.evaluate(()=>localStorage.now=52)
+   await Promise.all(abas.map(a=>a.evaluate(v=>{window.recusaPausa=v;api.pausar()},recusa)))
+   for(const a of abas)await a.locator(".ped-pausa-local").waitFor()
+   if(caso==="retomada"){
+     // A segunda aba retomou antes que a primeira pudesse salvar a pausa.
+     await fila.evaluate(()=>localStorage.now=90)
+     await abas[1].getByRole("button",{name:"Retomar sessão"}).press("Enter")
+     await abas[1].waitForFunction(()=>!api.estado.pausada)
+   }
+   await fila.evaluate(()=>soltar())
+   await fila.waitForFunction(async()=>!(await navigator.locks.query()).held.length&&!(await navigator.locks.query()).pending.length)
+   if(recusa){
+     await abas[0].evaluate(()=>window.recusaPausa=false)
+     await abas[0].getByRole("button",{name:"Tentar salvar a pausa"}).press("Enter")
+     await abas[0].waitForFunction(()=>!api.erro)
+     assert.equal(await abas[0].evaluate(()=>document.activeElement.textContent),"Retomar sessão")
+   }
+   for(const a of abas){
+     await a.waitForFunction(pausada=>api.estado.pausada===pausada&&!api.erro,caso!=="retomada")
+     await a.close()
+   }
+   await fila.evaluate(()=>localStorage.now=90)
+   const r=await abrir()
+   assert.deepEqual(await r.evaluate(()=>[api.estado.pos,api.estado.pausada,api.estado.decorrido]),[1,caso!=="retomada",52000])
+   if(caso!=="retomada")await r.evaluate(()=>api.pausar())
+   await r.waitForFunction(()=>!api.estado.pausada)
+   const outra=await abrir()
+   await fila.evaluate(()=>localStorage.now=93)
+   await Promise.all([r,outra].map(a=>a.evaluate(()=>api.concluir())))
+   await r.waitForFunction(()=>api.estado.fim)
+   const fim=await abrir()
+   assert.deepEqual(await fim.evaluate(()=>[api.estado.pos,api.estado.fim,api.estado.decorrido,ler().map(t=>t.segundos)]),[1,true,55000,[7,45]])
+   console.log("Pausa na recuperação aprovada",caso)
+ }finally{await c.close()}
+}
  for(const etapa of ["antes","depois","terceira","prazo"])for(const dir of ["goBack","goForward"]){
  const antes=etapa!=="depois"
  const c=await b.newContext({serviceWorkers:"block",viewport:{width:390,height:844}})
