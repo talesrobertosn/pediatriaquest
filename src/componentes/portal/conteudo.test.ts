@@ -21,3 +21,10 @@ test("acha enunciado por trecho, sem pesquisar gabarito ou comentário",()=>{
   expect(trecho(q.indice,["oculto"])).toBe("");
   expect(q.destino).toBe("/questao/teste%3A5");
 });
+
+test("o trecho inclui o mesmo ID com acentos compostos e decompostos",()=>{
+  const texto="é".repeat(100)+" Z01";
+  const esperado=trecho(indexar(texto),["z01"]);
+  expect(esperado).toContain("Z01");
+  expect(trecho(indexar(texto.normalize("NFD")),["z01"])).toBe(esperado);
+});
