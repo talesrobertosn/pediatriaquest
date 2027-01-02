@@ -117,7 +117,9 @@ export function usarEstante(){
     const base=todas[id]??{bloco:"",fracao:0,progresso:0,em:0};
     const nova={...base,...m,progresso:exato?m.progresso??base.progresso:Math.max(base.progresso,m.progresso??0),em:Date.now()};
     const novo={...todas,[id]:nova};
-    definir(novo);avisar(!gravar(CH+"leituras",novo));
+    const ok=gravar(CH+"leituras",novo);
+    definir(novo);avisar(!ok);
+    return ok;
   },[]);
   return {favoritos,lidos,leituras,falha:falha||!!falhaFavoritos,falhaFavoritos,alternar,salvarLeitura};
 }
