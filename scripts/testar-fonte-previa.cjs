@@ -82,9 +82,18 @@ async function conferir(b,width,tema){
       const caixas=await vizinhas.evaluateAll(es=>es.map(e=>e.getBoundingClientRect().toJSON()))
       const i=caixas.findIndex(c=>c.top>caixas[0].bottom-1)
       assert(i>0,"Era esperada uma segunda linha de fontes")
-      for(const j of [i-1,i]){
+      // Verificar cada quarto de pixel antes de o toque fazer o navegador rolar.
+      assert(await vizinhas.evaluateAll(es=>es.every(e=>{
+        const r=e.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2
+        for(let d=-21.5;d<=21.5;d+=0.25){
+          if(!e.contains(document.elementFromPoint(x,y+d)))return false
+        }
+        return true
+      })))
+      for(const [j,y] of [[i-1,caixas[i-1].bottom-1],[i,caixas[i].top+1],
+        [0,caixas[0].y+caixas[0].height/2+21.5],[i,caixas[i].y+caixas[i].height/2-21.5]]){
         const r=caixas[j]
-        await p.touchscreen.tap(r.x+r.width/2,j===i?r.top+1:r.bottom-1)
+        await p.touchscreen.tap(r.x+r.width/2,y)
         await dialog.waitFor()
         assert.equal(await dialog.locator("p").textContent(),"Z"+(j+1))
         await p.keyboard.press("Escape")
