@@ -1,0 +1,144 @@
+const {chromium}=require("playwright"),fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict")
+// Execute depois de npx vite build, com Playwright e Chrome locais.
+const origem="http://localhost:5196",pasta=path.resolve("dist")
+const livro={id:"z",titulo:"Z",arquivo:"z.json",area:"X",volume:1,subtemas:[],cor:"#12766C",minutos:2,secoes:[{id:"b0",titulo:"X",nivel:2}],abertura:{partes:1,blocos:180}}
+const texto="## X"+"\n\nX".repeat(180)
+const marca={id:"M1",cor:"verde",nota:"",ancora:{capitulo:"z",versao:1,trechos:[{bloco:"b32",inicio:0,fim:1,exato:"X"}],prefixo:"",sufixo:""}}
+async function testar(b,width,tema){
+ const c=await b.newContext({viewport:{width,height:844},serviceWorkers:"block",reducedMotion:"reduce"})
+ try{
+  const p=await c.newPage(),outra=await c.newPage()
+  c.setDefaultTimeout(5000)
+  await c.route("**/*",r=>{
+   const u=new URL(r.request().url()),f=u.pathname.endsWith("/")?u.pathname.slice(1)+"index.html":u.pathname.slice(1)
+   if(u.origin!==origem||r.request().method()!=="GET"||f.includes(".."))return r.abort()
+   if(f.startsWith("leituras/indice"))return r.fulfill({json:{livros:[livro,{...livro,id:"zz",titulo:"ZZ",arquivo:"zz.json"}]}})
+   if(f==="leituras/z.json")return r.fulfill({json:{texto,referencias:[]}})
+   if(f.startsWith("leituras/"))return r.fulfill({json:{}})
+   if(f.endsWith(".json"))return r.fulfill({json:{provas:[],itens:[],temas:{}}})
+   if(f!=="index.html"&&!f.startsWith("assets/"))return r.abort()
+   const local=path.join(pasta,f)
+   return fs.existsSync(local)?r.fulfill({path:local}):r.abort()
+  })
+  await c.addInitScript(({marca,tema})=>{
+   localStorage["ped-tema"]=tema
+   const k="ped:leitor:v1:z"
+   if(!localStorage[k]&&!localStorage["ped:leitor:v1:zz"])localStorage[k]=JSON.stringify([1,2,3].map(n=>({
+    ...marca,id:"M"+n,nota:"N"+n,favorita:true,
+    ancora:{...marca.ancora,trechos:[{...marca.ancora.trechos[0],bloco:"b"+n*10}]}
+   })))
+  },{marca,tema})
+  const url=origem+"/#/resumos/caderno"
+  await p.goto(url)
+  await p.locator(".bb-nota-item").last().waitFor()
+  await outra.goto(url)
+  assert.equal(await p.evaluate(()=>document.documentElement.dataset.tema),tema)
+  const linhas=outra.locator(".bb-nota-item")
+  const alternar=n=>linhas.nth(n).locator("button[aria-pressed]").click()
+  await p.getByRole("button",{name:"Favoritos",exact:true}).click()
+  const abrir=p.locator(".bb-caderno__acoes .bb-botao-ler")
+  await abrir.click()
+  await p.keyboard.press("ArrowRight")
+  const nota=p.locator(".bb-revisao__nota")
+  assert.equal(await nota.textContent(),"N2")
+  const destino=()=>p.locator(".bb-revisao a").getAttribute("href")
+  const link=await destino()
+  await alternar(0)
+  await p.locator(".bb-nota-item").nth(2).waitFor({state:"detached"})
+  assert.equal(await nota.textContent(),"N2")
+  assert.equal(await destino(),link)
+  assert.match(await p.locator(".bb-revisao__conta").textContent(),/^1 de 2/)
+  await outra.locator("textarea").nth(1).fill("N2B")
+  await p.locator(".bb-revisao__nota").filter({hasText:"N2B"}).waitFor()
+  await p.keyboard.press("Escape")
+  const campo=p.locator(".bb-nota-item textarea").first()
+  await campo.focus()
+  await alternar(0)
+  await p.locator(".bb-nota-item").nth(2).waitFor()
+  assert.equal(await p.evaluate(()=>document.activeElement.value),"N2B")
+  await p.keyboard.press("End")
+  await p.keyboard.type("C")
+  assert.deepEqual(await p.evaluate(()=>JSON.parse(localStorage["ped:leitor:v1:z"]).map(m=>[m.id,m.nota])),[["M1","N1"],["M2","N2BC"],["M3","N3"]])
+  await abrir.click()
+  await alternar(0)
+  await nota.waitFor({state:"detached"})
+  await alternar(0)
+  await p.locator(".bb-nota-item").nth(2).waitFor()
+  assert.equal(await nota.count(),0)
+  await alternar(2)
+  await alternar(1)
+  await p.locator(".bb-nota-item").nth(1).waitFor({state:"detached"})
+  await abrir.click()
+  await alternar(0)
+  await nota.waitFor({state:"detached"})
+  assert.equal(await p.evaluate(()=>document.activeElement.type),"search")
+  await alternar(0)
+  await abrir.click()
+  await outra.evaluate(()=>localStorage.removeItem("ped:leitor:v1:z"))
+  await nota.waitFor({state:"detached"})
+  assert.equal(await p.locator(".bb-caderno__trilha a:focus").count(),1)
+  // A mesma chave local pode aparecer em livros diferentes.
+  await outra.evaluate(m=>{
+   for(const id of ["z","zz"])localStorage["ped:leitor:v1:"+id]=JSON.stringify([
+    {...m,nota:id,favorita:true,ancora:{...m.ancora,capitulo:id}}
+   ])
+  },marca)
+  await p.locator(".bb-nota-item").nth(1).waitFor()
+  await abrir.click()
+  await p.keyboard.press("ArrowRight")
+  assert.equal(await nota.textContent(),"zz")
+  const segundo=await destino()
+  await outra.evaluate(()=>localStorage.removeItem("ped:leitor:v1:z"))
+  await p.locator(".bb-nota-item").nth(1).waitFor({state:"detached"})
+  assert.equal(await destino(),segundo)
+  assert.equal(await nota.textContent(),"zz")
+  await p.keyboard.press("Escape")
+  assert.equal(await abrir.evaluate(el=>el===document.activeElement),true)
+  // A recusa só vale nesta aba e nesta chave, sem ocupar espaço em disco.
+  await p.evaluate(()=>{
+   const gravar=Storage.prototype.setItem
+   Storage.prototype.setItem=function(k,v){
+    if(k==="ped:leitor:v1:zz")throw new DOMException("X","QuotaExceededError")
+    return gravar.call(this,k,v)
+   }
+   window.retomar=()=>{Storage.prototype.setItem=gravar}
+  })
+  await campo.fill("R8")
+  await p.locator(".bb-nota-item [role=status]").waitFor()
+  await outra.reload()
+  await outra.locator(".bb-nota-item textarea").first().fill("A9")
+  await p.waitForFunction(()=>JSON.parse(localStorage["ped:leitor:v1:zz"])[0].nota==="A9")
+  assert.equal(await campo.inputValue(),"R8")
+  const arquivo=p.waitForEvent("download")
+  await p.locator(".bb-caderno__acoes .bb-botao-linha").click()
+  assert.ok(fs.readFileSync(await (await arquivo).path(),"utf8").includes("R8"))
+  await abrir.click()
+  assert.equal(await nota.textContent(),"R8")
+  assert.equal(await p.locator(".bb-revisao [role=status]").count(),1)
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true)
+  if(process.env.CAPTURAS)await p.locator(".bb-revisao").screenshot({path:path.join(process.env.CAPTURAS,"revisao-"+width+"-"+tema+".png")})
+  await p.keyboard.press("Escape")
+  await p.evaluate(()=>window.retomar())
+  await p.locator(".bb-nota-item [role=status] button").click()
+  assert.equal(await p.evaluate(()=>JSON.parse(localStorage["ped:leitor:v1:zz"])[0].nota),"R8")
+  // A inserção antes da marca atual deve atualizar a posição, sem trocar a marca.
+  await p.locator(".bb-caderno select").last().selectOption("recentes")
+  await abrir.click()
+  await outra.evaluate(m=>{
+   localStorage["ped:leitor:v1:z"]=JSON.stringify([{...m,nota:"M9",favorita:true,criadaEm:900}])
+  },marca)
+  await p.locator(".bb-nota-item").nth(1).waitFor()
+  assert.equal(await nota.textContent(),"R8")
+  await p.keyboard.press("ArrowLeft")
+  assert.equal(await nota.textContent(),"M9")
+  await p.keyboard.press("ArrowRight")
+  assert.equal(await nota.textContent(),"R8")
+  assert.equal(await destino(),segundo)
+  console.log(width,tema,"OK")
+ }finally{await c.close()}
+}
+;(async()=>{
+ const b=await chromium.launch({executablePath:"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"})
+ try{for(const width of [390,1440])for(const tema of ["claro","escuro"])await testar(b,width,tema)}
+ finally{await b.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})
