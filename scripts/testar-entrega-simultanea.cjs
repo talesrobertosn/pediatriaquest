@@ -41,7 +41,8 @@ const js=esbuild.buildSync({stdin:{contents:app,resolveDir:raiz,loader:'tsx'},lo
 ;(async()=>{
 const b=await chromium.launch({executablePath:process.env.CHROME||"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"})
 try{
-for(const etapa of ["controle","sessao","historico","isolada","semFila"])for(const semAviso of [false,true])for(const manual of [false,true]){
+for(const etapa of ["controle","sessao","historico","isolada","semFila","dupla","recusaUma","recusaAmbas"])for(const semAviso of [false,true])for(const manual of [false,true]){
+ const semLocks=["dupla","recusaUma","recusaAmbas"].includes(etapa)
  if(etapa==="semFila"&&semAviso)continue
  if(etapa==="isolada"&&(semAviso||manual))continue
  const falha=etapa!=="controle"
@@ -49,7 +50,7 @@ for(const etapa of ["controle","sessao","historico","isolada","semFila"])for(con
  await c.route("**/*",r=>r.fulfill({contentType:"text/html",body:"<body></body>"}))
  const abrir=async()=>{
  const p=await c.newPage();await p.goto("http://localhost:5199/")
- if(etapa==="semFila"&&(!manual||c.pages().length>1))await p.evaluate(()=>Object.defineProperty(navigator,"locks",{value:undefined}))
+ if(semLocks||etapa==="semFila"&&(!manual||c.pages().length>1))await p.evaluate(()=>Object.defineProperty(navigator,"locks",{value:undefined}))
  if(semAviso)await p.evaluate(()=>window.addEventListener("storage",e=>e.stopImmediatePropagation(),true))
  await p.addScriptTag({content:js});await p.waitForFunction(()=>!!window.tick||window.api?.estado.fim,null,{timeout:2500})
  return p}
@@ -72,6 +73,43 @@ for(const etapa of ["controle","sessao","historico","isolada","semFila"])for(con
    continue
  }
  const q=await abrir()
+ if(semLocks){
+   const abas=[p,q]
+   await p.evaluate(()=>window.preparar())
+   await Promise.all(abas.map((a,i)=>a.evaluate(bloquear=>{
+     window.bloquear=bloquear
+     window.eventos=0
+     window.addEventListener("ped:alteracao",()=>window.eventos++)
+   },etapa==="recusaAmbas"||etapa==="recusaUma"&&i===0)))
+   // Dispare as duas escritoras sem esperar a primeira concluir.
+   await Promise.all(abas.map((a,i)=>a.evaluate(m=>{
+     window.t(m?59.999:60)
+     if(m)api.concluir();else window.tick()
+   },i===0?manual:!manual)))
+   if(etapa==="recusaAmbas"){
+     for(const a of abas)await a.locator('[role=alert] button').waitFor({timeout:5000})
+     assert.deepEqual(await p.evaluate(()=>ler().map(t=>t.segundos)),[7])
+     await Promise.all(abas.map(a=>a.evaluate(()=>{
+       window.bloquear=false
+       document.querySelector('[role=alert] button').click()
+     })))
+   }
+   // A aba com recusa pode permanecer no aviso se perder o evento storage.
+   for(const a of abas)await a.waitForFunction(()=>api.estado.fim||
+     (document.querySelector('[role=alert] button')&&JSON.parse(localStorage[api.armazenamento]).fim),
+     null,{timeout:5000})
+   const reaberta=await abrir()
+   const [fim,ms,tempo,historico]=await reaberta.evaluate(()=>[
+     api.estado.fim,api.estado.decorrido,api.estado.itens["z:1"].tempo,ler().map(t=>t.segundos)
+   ])
+   assert.ok(fim&&[59999,60000].includes(ms))
+   assert.equal(ms,tempo)
+   assert.deepEqual(historico,[7,ms/1000])
+   assert.equal(await p.evaluate(()=>eventos)+await q.evaluate(()=>eventos),1)
+   console.log({etapa,manual,semAviso},ms)
+   await c.close()
+   continue
+ }
  if(etapa==="semFila"){
    await p.evaluate(m=>{
      window.bloquear=true
