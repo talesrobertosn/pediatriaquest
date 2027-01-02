@@ -45,3 +45,5 @@
 
 .pa-agenda {min-width:0;padding:0;border:0}
 .pa-agenda input {display:block;min-width:0;width:100%;max-width:100%;box-sizing:border-box;margin-top:.35rem}
+
+.pa-procura>.pn-botao,.pa-procura .pa-lista a {display:inline-flex;align-items:center;min-height:44px}
