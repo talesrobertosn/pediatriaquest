@@ -5,10 +5,10 @@ const assert=require("node:assert/strict")
 const fonte=`
 import {createRoot} from "react-dom/client"
 import {useState} from "react"
-import {usarPomodoro} from "./src/treino/sessao/preferencias"
+import {usarPomodoro,usarPreferenciasSessao} from "./src/treino/sessao/preferencias"
 function Painel(){
   const [ligado,ligar]=useState(true)
-  window.p={...usarPomodoro(ligado,false),ligar}
+  window.p={...usarPreferenciasSessao(),...usarPomodoro(ligado,false),ligar}
   return null
 }
 createRoot(document.getElementById("app")).render(<Painel/>)
@@ -23,7 +23,7 @@ const agir=async(p,n,...args)=>{
 ;(async()=>{
  const b=await chromium.launch({executablePath:"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"})
  try{
-  for(const caso of ["suspensao","duas","limite","cota","reinicio","ocultar","retorno","longo","adiado"]){
+  for(const caso of ["suspensao","duas","limite","cota","reinicio","ocultar","retorno","longo","adiado","mesmoTurno","cotaPrefs","mesmoCampo","preferencias"]){
     const c=await b.newContext({serviceWorkers:"block"})
     await c.route("**/*",r=>r.request().url()==="https://local.test/"?r.fulfill({contentType:"text/html",body:'<div id="app"></div>'}):r.abort())
     await c.clock.install({time:inicio-3000})
@@ -141,6 +141,38 @@ const agir=async(p,n,...args)=>{
       await abrir(a)
       assert.equal((await medir(a)).minutosFoco,50)
       assert.equal((await medir(a)).ciclos,0)
+    }
+    if(caso==="mesmoTurno"){
+      await a.evaluate(()=>{
+        window.p.alternar("mapa")
+        window.p.alternar("placar")
+        window.p.alternar("mapa")
+        window.p.ajustar(160)
+      })
+      await a.waitForTimeout(80)
+      const opcoes=()=>a.evaluate(()=>[window.p.prefs.mapa,window.p.prefs.placar,window.p.prefs.fonte])
+      assert.deepEqual(await opcoes(),[false,true,150])
+      await abrir(a)
+      assert.deepEqual(await opcoes(),[false,true,150])
+    }
+    if(["cotaPrefs","mesmoCampo","preferencias"].includes(caso)){
+      const outra=await abrir()
+      if(caso!=="preferencias")await a.evaluate(()=>{
+        const set=Storage.prototype.setItem
+        Storage.prototype.setItem=function(k,v){
+          if(k==="ped:sessao:preferencias:v2"){
+            Storage.prototype.setItem=set
+            throw new DOMException("X","QuotaExceededError")
+          }
+          return set.call(this,k,v)
+        }
+      })
+      await agir(a,"ajustar",135)
+      await agir(outra,"espacar","confortavel")
+      if(caso==="mesmoCampo")await agir(outra,"ajustar",120)
+      if(caso!=="preferencias")await agir(a,"alternar","mapa")
+      await abrir(a)
+      assert.deepEqual(await a.evaluate(()=>[window.p.prefs.fonte,window.p.prefs.espaco,window.p.prefs.mapa]),[caso==="mesmoCampo"?120:135,"confortavel",caso!=="preferencias"])
     }
     console.log(caso,"fim")
     await c.close()
