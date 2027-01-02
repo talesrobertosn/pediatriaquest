@@ -12,8 +12,25 @@ function usarDialogo(){
   const caixa=useRef<HTMLDialogElement>(null);
   useLayoutEffect(()=>{
     const el=caixa.current!;
+    const ativo=document.activeElement;
+    const origem=ativo instanceof HTMLInputElement||ativo instanceof HTMLTextAreaElement?ativo:null;
+    // O campo de uma linha pode voltar ao início assim que perde o foco.
+    const topo=origem?.scrollTop??0,esquerda=origem?.scrollLeft??0;
     if(!el.open)el.showModal();
-    return ()=>el.close();
+    return ()=>{
+      // O Chrome zera a seleção ao devolver o foco. Leia só as posições
+      // imediatamente antes de fechar, inclusive se mudaram com a janela aberta.
+      if(!origem){
+        el.close();
+        return;
+      }
+      const {selectionStart,selectionEnd,selectionDirection}=origem;
+      el.close();
+      if(document.activeElement!==origem||selectionStart===null||selectionEnd===null||origem.selectionStart===null)return;
+      origem.setSelectionRange(selectionStart,selectionEnd,selectionDirection??undefined);
+      origem.scrollTop=topo;
+      origem.scrollLeft=esquerda;
+    };
   },[]);
   return caixa;
 }

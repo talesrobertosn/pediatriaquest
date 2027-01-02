@@ -120,6 +120,48 @@ async function conferir(b,codigo,width){
     await tecla("Escape",false)
     assert.ok(await origem.evaluate(a=>a===document.activeElement))
   }
+  // O atalho abre sem transferir o foco para o botão de origem.
+  await p.evaluate(()=>{
+    document.addEventListener("keydown",e=>{
+      if(e.ctrlKey&&e.key==="k"){
+        e.preventDefault()
+        document.getElementById("abrir").click()
+      }
+    })
+  })
+  for(const tag of ["input","textarea"]){
+    const posicao=el=>[el===document.activeElement,el.selectionStart,el.selectionEnd,
+      el.selectionDirection,el.scrollTop,el.scrollLeft,el.value.length]
+    const origem=p.locator("#origem")
+    await p.evaluate(tag=>{
+      const el=document.createElement(tag)
+      el.id="origem"
+      el.value=tag==="input"?"X".repeat(150):"X\n".repeat(80)
+      document.body.prepend(el)
+      el.focus()
+    },tag)
+    for(const fim of [96,101]){
+      await origem.evaluate((el,fim)=>{
+        el.setSelectionRange(96,fim,"backward")
+        el.scrollLeft=300
+        el.scrollTop=450
+      },fim)
+      await p.waitForTimeout(100)
+      const antes=await origem.evaluate(posicao)
+      assert.ok(antes[4]+antes[5]>0)
+      await p.keyboard.press("Control+k")
+      await campo.waitFor()
+      if(fim===96)await tecla("Escape",false)
+      else await p.locator(".pn-paleta button").click()
+      await p.waitForTimeout(150)
+      assert.deepEqual(await origem.evaluate(posicao),antes)
+    }
+    await p.keyboard.press("Control+k")
+    await campo.waitFor()
+    await origem.evaluate(el=>el.remove())
+    await tecla("Escape",false)
+    assert.equal(await campo.count(),0)
+  }
   console.log(width,"OK")
   assert.equal(pedidos,0)
   await p.close()
