@@ -31,6 +31,10 @@ import "./revisao.css";
  */
 const POR_PAGINA=20, DIAS=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"], CHAVE_AREAS="ped:revisao:areas", CHAVE_COMPACTO="ped:revisao:compacto", CHAVE_FLASH="ped:revisao:esconder-flashcards";
 const daConta=(nome:string)=>chaveDados.replace("ped:estudo:v1","ped:revisao:"+nome);
+function lerMetas(chave:string){
+  const v=ler<unknown>(chave,[]);
+  return Array.isArray(v)?v.filter((x):x is string=>typeof x==="string"):[];
+}
 const dataDe=(ms:number)=>new Date(ms).toLocaleDateString("pt-BR",{weekday:"short",day:"2-digit",month:"2-digit",timeZone:FUSO_DIA}).replace(".","");
 const quantas=(n:number)=>milhar(n)+(n===1?" questão":" questões");
 const SECOES:[string,string,typeof Zap][]=[["rv-topo","Hoje",CalendarCheck],["rv-sessao","Próximo passo",Zap],["rv-calendario","Calendário",CalendarDays],["rv-aprendizado","Aprendizado",ChartNoAxesColumn],
@@ -139,9 +143,34 @@ export function Revisao({questoes,dados,iniciar,registro,itens,agora,aoMudarRitm
   const feitas=revisoesFeitasHoje(registrosDoFiltro,agora);
 
   // O dia em que a fila de hoje acabou conta na sequência, mesmo com menos de dez revisões.
-  const [metas,guardarMetas]=useState<string[]>(()=>{const v=ler<unknown>(daConta("dias-meta"),[]);return Array.isArray(v)?v.filter(x=>typeof x==="string"):[]});
+  const chaveMetas=daConta("dias-meta");
+  const [metas,guardarMetas]=useState(()=>lerMetas(chaveMetas));
+  const [erroMeta,avisarMeta]=useState(false);
   const feitasGerais=revisoesFeitasHoje(todos,agora), zerou=feitasGerais>0&&!planoGeral.get(hoje)?.ids.length;
-  useEffect(()=>{if(zerou&&!metas.includes(hoje)){const novas=[...metas,hoje].slice(-800);gravar(daConta("dias-meta"),novas);guardarMetas(novas)}},[zerou,hoje,metas]);
+  useEffect(()=>{
+    // A aba pode ter ficado aberta enquanto outra completava a fila anterior.
+    const salvas=lerMetas(chaveMetas);
+    if(zerou && !salvas.includes(hoje)){
+      const novas=[...salvas,hoje].slice(-800);
+      if(gravar(chaveMetas,novas)){
+        guardarMetas(novas);avisarMeta(false);
+      }else{
+        guardarMetas(salvas);avisarMeta(true);
+      }
+    }else{
+      guardarMetas(salvas);avisarMeta(false);
+    }
+  },[chaveMetas,zerou,hoje,agora]);
+  useEffect(()=>{
+    function sincronizar(e:StorageEvent){
+      if(e.key!==null && e.key!==chaveMetas) return;
+      const salvas=lerMetas(chaveMetas);
+      guardarMetas(salvas);
+      if(salvas.includes(hoje)) avisarMeta(false);
+    }
+    window.addEventListener("storage",sincronizar);
+    return ()=>window.removeEventListener("storage",sincronizar);
+  },[chaveMetas,hoje]);
   const seq=useMemo(()=>sequencia(porDia(eventosGerais),metas,ritmo.folgas,agora),[eventosGerais,metas,ritmo,hoje]); // eslint-disable-line react-hooks/exhaustive-deps
   const [retratos,retratar]=useState<Retrato[]>([]);
   useEffect(()=>{
@@ -195,6 +224,7 @@ export function Revisao({questoes,dados,iniciar,registro,itens,agora,aoMudarRitm
         :feitas?<>Você já fez <b>{feitas} {feitas===1?"revisão":"revisões"}</b> hoje. Pode encerrar por aqui ou adiantar um pouco.</>
         :pendentes.length?"Nada vence hoje"+(filtrado?" neste recorte":"")+". As próximas já têm dia marcado."
         :"Responda questões e a revisão se organiza sozinha: o que você errou ou acertou na dúvida volta no dia certo."}</p>
+      {erroMeta&&<p role="alert">Não foi possível salvar o dia de hoje na sequência. Confira o espaço disponível neste navegador.</p>}
       <div className="cd-acoes">{idsHoje.length?<>
           <button type="button" className="cd-acao" onClick={()=>ver(idsHoje,leve?"Seu passo leve de hoje":"Revisão de hoje")}><Zap aria-hidden="true"/><span><strong>Começar a revisão</strong><small>{quantas(idsHoje.length)} · cerca de {minutos(idsHoje.length)} min</small></span></button>
           {!leve&&idsHoje.length>curta&&<button type="button" className="cd-leve" onClick={()=>ver(idsHoje.slice(0,curta),"Sessão de cinco minutos")}><Clock3 size={16} aria-hidden="true"/> Só 5 minutos</button>}</>
