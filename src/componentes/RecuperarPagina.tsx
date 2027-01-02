@@ -47,7 +47,7 @@ function PaginaNaoAbriu() {
       <p>O que você já respondeu continua guardado neste aparelho.</p>
       <div className="pagina-caiu__acoes">
         <button type="button" className="botao principal" onClick={() => window.location.reload()}>{online ? "Atualizar agora" : "Tentar de novo"}</button>
-        <a className="botao" href="#/">Voltar ao início</a>
+        <a className="botao" href={import.meta.env.BASE_URL} target="_self">Voltar ao início</a>
       </div>
     </div>
   </section>;
