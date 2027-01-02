@@ -135,6 +135,19 @@ export function Caderno({livros}:{livros:Livro[]}){
   const atual=itens[revisao];
   const revisar=(indice:number)=>selecionar(itens[indice]?chaveNota(itens[indice]):null);
   const modal=usarFocoModal(!!atual);
+  // Uma troca de destaque começa no topo. Reordenar a mesma marca preserva a leitura.
+  useLayoutEffect(()=>{
+    const caixa=modal.current;
+    if(!caixa)return;
+    caixa.scrollTop=0;
+    if(caixa.scrollHeight>caixa.clientHeight)caixa.focus({preventScroll:true});
+  },[modal,chaveEmRevisao]);
+  useLayoutEffect(()=>{
+    // Ao chegar à primeira marca, Anterior deixa de aceitar o foco.
+    const caixa=modal.current;
+    if(caixa&&document.activeElement?.matches(":disabled")&&caixa.contains(document.activeElement))
+      caixa.focus({preventScroll:true});
+  },[modal,revisao]);
   const bibliotecaRef=useRef<HTMLAnchorElement>(null);
   useLayoutEffect(()=>{
     if(chaveEmRevisao===null||revisao>=0)return;
