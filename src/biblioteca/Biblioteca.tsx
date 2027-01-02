@@ -571,6 +571,15 @@ function Ficha({livro,leitura,questoes,grifos,favorito,aoFavoritar,aoFechar,falh
   useEffect(()=>{
     const janela=window.visualViewport??window;
     let anterior=tamanhoVisivel();
+    // Com zoom prévio, o foco inicial do modal pode cair fora da área ampliada.
+    const painel=caixa.current;
+    if(painel&&anterior.escala>1){
+      void Promise.allSettled(painel.getAnimations?.().map(a=>a.finished)??[]).then(()=>{
+        const alvo=document.activeElement;
+        if(alvo&&alvo!==painel&&painel.contains(alvo))
+          alvo.scrollIntoView({block:"nearest",inline:"nearest",behavior:"instant"});
+      });
+    }
     const ajustar=()=>{
       const antes=anterior;
       anterior=tamanhoVisivel();
