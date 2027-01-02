@@ -12,7 +12,8 @@ import {filtrar,padrao} from "../../treino/filtros/motor"
 import {daConsulta} from "../../treino/filtros/consulta"
 const usarAcesso=()=>"",usarConteudo=()=>({falhas:[]}),usarTextos=()=>({}),IconeMenu=()=>null,carregarLivros=async()=>[],lerRecentes=()=>[],rotaDoEndereco=()=>"/",ferramentas=[]
 ${codigo}
-const paginas=Array.from({length:8},(_,i)=>({destino:(i<4?"/":"/calculadoras/")+"ID-0"+(i+1),rotulo:"A01 ID-0"+(i+1),texto:"Z",icone:"Z"})).concat({destino:"/B02",rotulo:"B02",texto:"Z",icone:"Z"})
+const paginas=Array.from({length:8},(_,i)=>({destino:(i<4?"/":"/calculadoras/")+"ID-0"+(i+1),rotulo:"A01 ID-0"+(i+1),texto:"Z",icone:"Z"})).concat({destino:"/B02",rotulo:"B02",texto:"Z",icone:"Z"},
+ ...["NFC","NFD"].map((forma,i)=>({destino:(i?"/calculadoras/":"/")+forma,rotulo:"ZéX".normalize(forma),texto:"Z",icone:"Z"})))
 window.tarde=()=>liberar({classe:new Map([1,2,3].map(n=>["tep-"+n,{tema:"Z",subtema:"A01 Z"+n}]))})
 window.ids=busca=>{
  const f=typeof busca==="string"?{...padrao,estado:"todas",busca}:daConsulta(new URLSearchParams(location.hash.split("?")[1]))
@@ -81,6 +82,16 @@ for(let i=0;i<20;i++){
  await p.waitForFunction(()=>document.querySelector('[aria-selected=true] strong')?.textContent==="B02")
  await campo.press("Enter")
  assert.equal(await p.evaluate(()=>location.hash),"#/B02")
+}
+for(let i=0;i<4;i++){
+ await novo(i)
+ await campo.fill("ze")
+ await p.waitForFunction(()=>document.querySelectorAll("strong mark").length===2)
+ for(const name of ["Ferramentas","Calculadoras"]){
+  const titulo=p.getByRole("group",{name,exact:true}).getByRole("option").locator("strong")
+  assert.equal(await titulo.textContent(),"ZéX")
+  assert.equal(await titulo.locator("mark").textContent(),"Zé")
+ }
 }
 assert.deepEqual(erros,[])
 console.log("Seleção tardia e troca rápida aprovadas, 20 repetições cada")

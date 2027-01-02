@@ -38,9 +38,9 @@ const calculadoras: Pagina[] = ferramentas.map((f) => ({ destino: "/calculadoras
 
 /** Marca no texto o começo das palavras procuradas (sem acento). */
 function Realce({ texto, termos }: { texto: string; termos: string[] }) {
-  const base = normalizar(texto);
-  if (base.length !== texto.trim().length) return <>{texto}</>;
-  const limpo = texto.trim();
+  const limpo = texto.trim().normalize("NFC");
+  const base = normalizar(limpo);
+  if (base.length !== limpo.length) return <>{texto}</>;
   const faixas: [number, number][] = [];
   for (const t of termos) {
     const achado = new RegExp("(^|[^a-z0-9])" + t.replace(/[^a-z0-9]/g, "")).exec(base);

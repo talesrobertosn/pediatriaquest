@@ -4,7 +4,8 @@ import type {Cartao} from "../../flashcards/tipos";
 export const normalizar = (t:string)=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
 
 export function indexar(texto:string){
-  const limpo=texto.replace(/^!\S+.*$/gm,"").replace(/\*+|==|\[\[|\]\]/g,"").replace(/\s+/g," ").trim();
+  // Compor acentos antes de recortar pelos índices da busca sem acentos.
+  const limpo=texto.normalize("NFC").replace(/^!\S+.*$/gm,"").replace(/\*+|==|\[\[|\]\]/g,"").replace(/\s+/g," ").trim();
   return {limpo,base:normalizar(limpo)};
 }
 
