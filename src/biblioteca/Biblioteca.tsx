@@ -1,3 +1,4 @@
+import {compondoBusca} from "../componentes/composicaoBusca";
 import {moverSugestao} from "./sugestoes";
 import {linkPublico} from "../rota";
 import {Brisa} from "../componentes/Brisa";
@@ -463,6 +464,7 @@ function BuscaPrincipal({campo,ocultos,livros,leitura,valor,aoMudar,aoAbrir,aoAr
     else aoVerResultados();
   };
   const teclar=(e:KeyboardEvent<HTMLInputElement>)=>{
+    if(compondoBusca(e))return;
     if(e.key==="ArrowDown"||e.key==="ArrowUp"){
       e.preventDefault();porTeclado.current=true;abrir(true);
       ativar(i=>moverSugestao(aberta?i:-1,opcoes.length,e.key==="ArrowDown"?1:-1));
