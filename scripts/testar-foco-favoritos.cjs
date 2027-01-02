@@ -1,0 +1,70 @@
+// Vite local, metadados neutros e perfis descartáveis. Nenhuma conta ou leitura real.
+const {chromium}=require("playwright")
+const assert=require("node:assert/strict")
+const base="http://localhost:"+(process.env.PORTA||5173)
+const livros=["x","y","z"].map((id,i)=>({id,arquivo:id+".json",titulo:id.toUpperCase(),area:"X",subtemas:[],referencias:[],
+  secoes:[{id:"b0",titulo:"X",nivel:2}],abertura:{partes:1,blocos:2},quantidadeBlocos:2,minutos:1,palavras:2,volume:i+1,cor:"#12766C"}))
+async function conferir(b,width,tema,vista){
+  const ctx=await b.newContext({viewport:{width,height:844},reducedMotion:"reduce",serviceWorkers:"block"})
+  try{
+    const p=await ctx.newPage()
+    p.setDefaultTimeout(8000)
+    await ctx.route("**/*",r=>{
+      const u=new URL(r.request().url())
+      if(u.origin!==base||r.request().method()!=="GET")return r.abort()
+      if(u.pathname==="/fora")return r.fulfill({contentType:"text/html",body:"X"})
+      if(u.pathname.startsWith("/leituras/indice"))return r.fulfill({json:{livros}})
+      if(u.pathname.startsWith("/leituras/"))return r.fulfill({json:{}})
+      if(u.pathname.startsWith("/provas/"))return r.fulfill({json:{provas:[],itens:[],temas:{}}})
+      return r.continue()
+    })
+    const outra=await ctx.newPage()
+    await outra.goto(base+"/fora")
+    const favoritos=ids=>outra.evaluate(ids=>localStorage.setItem("ped:livros:favoritos",JSON.stringify(ids)),ids)
+    await outra.evaluate(({tema,vista})=>{
+      localStorage["ped-tema"]=tema
+      localStorage["ped:livros:vista"]=JSON.stringify(vista)
+    },{tema,vista})
+    await favoritos(["x","y","z"])
+    await p.goto(base+"/#/resumos")
+    await p.bringToFront()
+    const filtro=p.locator("button.bb-botao-vidro[aria-pressed]")
+    await filtro.focus()
+    await p.keyboard.press("Enter")
+    await p.waitForTimeout(350)
+    assert.equal(await filtro.getAttribute("aria-pressed"),"true")
+    assert.equal(await p.evaluate(()=>document.documentElement.dataset.tema),tema)
+    const itens=p.locator(vista==="lista"?".bb-linha__titulo a":".bbc-cartao")
+    const campo=p.locator(".bb-busca input")
+    await campo.focus()
+    await favoritos(["x","y"])
+    await p.waitForFunction(()=>document.querySelectorAll(".bbc-cartao,.bb-linha__titulo a").length===2)
+    assert.ok(await campo.evaluate(e=>e===document.activeElement))
+    await itens.last().focus()
+    await favoritos(["x","y","z"])
+    await p.waitForFunction(()=>document.querySelectorAll(".bbc-cartao,.bb-linha__titulo a").length===3)
+    assert.ok(await itens.nth(1).evaluate(e=>e===document.activeElement))
+    await itens.first().focus()
+    await favoritos(["y"])
+    await p.waitForFunction(()=>document.querySelectorAll(".bbc-cartao,.bb-linha__titulo a").length===1)
+    await p.waitForSelector(".bbc-cartao:focus,.bb-linha__titulo a:focus")
+    await favoritos([])
+    await p.waitForSelector(".bb-vazio button:focus")
+    assert.ok(await p.locator(".bb-vazio button").evaluate(e=>{
+      const r=e.getBoundingClientRect()
+      return r.top>=0&&r.bottom<=innerHeight&&e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))
+    }))
+    await p.keyboard.press("Enter")
+    await p.waitForSelector(".bb-busca input:focus")
+    assert.equal(await filtro.getAttribute("aria-pressed"),"false")
+    await itens.first().waitFor()
+    console.log(width,tema,vista,"OK")
+  }finally{await ctx.close()}
+}
+;(async()=>{
+ const b=await chromium.launch({executablePath:"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"})
+ try{
+   for(const width of [390,1440])for(const tema of ["claro","escuro"])for(const vista of ["estante","lista"])
+     await conferir(b,width,tema,vista)
+ }finally{await b.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})
