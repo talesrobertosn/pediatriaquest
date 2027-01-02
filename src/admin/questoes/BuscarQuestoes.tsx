@@ -1,4 +1,5 @@
-import {useLayoutEffect,useMemo,useRef,useState} from "react";
+import {usarLotes} from "../usarLotes";
+import {useMemo,useState} from "react";
 import {acervo} from "../../treino/acervo";
 import type {Questao} from "../../treino/tipos";
 import {numero,texto} from "../indicadores";
@@ -10,11 +11,7 @@ let linhas:Promise<Linha[]>|undefined;
 /** Acha a questão pelo que está escrito nela (do Orto, src/admin/modulos/Editor.tsx). O acervo só é lido no primeiro uso. */
 export function BuscarQuestoes(){
   const [lista,receber]=useState<Linha[]>(),[abrindo,abrir]=useState(false),[falha,avisar]=useState(false),[busca,buscar]=useState(""),[area,filtrar]=useState(""),[falta,limitar]=useState("");
-  const [limite,mostrar]=useState(LOTE);
-  const primeiraNova=useRef<HTMLAnchorElement>(null);
-  useLayoutEffect(()=>{
-    if(limite>LOTE)primeiraNova.current?.focus();
-  },[limite]);
+  const {limite,reiniciar,ampliar,foco}=usarLotes(LOTE);
   async function ler(){
     if(lista||abrindo)return;
     abrir(true);avisar(false);
@@ -30,12 +27,12 @@ export function BuscarQuestoes(){
   const restantes=Math.max(0,achadas.length-limite);
   return <article className="pa-procura"><h3>Procurar pelo texto</h3>
     <div className="pa-filtros" onFocus={()=>void ler()}>
-      <label>Palavras da questão, tema ou prova<input type="search" value={busca} onChange={e=>{mostrar(LOTE);buscar(e.target.value);void ler()}} placeholder="Ex. bronquiolite oxigênio"/></label>
-      <label>Área<select value={area} onChange={e=>{mostrar(LOTE);filtrar(e.target.value)}}><option value="">Todas</option>{areas.map(a=><option key={a}>{a}</option>)}</select></label>
-      <label>O que falta<select value={falta} onChange={e=>{mostrar(LOTE);limitar(e.target.value)}}><option value="">Tanto faz</option><option value="gabarito">Sem gabarito</option><option value="tema">Sem tema</option></select></label>
+      <label>Palavras da questão, tema ou prova<input type="search" value={busca} onChange={e=>{reiniciar();buscar(e.target.value);void ler()}} placeholder="Ex. bronquiolite oxigênio"/></label>
+      <label>Área<select value={area} onChange={e=>{reiniciar();filtrar(e.target.value)}}><option value="">Todas</option>{areas.map(a=><option key={a}>{a}</option>)}</select></label>
+      <label>O que falta<select value={falta} onChange={e=>{reiniciar();limitar(e.target.value)}}><option value="">Tanto faz</option><option value="gabarito">Sem gabarito</option><option value="tema">Sem tema</option></select></label>
     </div>
     <p role="status">{abrindo?"Abrindo as questões…":falha?"Não foi possível abrir as questões. Toque no campo para tentar de novo.":aviso+(pediu&&lista?numero(achadas.length)+(achadas.length===1?" questão encontrada.":" questões encontradas.")+(restantes?" Mostrando "+numero(limite)+".":""):"")}</p>
-    {achadas.length>0&&<ul className="pa-lista">{achadas.slice(0,limite).map(({q},i)=><li key={q.id}><div><b>{q.prova.nome}, questão {q.numero}</b><small>{[q.area,q.tema].filter(Boolean).join(", ")}</small><p>{(q.enunciado??"").replace(/\s+/g," ").slice(0,180)}</p></div><a ref={i===limite-LOTE?primeiraNova:undefined} href={linkDoEditor(q.id)} aria-label={"Editar "+q.prova.nome+", questão "+q.numero}>Editar</a></li>)}</ul>}
-    {restantes>0&&<button type="button" className="pn-botao contorno" onClick={()=>mostrar(limite+LOTE)}>Ver mais · {numero(Math.min(LOTE,restantes))}</button>}
+    {achadas.length>0&&<ul className="pa-lista">{achadas.slice(0,limite).map(({q},i)=><li key={q.id}><div><b>{q.prova.nome}, questão {q.numero}</b><small>{[q.area,q.tema].filter(Boolean).join(", ")}</small><p>{(q.enunciado??"").replace(/\s+/g," ").slice(0,180)}</p></div><a ref={foco(i)} href={linkDoEditor(q.id)} aria-label={"Editar "+q.prova.nome+", questão "+q.numero}>Editar</a></li>)}</ul>}
+    {restantes>0&&<button type="button" className="pn-botao contorno" onClick={ampliar}>Ver mais · {numero(Math.min(LOTE,restantes))}</button>}
   </article>;
 }
