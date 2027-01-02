@@ -112,10 +112,69 @@ async function testarHistorico(p,c,outra){
  }
  // Sem cancelamento nativo, a outra aba remove a marca enquanto a pessoa está fora.
  await p.evaluate(()=>Object.defineProperty(window,"navigation",{value:undefined}))
+ await outra.goto(origem+"/#/resumos/caderno")
+ const externo=outra.locator(".bb-nota-item textarea").nth(1)
+ const salva=()=>p.evaluate(()=>JSON.parse(localStorage["ped:leitor:v1:z"])[1].nota)
+ const conflito=p.locator(".bb-nota-conflito")
+ const substituir=conflito.getByRole("button",{name:"Salvar meu rascunho"})
+ for(const [ir,voltar,id] of [["goBack","goForward","1"],["goForward","goBack","2"]]){
+  await p.evaluate(()=>window.falhar=true)
+  await campo.fill("D"+id)
+  await p[ir]()
+  await p.locator(".lr-rolagem").waitFor()
+  await externo.fill("E"+id)
+  await p[voltar]()
+  await conflito.waitFor()
+  assert.equal(await campo.inputValue(),"D"+id)
+  assert.equal(await salva(),"E"+id)
+  await p.evaluate(()=>window.falhar=false)
+  await campo.fill("D"+id+"B")
+  assert.equal(await salva(),"E"+id)
+  if(id==="1"){
+   if(process.env.CAPTURAS)await conflito.locator("..").screenshot({path:path.join(process.env.CAPTURAS,
+    "conflito-"+p.viewportSize().width+"-"+await p.evaluate(()=>document.documentElement.dataset.tema)+".png")})
+   await conflito.getByRole("button",{name:"Manter nota salva"}).click()
+   assert.equal(await campo.inputValue(),"E1")
+  }else{
+   aceitar=false
+   await substituir.click()
+   assert.equal(await salva(),"E2")
+   aceitar=true
+   // A gravação pode mudar depois da exibição e antes do clique.
+   await substituir.evaluate(el=>el.addEventListener("click",()=>{
+    const k="ped:leitor:v1:z",lista=JSON.parse(localStorage[k])
+    lista[1].nota="E3"
+    localStorage[k]=JSON.stringify(lista)
+   },{once:true}))
+   await substituir.click()
+   assert.equal(await salva(),"E3")
+   await conflito.getByText("E3",{exact:true}).waitFor()
+   await p.evaluate(()=>window.falhar=true)
+   await substituir.click()
+   assert.equal(await salva(),"E3")
+   assert.equal(await campo.inputValue(),"D2B")
+   await p.evaluate(()=>window.falhar=false)
+   await substituir.click()
+   assert.equal(await salva(),"D2B")
+  }
+  assert.equal(await conflito.count(),0)
+ }
+ await p.evaluate(()=>window.falhar=true)
+ await p.getByRole("button",{name:"Com nota",exact:true}).click()
+ await campo.fill("D8")
+ await externo.fill("")
+ await conflito.waitFor()
+ const copia=p.waitForEvent("download")
+ await p.locator(".bb-caderno__acoes .bb-botao-linha").click()
+ assert(fs.readFileSync(await (await copia).path(),"utf8").includes("D8"))
+ await externo.fill("D8")
+ await conflito.waitFor({state:"detached"})
+ assert.equal(await p.locator(".bb-nota-item [role=status]").count(),0)
+ assert.equal(await p.evaluate(()=>window.dispatchEvent(new Event("beforeunload",{cancelable:true}))),true)
+ await p.getByRole("button",{name:"Com nota",exact:true}).click()
  await campo.fill("X5")
  await p.goBack()
  await p.locator(".lr-rolagem").waitFor()
- await outra.goto(origem+"/#/resumos/caderno")
  await outra.locator(".bb-nota-item button[aria-label]").nth(1).click()
  await p.goForward()
  const avulsa=p.locator(".bb-nota-sem-marca")
@@ -332,7 +391,8 @@ async function testar(b,width,tema,versao,historico=false){
   if(process.env.CAPTURAS)await p.locator(".bb-revisao").screenshot({path:path.join(process.env.CAPTURAS,"revisao-"+width+"-"+tema+".png")})
   await p.keyboard.press("Escape")
   await p.evaluate(()=>window.retomar())
-  await p.locator(".bb-nota-item [role=status] button").click()
+  p.once("dialog",d=>d.accept())
+  await p.getByRole("button",{name:"Salvar meu rascunho"}).click()
   assert.equal(await p.evaluate(()=>JSON.parse(localStorage["ped:leitor:v1:zz"])[0].nota),"R8")
   // A inserção antes da marca atual deve atualizar a posição, sem trocar a marca.
   await p.locator(".bb-caderno select").last().selectOption("recentes")
