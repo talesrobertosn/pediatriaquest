@@ -144,6 +144,7 @@
 .bb-campo{display:grid;gap:3px;font:700 11px var(--fonte-texto);letter-spacing:.08em;text-transform:uppercase;color:var(--ped-texto-2)}
 .bb-campo select{min-height:40px;padding:6px 10px;border-radius:12px;border:2px solid var(--ped-traco);background:var(--ped-fundo);color:var(--ped-texto);font:600 14px var(--fonte-texto);text-transform:none;letter-spacing:0;max-width:100%}
 .bb-achados{margin-left:auto!important;font-size:14px;color:var(--ped-texto-2);display:flex;align-items:center;gap:10px}
+.bb-barra-filtros :is(button,select){min-height:44px}
 .bb-achados b{color:var(--ped-texto)}
 .bb-achados button,.bb-botao-texto{border:0;background:none;padding:4px 0;font:700 14px var(--fonte-texto)!important;color:var(--ped-marca-forte)!important;text-decoration:underline;text-underline-offset:3px}
 .bb-grupos{display:grid;gap:26px}

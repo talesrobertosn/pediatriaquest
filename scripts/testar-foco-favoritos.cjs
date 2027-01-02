@@ -5,7 +5,7 @@ const base="http://localhost:"+(process.env.PORTA||5173)
 const livros=["x","y","z"].map((id,i)=>({id,arquivo:id+".json",titulo:id.toUpperCase(),area:"X",subtemas:[],referencias:[],
   secoes:[{id:"b0",titulo:"X",nivel:2}],abertura:{partes:1,blocos:2},quantidadeBlocos:2,minutos:1,palavras:2,volume:i+1,cor:"#12766C"}))
 async function conferir(b,width,tema,vista){
-  const ctx=await b.newContext({viewport:{width,height:844},reducedMotion:"reduce",serviceWorkers:"block"})
+  const ctx=await b.newContext({viewport:{width,height:width===320?420:844},reducedMotion:"reduce",serviceWorkers:"block"})
   try{
     const p=await ctx.newPage()
     p.setDefaultTimeout(8000)
@@ -28,6 +28,31 @@ async function conferir(b,width,tema,vista){
     await favoritos(["x","y","z"])
     await p.goto(base+"/#/resumos")
     await p.bringToFront()
+    if(vista==="estante"){
+      const favoritosAtivos=p.locator("button.bb-botao-vidro[aria-pressed]")
+      await favoritosAtivos.click()
+      await p.waitForTimeout(350)
+      const lista=p.locator(".bbc-filtro--lista")
+      const estante=p.locator(".bb-modo button").first()
+      for(const [origem,destino] of [[lista,estante],[estante,lista]]){
+        await origem.focus()
+        await p.keyboard.press("Enter")
+        await destino.waitFor()
+        await p.waitForTimeout(350)
+        assert.ok(await destino.evaluate(el=>{
+          const r=el.getBoundingClientRect()
+          return el===document.activeElement&&el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))&&
+            document.documentElement.scrollWidth<=innerWidth
+        }))
+        if(origem===lista){
+          const alvos=p.locator(".bb-barra-filtros :is(button,select)")
+          await p.locator(".bb-achados button").waitFor()
+          assert.ok(await alvos.evaluateAll(els=>els.length>0&&els.every(el=>el.getBoundingClientRect().height>=44)))
+        }
+      }
+      await favoritosAtivos.click()
+      await p.waitForTimeout(350)
+    }
     const filtro=p.locator("button.bb-botao-vidro[aria-pressed]")
     await filtro.focus()
     await p.keyboard.press("Enter")
@@ -108,7 +133,7 @@ async function conferir(b,width,tema,vista){
 ;(async()=>{
  const b=await chromium.launch({executablePath:"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"})
  try{
-   for(const width of [390,1440])for(const tema of ["claro","escuro"])for(const vista of ["estante","lista"])
+   for(const width of [320,390,1440])for(const tema of ["claro","escuro"])for(const vista of ["estante","lista"])
      await conferir(b,width,tema,vista)
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

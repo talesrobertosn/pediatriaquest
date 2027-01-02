@@ -147,6 +147,17 @@ function Salao({livros,retomando}:{livros:Livro[];retomando:boolean}){
   // Ao mudar favoritos em outra aba, o foco pode sumir junto com o
   // cartão ou o botão da lista vazia. Guardar a posição antes da atualização.
   const sala=useRef<HTMLDivElement>(null);
+  // Os dois atalhos são desmontados na troca. Só transferir o foco na
+  // mudança de vista, sem interromper a busca na abertura da Biblioteca.
+  const vistaAnterior=useRef(vista);
+  useEffect(()=>{
+    if(vistaAnterior.current===vista)return;
+    vistaAnterior.current=vista;
+    const seletor=vista==="lista"?".bb-modo button":".bbc-filtro--lista";
+    const botao=sala.current?.querySelector<HTMLButtonElement>(seletor);
+    botao?.focus({preventScroll:true});
+    if(vista==="estante")botao?.scrollIntoView({block:"center",inline:"nearest",behavior:semMovimento()?"auto":"smooth"});
+  },[vista]);
   const focoFavorito=useRef<{alvo:Element;indice:number}|null>(null);
   const itensVisiveis=useCallback(()=>Array.from(sala.current?.querySelectorAll<HTMLElement>(".bbc-cartao,.bb-linha__titulo a")??[]),[]);
   const guardarFoco=useCallback(()=>{
