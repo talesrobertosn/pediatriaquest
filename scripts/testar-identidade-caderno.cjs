@@ -4,7 +4,45 @@ const origem="http://localhost:5196",pasta=path.resolve("dist")
 const livro={id:"z",titulo:"Z",arquivo:"z.json",area:"X",volume:1,subtemas:[],cor:"#12766C",minutos:2,secoes:[{id:"b0",titulo:"X",nivel:2}],abertura:{partes:1,blocos:180}}
 const texto="## X"+"\n\nX".repeat(180)
 const marca={id:"M1",cor:"verde",nota:"",ancora:{capitulo:"z",versao:1,trechos:[{bloco:"b32",inicio:0,fim:1,exato:"X"}],prefixo:"",sufixo:""}}
-async function testar(b,width,tema){
+async function testarRascunho(p,outra,publicar){
+ const campo=p.locator(".bb-nota-item textarea").nth(1)
+ const link=p.locator(".bb-nota-item__acoes a").nth(1)
+ const avisos=[]
+ p.on("dialog",async d=>{avisos.push(d.type());await d.dismiss()})
+ await campo.fill("X1")
+ await p.evaluate(()=>{
+  const salvar=Storage.prototype.setItem
+  Storage.prototype.setItem=function(k,v){
+   if(k==="ped:leitor:v1:z")throw new DOMException("X","QuotaExceededError")
+   return salvar.call(this,k,v)
+  }
+  window.liberar=()=>Storage.prototype.setItem=salvar
+ })
+ publicar()
+ await campo.fill("X2")
+ await p.locator(".bb-nota-item [role=status]").waitFor()
+ await link.press("Enter")
+ assert.deepEqual(avisos,["confirm"])
+ assert.equal(await campo.inputValue(),"X2")
+ assert.equal(await p.evaluate(()=>JSON.stringify(history.state).includes("X2")||location.href.includes("X2")),false)
+ await outra.locator(".bb-nota-item textarea").first().fill("Y1")
+ await p.waitForFunction(()=>document.querySelector(".bb-nota-item textarea").value==="Y1")
+ assert.equal(await campo.inputValue(),"X2")
+ await p.evaluate(()=>window.liberar())
+ await p.locator(".bb-nota-item [role=status] button").click()
+ await p.locator(".bb-nota-item [role=status]").waitFor({state:"detached"})
+ await link.click()
+ await p.locator(".lr-rolagem").waitFor()
+ await p.goBack()
+ await campo.waitFor()
+ assert.deepEqual(avisos,["confirm"])
+ assert.deepEqual(await p.evaluate(()=>JSON.parse(localStorage["ped:leitor:v1:z"]).map(m=>[m.id,m.nota])),
+  [["M1","Y1"],["M2","X2"],["M3","N3"]])
+}
+
+// Passe como argumento outra compilação com nomes diferentes para simular publicação.
+async function testar(b,width,tema,versao){
+ let raiz=pasta,documentos=0,ausentes=0
  const c=await b.newContext({viewport:{width,height:844},hasTouch:true,serviceWorkers:"block",reducedMotion:"reduce"})
  try{
   const p=await c.newPage(),outra=await c.newPage()
@@ -17,7 +55,9 @@ async function testar(b,width,tema){
    if(f.startsWith("leituras/"))return r.fulfill({json:{}})
    if(f.endsWith(".json"))return r.fulfill({json:{provas:[],itens:[],temas:{}}})
    if(f!=="index.html"&&!f.startsWith("assets/"))return r.abort()
-   const local=path.join(pasta,f)
+   const local=path.join(raiz,f)
+   if(versao&&r.request().isNavigationRequest())documentos++
+   if(versao&&f.startsWith("assets/Leitor-")&&!fs.existsSync(local))ausentes++
    return fs.existsSync(local)?r.fulfill({path:local}):r.abort()
   })
   await c.addInitScript(({marca,tema})=>{
@@ -29,10 +69,19 @@ async function testar(b,width,tema){
    })))
   },{marca,tema})
   const url=origem+"/#/resumos/caderno"
+  if(versao)await c.addInitScript(()=>{window.requestIdleCallback=()=>1})
   await p.goto(url)
   await p.locator(".bb-nota-item").last().waitFor()
   await outra.goto(url)
   assert.equal(await p.evaluate(()=>document.documentElement.dataset.tema),tema)
+  if(versao){
+   await outra.locator(".bb-nota-item").last().waitFor()
+   await testarRascunho(p,outra,()=>{raiz=versao})
+   assert.equal(documentos,versao===pasta?2:3)
+   assert.equal(ausentes>0,versao!==pasta)
+   console.log(width,tema,"rascunho",documentos,ausentes)
+   return
+  }
   const linhas=outra.locator(".bb-nota-item")
   const alternar=n=>linhas.nth(n).locator("button[aria-pressed]").click()
   await p.getByRole("button",{name:"Favoritos",exact:true}).click()
@@ -206,6 +255,10 @@ async function testar(b,width,tema){
 }
 ;(async()=>{
  const b=await chromium.launch({executablePath:"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"})
- try{for(const width of [390,1440])for(const tema of ["claro","escuro"])await testar(b,width,tema)}
+ try{for(const width of [390,1440])for(const tema of ["claro","escuro"]){
+  await testar(b,width,tema)
+  await testar(b,width,tema,pasta)
+  if(process.argv[2])await testar(b,width,tema,path.resolve(process.argv[2]))
+ }}
  finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})
