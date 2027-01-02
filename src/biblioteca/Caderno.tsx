@@ -3,7 +3,7 @@ import {Retrato} from "../componentes/Retrato";
 import {usarFocoModal} from "../componentes/usarFocoModal";
 import gigiCaderno from "../arte/turma/caderno-gigi.webp";
 import tataLivros from "../arte/turma/biblioteca-vazia-tata.webp";
-import {useEffect,useLayoutEffect,useMemo,useRef,useState,type CSSProperties,type MouseEvent} from "react";
+import {useEffect,useLayoutEffect,useMemo,useRef,useState,type CSSProperties,type MouseEvent as Clique} from "react";
 import {ChevronLeft,ChevronRight,Download,NotebookPen,Search,Star,Trash2} from "lucide-react";
 import {vigiarConta,gravar} from "../treino/historico";
 import {cores,type Marca} from "./leitor/texto";
@@ -60,6 +60,30 @@ export function Caderno({livros}:{livros:Livro[]}){
   const [chaveEmRevisao,selecionar]=useState<string|null>(null);
   const [desfazer,guardar]=useState<{id:string;marca:Marca;indice:number}|null>(null);
   const [rascunhos,definirRascunhos]=useState(new Map<string,string>());
+  const pendente=rascunhos.size>0;
+  useEffect(()=>{
+    if(!pendente)return;
+    // O link interno desmonta o Caderno antes de uma eventual recarga por troca de versão.
+    const fechar=(e:BeforeUnloadEvent)=>e.preventDefault();
+    const seguir=(e:MouseEvent)=>{
+      if(e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+      const link=e.target instanceof Element?e.target.closest<HTMLAnchorElement>("a[href]"):null;
+      if(!link||link.hasAttribute("download")||(link.target&&link.target!=="_self"))return;
+      const destino=new URL(link.href);
+      if(destino.origin!==location.origin||destino.pathname!==location.pathname||
+        destino.search!==location.search||destino.hash===location.hash||!destino.hash)return;
+      if(!window.confirm("Sair sem salvar? Você perderá as notas que ainda não foram salvas.")){
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    };
+    window.addEventListener("beforeunload",fechar);
+    document.addEventListener("click",seguir,true);
+    return ()=>{
+      window.removeEventListener("beforeunload",fechar);
+      document.removeEventListener("click",seguir,true);
+    };
+  },[pendente]);
   const chaveNota=(i:Item)=>JSON.stringify([idDeLeitura(i.livro),i.marca.id]);
   const campos=useRef(new Map<string,HTMLTextAreaElement>());
   const buscaRef=useRef<HTMLInputElement>(null);
@@ -71,7 +95,7 @@ export function Caderno({livros}:{livros:Livro[]}){
     foco.current=null;
     (destino??buscaRef.current)?.focus();
   });
-  const prepararVolta=(e:MouseEvent<HTMLAnchorElement>,i:Item,titulo=false)=>{
+  const prepararVolta=(e:Clique<HTMLAnchorElement>,i:Item,titulo=false)=>{
     if(e.defaultPrevented||e.button||e.ctrlKey||e.shiftKey||e.metaKey||e.altKey)return;
     const entrada=Date.now();
     try{
